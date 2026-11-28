@@ -1,0 +1,201 @@
+"""Propose -> rehearse -> revise -> commit.
+
+The agent (Claude) sees the world only through read-only Cypher on the graph and the
+fleet's rehearsal reports. Each turn it either queries or submits a plan; every plan
+is rehearsed in N forked worlds; only a plan with zero failed worlds is committed.
+
+    python -m agent.loop                    # replay saved answers (no key needed)
+    RF_LLM=claude-cli python -m agent.loop  # record new answers with a Claude subscription
+"""
+import collections
+import json
+import re
+import sys
+import time
+
+from agent import llm
+from fleet import commit as committer, plan as plans, query
+from fleet.runner import DEFAULT_SEED, Fleet, summarize
+
+SAVINGS_TARGET = 150_000
+MAX_ROUNDS = 4
+MAX_QUERIES = 3
+
+SYSTEM = """You are the procurement agent of a small electronics manufacturer that builds 17 boards from real open-hardware designs. You act on the company's supply-chain graph, stored in Relate (an embedded graph database that speaks Cypher).
+
+Graph schema:
+  (:Distributor {name, overhead})-[:OFFERS {alloc, price, lead_days}]->(:Part)
+  (:Manufacturer {name, country})-[:MAKES]->(:Part {mpn, manufacturer, category, value, description, unit_cost, on_hand, need})
+  (:Part)-[:USED_IN {qty, refs}]->(:Board {name, price, bom_cost, weekly_volume})
+  (:Order {id, qty, due, value, board, customer})-[:FOR]->(:Board)
+  (:Order)-[:PLACED_BY]->(:Customer {id, name, tier})
+Semantics: the planning horizon is 12 weeks. Part.need = units needed over the horizon, Part.on_hand = units in our warehouse, OFFERS.alloc = units that distributor can deliver within the horizon, Distributor.overhead = annual cost of keeping that account open (USD).
+
+Every turn, reply with exactly one JSON object and nothing else, in one of two forms:
+  {"thought": "<1-3 plain sentences, shown to the humans watching>", "action": "query", "cypher": "<one read-only Cypher query>"}
+  {"thought": "<1-3 plain sentences>", "action": "plan", "plan": {
+      "title": "<short name>",
+      "drop_distributors": ["<distributor name>", ...],
+      "add_sources": {"<mpn>": "<distributor>" or ["<distributor>", ...]},
+      "buffer": {"<mpn>": <extra units bought up front>},
+      "keep_offers": {"<distributor>": ["<mpn>", ...]}
+  }}
+Plan semantics: dropped distributors' offers disappear (keep_offers lists exceptions, but any kept offer keeps that account open, so its overhead is not saved). add_sources lists a part at a distributor that does not offer it today; the new source starts after a 28-day onboarding with the allocation the dropped source had. buffer is extra stock, which costs 25% of its value per year to carry.
+Economics: annual savings = overhead of closed accounts + 3% discount on spend moved to the remaining distributors - carrying cost of buffers.
+Queries: read-only (no CREATE/MERGE/SET/DELETE/REMOVE/CALL), at most 60 rows come back, so aggregate or filter in Cypher. You get at most {max_q} queries before each plan.
+Every plan is rehearsed in 200 forked copies of the world, each hit by different seeded disruptions (distributor or manufacturer shortfalls, demand pull-ins, port delays, QA holds, onboarding slips). It is committed only if no forked world misses a customer order."""
+
+
+def opening(world):
+    rows = sorted(world["distributors"].items(), key=lambda kv: -kv[1]["spend"])
+    table = "\n".join(f"  {d:20} overhead ${v['overhead']:>7,}/yr   parts offered {sum(d in p['offers'] for p in world['parts'].values()):>4}"
+                      f"   est. spend ${v['spend']:>11,.0f}/yr" for d, v in rows)
+    return (f"Finance wants at least ${SAVINGS_TARGET:,}/year saved by consolidating distributor accounts. "
+            f"Current accounts:\n{table}\n\n"
+            "Propose a consolidation plan. It will be rehearsed in 200 simulated futures before anything is "
+            "committed, so you do not need to anticipate every risk up front: the rehearsal will report what breaks.")
+
+
+def digest(results, econ, n):
+    """The rehearsal report the agent reads: counts, the failing parts and a few real failure paths."""
+    red = [r for r in results if not r["ok"]]
+    lines = [f"Rehearsal: {len(red)} of {n} worlds missed customer orders "
+             f"({sum(r['missed_orders'] for r in red)} orders, ${sum(r['missed_value'] for r in red):,.0f} in total). "
+             f"Plan economics: {json.dumps(econ)}."]
+    if not red:
+        return lines[0] + " Every world survived."
+    by_part = collections.defaultdict(list)
+    for r in red:
+        by_part[r["explanation"]["part"]].append(r["explanation"])
+    lines.append("Limiting part in each failed world (mpn: failed worlds | live sources after the plan | sources the plan dropped):")
+    for mpn, exs in sorted(by_part.items(), key=lambda kv: -len(kv[1]))[:15]:
+        e = exs[0]
+        lines.append(f"  {mpn} ({e['mfr']}): {len(exs)} | {', '.join(e['live_sources']) or 'none'} | {', '.join(e['dropped_sources']) or 'none'}")
+    lines.append("Example failure paths read from the forked graphs:")
+    for r in red[:5]:
+        e, p = r["explanation"], r["explanation"]["path"]
+        cause = p["event"] if p else "; ".join(r["events"])
+        lines.append(f"  world {r['id']}: {cause} -> {e['part']} short ({e['have']} of {e['need']}) -> {e['board']} "
+                     f"-> {e['order']} for {e['customer']} ({e['tier']}), due {e['due']}")
+    return "\n".join(lines)
+
+
+def parse(text):
+    m = re.search(r"\{.*\}", text, re.S)
+    if not m:
+        raise ValueError("no JSON object found")
+    return json.loads(m.group(0))
+
+
+def validate(world, raw):
+    """Keep only entries that name real distributors and parts; report what was ignored."""
+    dists, parts, notes = set(world["distributors"]), world["parts"], []
+    p = plans.empty_plan(raw.get("title") or "Agent plan")
+    p["drop_distributors"] = [d for d in raw.get("drop_distributors", []) if d in dists]
+    notes += [f"unknown distributor {d!r}" for d in raw.get("drop_distributors", []) if d not in dists]
+    for m, ds in (raw.get("add_sources") or {}).items():
+        ds = [ds] if isinstance(ds, str) else list(ds)
+        if m not in parts:
+            notes.append(f"unknown part {m!r}")
+            continue
+        ok = [d for d in ds if d in dists and d not in p["drop_distributors"] and d not in parts[m]["offers"]]
+        notes += [f"add_sources {m}: {d} ignored (unknown, dropped, or already offers it)" for d in ds if d not in ok]
+        if ok:
+            p["add_sources"][m] = ok
+    for m, u in (raw.get("buffer") or {}).items():
+        if m in parts and isinstance(u, (int, float)) and u > 0:
+            p["buffer"][m] = int(u)
+        else:
+            notes.append(f"buffer {m!r} ignored")
+    for d, ms in (raw.get("keep_offers") or {}).items():
+        ok = [m for m in ms if m in parts and d in parts[m]["offers"]]
+        if d in dists and ok:
+            p["keep_offers"][d] = ok
+    return p, notes
+
+
+def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
+    """Generator of events for the CLI and the viewer."""
+    world = fleet.world
+    messages = [{"role": "user", "content": opening(world)}]
+    system = SYSTEM.replace("{max_q}", str(MAX_QUERIES))
+    yield {"type": "goal", "text": messages[0]["content"]}
+    for rnd in range(1, MAX_ROUNDS + 1):
+        queries = 0
+        while True:
+            yield {"type": "thinking", "round": rnd}
+            text = llm.ask(system, messages, backend)
+            messages.append({"role": "assistant", "content": text})
+            try:
+                turn = parse(text)
+            except (ValueError, json.JSONDecodeError) as e:
+                messages.append({"role": "user", "content": f"That was not a valid JSON object ({e}). Reply again with exactly one JSON object."})
+                continue
+            if turn.get("action") == "query":
+                if queries >= MAX_QUERIES:
+                    messages.append({"role": "user", "content": "Query budget for this round is used up. Submit a plan now."})
+                    continue
+                queries += 1
+                res = query.run(turn.get("cypher", ""))
+                yield {"type": "query", "round": rnd, "thought": turn.get("thought", ""), "cypher": turn.get("cypher", ""), "result": res}
+                messages.append({"role": "user", "content": "Query result: " + json.dumps(res, default=str)})
+                continue
+            if turn.get("action") == "plan":
+                break
+            messages.append({"role": "user", "content": 'Unknown action. Use "query" or "plan".'})
+        the_plan, notes = validate(world, turn.get("plan") or {})
+        econ = plans.economics(world, the_plan)
+        yield {"type": "plan", "round": rnd, "thought": turn.get("thought", ""), "plan": the_plan, "economics": econ, "notes": notes}
+        t0 = time.perf_counter()
+        results = []
+        for r in fleet.rehearse(the_plan, n=n, seed=seed):
+            results.append(r)
+            yield {"type": "fork", "round": rnd, "result": r}
+        results.sort(key=lambda r: r["id"])
+        elapsed = time.perf_counter() - t0
+        s = summarize(results)
+        yield {"type": "rehearsal", "round": rnd, "red": s["red"], "n": n, "seconds": round(elapsed, 2), "summary": s}
+        report = digest(results, econ, n)
+        if notes:
+            report += "\nIgnored plan entries: " + "; ".join(notes[:20])
+        if s["red"] == 0 and econ["net_annual_savings"] >= SAVINGS_TARGET:
+            yield {"type": "accepted", "round": rnd, "plan": the_plan, "economics": econ}
+            yield {"type": "committed", **committer.commit(the_plan, econ)}
+            return
+        ask = (f"Revise the plan so that no simulated world misses an order, while keeping net savings at least "
+               f"${SAVINGS_TARGET:,}/year. You may query the graph first.")
+        if s["red"] == 0:
+            ask = f"Every world survived, but net savings are below ${SAVINGS_TARGET:,}/year. Revise the plan."
+        messages.append({"role": "user", "content": report + "\n\n" + ask})
+    yield {"type": "gave_up", "rounds": MAX_ROUNDS}
+
+
+def main():
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+    with Fleet() as fleet:
+        for ev in run(fleet, n=n):
+            t = ev["type"]
+            if t == "goal":
+                print(ev["text"], "\n")
+            elif t == "thinking":
+                print(f"[round {ev['round']}] agent is thinking...", flush=True)
+            elif t == "query":
+                res = ev["result"]
+                got = res.get("error") or f"{len(res['rows'])} rows" + (" (truncated)" if res.get("truncated") else "")
+                print(f"  thought: {ev['thought']}\n  cypher:  {' '.join(ev['cypher'].split())}\n  -> {got}")
+            elif t == "plan":
+                p = ev["plan"]
+                print(f"  thought: {ev['thought']}\n  PLAN: {p['title']} | drop {p['drop_distributors']} | "
+                      f"{len(p['add_sources'])} new sources | {len(p['buffer'])} buffers | {ev['economics']}")
+                if ev["notes"]:
+                    print("  ignored:", ev["notes"][:5])
+            elif t == "rehearsal":
+                print(f"  REHEARSAL: {ev['red']}/{ev['n']} worlds red in {ev['seconds']}s  top parts {ev['summary']['top_parts'][:4]}\n")
+            elif t == "committed":
+                print(f"COMMITTED to {ev['store']}: {ev['title']} (net ${ev['net_annual_savings']:,}/yr)")
+            elif t == "gave_up":
+                print("No plan survived within", ev["rounds"], "rounds; nothing committed.")
+
+
+if __name__ == "__main__":
+    main()

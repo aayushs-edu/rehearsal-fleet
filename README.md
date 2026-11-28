@@ -16,7 +16,17 @@ The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -M
 ## Setup and run
 TODO: `pip install -r requirements.txt && python -m fleet.demo`
 
-Current calibration check (runs the status quo, the naive plan and the revised plan through 200 forks each):
+Agent loop (Claude proposes a plan, the fleet rehearses it in 200 forks, Claude reads the failures and revises; only a plan with zero failed worlds is written to `world/company.rl`):
+
+```
+.venv/bin/python -m agent.loop                      # replays the recorded Claude answers in agent/cache/, no key needed
+RF_LLM=claude-cli .venv/bin/python -m agent.loop    # record fresh answers via Claude Code (`claude -p`)
+RF_LLM=anthropic  .venv/bin/python -m agent.loop    # or via the Anthropic API (pip install anthropic, ANTHROPIC_API_KEY)
+```
+
+The forks always run live; only the model's answers are replayed. The agent reads the world through read-only Cypher (`fleet/query.py`, run on a throwaway copy) and the fleet's rehearsal reports.
+
+Calibration check (runs the status quo, the naive plan and the revised plan through 200 forks each):
 
 ```
 python -m venv .venv && .venv/bin/pip install -r requirements.txt

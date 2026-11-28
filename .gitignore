@@ -4,3 +4,4 @@ data/raw/
 tmp/
 *.pyc
 .DS_Store
+world/company.rl
