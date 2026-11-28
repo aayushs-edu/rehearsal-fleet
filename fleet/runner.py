@@ -22,8 +22,15 @@ _WORLD = None  # per-worker copy of the static world snapshot
 
 
 def snapshot(base=BASE):
-    """Read the static facts perturbations and economics need, once, in the parent."""
-    db = relate.connect(str(base))
+    """Read the static facts perturbations and economics need, once, in the parent.
+
+    Reads a temporary copy: opening a .rl file rewrites it even for reads, and the
+    committed base.rl must stay byte-identical.
+    """
+    tmp = tempfile.mkdtemp(prefix="rf-snapshot-")
+    copy = os.path.join(tmp, "base.rl")
+    shutil.copy(base, copy)
+    db = relate.connect(copy)
     parts = {r["mpn"]: dict(r) for r in db.execute(
         """MATCH (p:Part) OPTIONAL MATCH (d:Distributor)-[o:OFFERS]->(p)
            RETURN p.mpn AS mpn, p.manufacturer AS mfr, p.category AS category, p.unit_cost AS unit_cost,
@@ -40,6 +47,7 @@ def snapshot(base=BASE):
     customers = [dict(r) for r in db.execute("MATCH (c:Customer) RETURN c.id AS id, c.name AS name, c.tier AS tier ORDER BY c.id")]
     boards = [dict(r) for r in db.execute("MATCH (b:Board) RETURN b.name AS name, b.price AS price ORDER BY b.name")]
     del db
+    shutil.rmtree(tmp, ignore_errors=True)
     return {"parts": parts, "distributors": dists, "manufacturers": mfrs, "customers": customers, "boards": boards}
 
 
