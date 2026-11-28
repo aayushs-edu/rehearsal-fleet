@@ -114,8 +114,12 @@ def validate(world, raw):
     return p, notes
 
 
-def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
-    """Generator of events for the CLI and the viewer."""
+def run(fleet, n=200, seed=DEFAULT_SEED, backend=None, pace=0.0):
+    """Generator of events for the CLI and the viewer.
+
+    pace: seconds to hold each *replayed* answer before acting on it, so a live audience can
+    read the agent's turn. It never applies to fresh model calls or to the forks.
+    """
     world = fleet.world
     messages = [{"role": "user", "content": opening(world)}]
     system = SYSTEM.replace("{max_q}", str(MAX_QUERIES))
@@ -124,7 +128,9 @@ def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
         queries = 0
         while True:
             yield {"type": "thinking", "round": rnd}
-            text = llm.ask(system, messages, backend)
+            text, meta = llm.ask_with_meta(system, messages, backend)
+            if meta["replayed"] and pace:
+                time.sleep(pace)
             messages.append({"role": "assistant", "content": text})
             try:
                 turn = parse(text)
@@ -137,7 +143,8 @@ def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
                     continue
                 queries += 1
                 res = query.run(turn.get("cypher", ""))
-                yield {"type": "query", "round": rnd, "thought": turn.get("thought", ""), "cypher": turn.get("cypher", ""), "result": res}
+                yield {"type": "query", "round": rnd, "thought": turn.get("thought", ""), "cypher": turn.get("cypher", ""),
+                       "result": res, "llm": meta}
                 messages.append({"role": "user", "content": "Query result: " + json.dumps(res, default=str)})
                 continue
             if turn.get("action") == "plan":
@@ -145,7 +152,8 @@ def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
             messages.append({"role": "user", "content": 'Unknown action. Use "query" or "plan".'})
         the_plan, notes = validate(world, turn.get("plan") or {})
         econ = plans.economics(world, the_plan)
-        yield {"type": "plan", "round": rnd, "thought": turn.get("thought", ""), "plan": the_plan, "economics": econ, "notes": notes}
+        yield {"type": "plan", "round": rnd, "thought": turn.get("thought", ""), "plan": the_plan, "economics": econ,
+               "notes": notes, "llm": meta}
         t0 = time.perf_counter()
         results = []
         for r in fleet.rehearse(the_plan, n=n, seed=seed):
@@ -154,7 +162,8 @@ def run(fleet, n=200, seed=DEFAULT_SEED, backend=None):
         results.sort(key=lambda r: r["id"])
         elapsed = time.perf_counter() - t0
         s = summarize(results)
-        yield {"type": "rehearsal", "round": rnd, "red": s["red"], "n": n, "seconds": round(elapsed, 2), "summary": s}
+        yield {"type": "rehearsal", "round": rnd, "red": s["red"], "n": n, "seconds": round(elapsed, 2), "summary": s,
+               "missed_orders": sum(r["missed_orders"] for r in results), "procs": fleet.procs}
         report = digest(results, econ, n)
         if notes:
             report += "\nIgnored plan entries: " + "; ".join(notes[:20])

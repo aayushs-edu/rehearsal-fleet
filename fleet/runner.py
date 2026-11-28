@@ -46,9 +46,13 @@ def snapshot(base=BASE):
         "MATCH (m:Manufacturer)-[:MAKES]->(p) RETURN m.name AS name, m.country AS country, count(p) AS n")}
     customers = [dict(r) for r in db.execute("MATCH (c:Customer) RETURN c.id AS id, c.name AS name, c.tier AS tier ORDER BY c.id")]
     boards = [dict(r) for r in db.execute("MATCH (b:Board) RETURN b.name AS name, b.price AS price ORDER BY b.name")]
+    counts = {"nodes": next(iter(db.execute("MATCH (n) RETURN count(n) AS c")))["c"],
+              "edges": next(iter(db.execute("MATCH ()-[r]->() RETURN count(r) AS c")))["c"],
+              "orders": next(iter(db.execute("MATCH (o:Order) RETURN count(o) AS c")))["c"]}
     del db
     shutil.rmtree(tmp, ignore_errors=True)
-    return {"parts": parts, "distributors": dists, "manufacturers": mfrs, "customers": customers, "boards": boards}
+    return {"parts": parts, "distributors": dists, "manufacturers": mfrs, "customers": customers, "boards": boards,
+            "counts": counts, "bytes": os.path.getsize(base)}
 
 
 def _init(world):
@@ -70,7 +74,8 @@ def run_fork(task):
     finally:
         del db
         os.remove(path)
-    result.update(id=fork_id, events=[e["text"] for e in events], kinds=[e["kind"] for e in events], ms=round((time.perf_counter() - t0) * 1000))
+    result.update(id=fork_id, file=os.path.basename(path), events=[e["text"] for e in events],
+                  kinds=[e["kind"] for e in events], ms=round((time.perf_counter() - t0) * 1000))
     return result
 
 

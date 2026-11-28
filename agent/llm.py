@@ -31,21 +31,28 @@ def _key(system, messages):
 
 def ask(system, messages, backend=None):
     """messages: [{"role": "user"|"assistant", "content": str}, ...] ending with a user turn."""
+    return ask_with_meta(system, messages, backend)[0]
+
+
+def ask_with_meta(system, messages, backend=None):
+    """Like ask(), plus {"replayed": bool, "backend", "seconds"} for the viewer."""
     backend = backend or os.environ.get("RF_LLM", "replay")
     path = CACHE / f"{_key(system, messages)}.json"
     if path.exists():
-        return json.loads(path.read_text())["response"]
+        saved = json.loads(path.read_text())
+        return saved["response"], {"replayed": True, "backend": saved["backend"], "seconds": saved["seconds"]}
     if backend == "replay":
         raise MissingAnswer(
             f"No saved answer for this conversation ({path.name}). Record one with "
             "RF_LLM=claude-cli (Claude subscription) or RF_LLM=anthropic (API key).")
     t0 = time.time()
     text = {"claude-cli": _claude_cli, "anthropic": _anthropic}[backend](system, messages)
+    seconds = round(time.time() - t0, 1)
     CACHE.mkdir(exist_ok=True)
-    path.write_text(json.dumps({"model": MODEL, "backend": backend, "seconds": round(time.time() - t0, 1),
+    path.write_text(json.dumps({"model": MODEL, "backend": backend, "seconds": seconds,
                                 "system": system, "messages": messages, "response": text},
                                indent=1, ensure_ascii=False))
-    return text
+    return text, {"replayed": False, "backend": backend, "seconds": seconds}
 
 
 def _claude_cli(system, messages):

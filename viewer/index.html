@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal Fleet</title>
+<style>
+@font-face { font-family: "Plex Condensed"; font-weight: 400; src: url(fonts/IBMPlexSansCondensed-Regular.woff2) format("woff2"); }
+@font-face { font-family: "Plex Condensed"; font-weight: 500; src: url(fonts/IBMPlexSansCondensed-Medium.woff2) format("woff2"); }
+@font-face { font-family: "Plex Condensed"; font-weight: 600; src: url(fonts/IBMPlexSansCondensed-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: "Plex Condensed"; font-weight: 700; src: url(fonts/IBMPlexSansCondensed-Bold.woff2) format("woff2"); }
+
+:root {
+  --mask: #123049;        /* blue solder mask */
+  --substrate: #0d2234;   /* panel rails, feed */
+  --substrate-2: #163a57; /* raised surfaces */
+  --silk: #edebe3;        /* silkscreen white */
+  --silk-dim: #9fb0bf;
+  --gold: #c8a25a;        /* ENIG pads and traces */
+  --pass: #43b58a;
+  --fail: #e5484d;
+  --line: #24506f;
+  --code: #0a1b29;
+  --font: "Plex Condensed", "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--mask); color: var(--silk); font-family: var(--font); font-size: 17px; line-height: 1.4; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+button { font: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+/* Header */
+header { display: flex; align-items: center; gap: 2rem; padding: .8rem 1.75rem; border-bottom: 1px solid var(--line); }
+.brand h1 { margin: 0; font-size: 1.9rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+.brand p { margin: .3rem 0 0; color: var(--silk-dim); font-size: 1rem; max-width: 46ch; }
+.store { margin-left: auto; display: flex; gap: 1.6rem; font-variant-numeric: tabular-nums; }
+.store div { display: flex; flex-direction: column; }
+.store b { font-size: 1.15rem; font-weight: 600; }
+.store span { font-size: .82rem; color: var(--silk-dim); }
+#run { background: var(--gold); color: #1b1406; border: 0; border-radius: 6px; padding: .75rem 1.4rem; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+#run:disabled { background: var(--substrate-2); color: var(--silk-dim); cursor: default; }
+
+/* Layout */
+main { flex: 1; display: grid; grid-template-columns: minmax(360px, 31rem) minmax(0, 1fr); min-height: 0; }
+#feed { background: var(--substrate); border-right: 1px solid var(--line); overflow-y: auto; padding: 1.25rem 1.25rem 3rem; }
+#stage { padding: .9rem 1.75rem .6rem; display: flex; flex-direction: column; gap: .8rem; min-width: 0; overflow-y: auto; }
+@media (min-width: 981px) { body { height: 100vh; overflow: hidden; } }
+
+/* Feed */
+.empty { color: var(--silk-dim); }
+.item { padding: .9rem 0 1rem; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.who { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--silk-dim); margin-bottom: .35rem; }
+.who strong { color: var(--silk); font-weight: 600; }
+.thought { margin: 0 0 .6rem; font-size: 1.02rem; }
+pre.cypher { margin: 0; background: var(--code); border: 1px solid var(--line); border-radius: 6px; padding: .65rem .75rem; font: 12.5px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; color: #c9d6e2; max-height: 13rem; overflow: auto; }
+pre.cypher .k { color: var(--gold); }
+.result { margin-top: .45rem; font-size: .9rem; color: var(--silk-dim); }
+.result button { background: none; border: 0; color: var(--silk); text-decoration: underline; padding: 0; cursor: pointer; }
+.rows { margin-top: .5rem; overflow-x: auto; }
+.rows table { border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.rows td, .rows th { padding: .2rem .5rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
+.rows th { color: var(--silk-dim); font-weight: 500; }
+.goal table { width: 100%; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; margin-top: .5rem; }
+.goal td { padding: .18rem 0; border-bottom: 1px solid var(--line); }
+.goal td.n { text-align: right; color: var(--silk-dim); }
+.plan h3 { margin: .1rem 0 .5rem; font-size: 1.15rem; font-weight: 600; line-height: 1.25; }
+.money { display: flex; align-items: baseline; gap: .6rem; margin: .4rem 0; }
+.money b { font-size: 1.7rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--gold); }
+.money span { color: var(--silk-dim); }
+.changes { margin: .3rem 0 0; padding-left: 1.1rem; }
+.changes li { margin: .1rem 0; }
+.verdict { font-size: 1.1rem; font-weight: 600; }
+.verdict.bad { color: var(--fail); }
+.verdict.good { color: var(--pass); }
+.committed { margin-top: .5rem; border: 1px solid var(--pass); border-radius: 8px; padding: .9rem 1rem; background: rgba(67, 181, 138, .08); }
+.committed .verdict { font-size: 1.2rem; }
+
+/* Stage */
+.rounds { display: flex; gap: .5rem; min-height: 2.2rem; }
+.rounds button { background: transparent; color: var(--silk-dim); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; font-size: .95rem; }
+.rounds button[aria-pressed="true"] { background: var(--substrate-2); color: var(--silk); border-color: var(--gold); }
+.rounds button .dot { display: inline-block; width: .55rem; height: .55rem; border-radius: 50%; margin-right: .4rem; background: var(--silk-dim); vertical-align: .05rem; }
+.rounds button.red .dot { background: var(--fail); }
+.rounds button.green .dot { background: var(--pass); }
+.counter { display: flex; align-items: baseline; gap: 1rem; min-height: 4.2rem; }
+.counter .big { font-size: 4.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.counter .big.bad { color: var(--fail); }
+.counter .big.good { color: var(--pass); }
+.counter .label { font-size: 1.35rem; color: var(--silk); max-width: 30ch; }
+.counter .label small { display: block; font-size: .95rem; color: var(--silk-dim); }
+
+/* The panel: 200 boards on one production panel */
+.panel { position: relative; background: var(--substrate); border-radius: 10px; padding: 1.9rem 2.2rem; }
+.panel .rail { position: absolute; left: 2.2rem; right: 2.2rem; font-size: .8rem; color: var(--silk-dim); display: flex; justify-content: space-between; gap: 1rem; white-space: nowrap; overflow: hidden; }
+.panel .rail.top { top: .55rem; }
+.panel .rail.bottom { bottom: .5rem; }
+.panel .hole { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--mask); box-shadow: inset 0 0 0 3px var(--gold); }
+.panel .hole.tl { top: .7rem; left: .7rem; } .panel .hole.tr { top: .7rem; right: .7rem; }
+.panel .hole.bl { bottom: .7rem; left: .7rem; } .panel .hole.br { bottom: .7rem; right: .7rem; }
+.grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; }
+.tile { position: relative; aspect-ratio: 1.75; border-radius: 3px; border: 1px solid var(--line); background: transparent; padding: 0; cursor: default; transition: background-color .18s ease-out, border-color .18s ease-out; }
+.tile.pass { background: var(--pass); border-color: var(--pass); }
+.tile.fail { background: var(--fail); border-color: var(--fail); cursor: pointer; }
+.tile.fail::before, .tile.fail::after { content: ""; position: absolute; left: 18%; right: 18%; top: 50%; height: 2px; background: var(--silk); border-radius: 1px; }
+.tile.fail::before { transform: rotate(32deg); } .tile.fail::after { transform: rotate(-32deg); }
+.tile.selected { outline: 3px solid var(--gold); outline-offset: 2px; z-index: 1; }
+.ticker { font-size: .9rem; color: var(--silk-dim); min-height: 1.3rem; font-variant-numeric: tabular-nums; }
+.ticker b { color: var(--silk); font-weight: 500; }
+
+/* Failure path: pads joined by gold traces */
+.inspector { min-height: 8rem; }
+.inspector .hint { color: var(--silk-dim); }
+.inspector h2 { margin: 0 0 .7rem; font-size: 1.15rem; font-weight: 600; }
+.path { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.node { position: relative; padding: 0 .9rem 0 0; }
+.node .pad { width: 16px; height: 16px; border-radius: 50%; background: var(--gold); margin-bottom: .55rem; position: relative; z-index: 1; }
+.node.cause .pad { background: var(--fail); }
+.node:not(:last-child)::after { content: ""; position: absolute; top: 7px; left: 16px; right: 0; height: 2px; background: var(--gold); }
+.node .kind { font-size: .8rem; color: var(--silk-dim); }
+.node .name { font-weight: 600; font-size: 1rem; line-height: 1.25; word-break: break-word; }
+.node .detail { font-size: .86rem; color: var(--silk-dim); margin-top: .15rem; }
+.why { margin-top: .9rem; font-size: .98rem; }
+.why .dropped { color: var(--gold); }
+.meta { margin-top: .4rem; font-size: .85rem; color: var(--silk-dim); }
+
+footer { padding: .55rem 1.75rem; border-top: 1px solid var(--line); color: var(--silk-dim); font-size: .95rem; min-height: 2.6rem; font-variant-numeric: tabular-nums; }
+footer b { color: var(--silk); font-weight: 600; }
+
+@media (max-width: 980px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  .counter { flex-wrap: wrap; }
+  .panel { padding: 1.9rem 1rem; }
+  .panel .rail { left: 1.9rem; right: 1.9rem; }
+  #feed { max-height: none; border-right: 0; border-bottom: 1px solid var(--line); order: 2; }
+  header { flex-wrap: wrap; }
+  .store { margin-left: 0; flex-wrap: wrap; }
+  .grid { grid-template-columns: repeat(10, 1fr); }
+  .path { grid-auto-flow: row; }
+  .node:not(:last-child)::after { display: none; }
+  .counter .big { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>Rehearsal Fleet</h1>
+    <p>Before the agent changes the real supply chain, it rehearses the change in 200 forked copies of it.</p>
+  </div>
+  <div class="store" id="store" aria-label="The world every fork is copied from"></div>
+  <button id="run" type="button">Run rehearsal</button>
+</header>
+<main>
+  <aside id="feed" aria-live="polite">
+    <p class="empty">Press Run rehearsal. The agent will read the supply-chain graph, propose a plan, and see it tested in 200 forked worlds before anything is written.</p>
+  </aside>
+  <section id="stage">
+    <div class="rounds" id="rounds"></div>
+    <div class="counter" id="counter"><div class="label">Each tile below is one copy of the world. It turns red if any customer order is missed in that future.</div></div>
+    <div class="panel">
+      <span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span>
+      <div class="rail top"><span id="rail-left">Waiting for a plan</span><span id="rail-right"></span></div>
+      <div class="grid" id="grid"></div>
+      <div class="rail bottom"><span>Red with an X: the plan missed a customer order in that world</span><span>Green: every order shipped</span></div>
+    </div>
+    <div class="ticker" id="ticker"></div>
+    <div class="inspector" id="inspector"></div>
+  </section>
+</main>
+<footer id="footer">Forks run live on this machine. The agent's answers replay from agent/cache/ unless recording.</footer>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const fmt = (n) => Number(n).toLocaleString("en-US");
+const money = (n) => "$" + fmt(Math.round(n));
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+const state = { n: 200, rounds: {}, current: null, viewing: null, selected: null, running: false };
+
+async function loadWorld() {
+  const w = await (await fetch("/api/world")).json();
+  state.world = w;
+  $("#store").innerHTML = [
+    [w.store, (w.bytes / 1e6).toFixed(1) + " MB single-file Relate store"],
+    [fmt(w.nodes), "nodes"], [fmt(w.edges), "relationships"],
+    [w.boards + " boards", fmt(w.parts) + " real parts"],
+  ].map(([b, s]) => `<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+  buildGrid(null);
+}
+
+function buildGrid(round) {
+  const g = $("#grid");
+  g.innerHTML = "";
+  const r = round && state.rounds[round];
+  for (let i = 0; i < state.n; i++) {
+    const t = document.createElement("button");
+    t.type = "button";
+    t.className = "tile";
+    t.dataset.id = i;
+    t.tabIndex = -1;
+    const res = r && r.results[i];
+    if (res) paintTile(t, res);
+    g.appendChild(t);
+  }
+  if (state.selected && state.selected.round === round) markSelected(state.selected.id);
+}
+
+function paintTile(t, res) {
+  t.classList.add(res.ok ? "pass" : "fail");
+  t.title = res.ok ? `World ${res.id}: every order shipped` : `World ${res.id}: ${res.missed_orders} orders missed. Click for the cause.`;
+  t.setAttribute("aria-label", t.title);
+  if (!res.ok) t.tabIndex = 0;
+}
+
+function markSelected(id) {
+  document.querySelectorAll(".tile.selected").forEach((x) => x.classList.remove("selected"));
+  const t = document.querySelector(`.tile[data-id="${id}"]`);
+  if (t) t.classList.add("selected");
+}
+
+$("#grid").addEventListener("click", (e) => {
+  const t = e.target.closest(".tile.fail");
+  if (!t) return;
+  const res = state.rounds[state.viewing].results[t.dataset.id];
+  select(state.viewing, res);
+});
+
+function select(round, res) {
+  state.selected = { round, id: res.id };
+  markSelected(res.id);
+  showPath(res);
+}
+
+function showPath(res) {
+  const e = res.explanation, p = e.path;
+  const via = p ? { kind: p.via_label, name: p.via } : null;
+  const nodes = [
+    { cls: "cause", kind: "Disruption in this world", name: p ? p.event : res.events.join("; ") },
+    via && { kind: via.kind, name: via.name, detail: via.kind === "Distributor" ? "the part's remaining source" : via.kind === "Customer" ? "demand pulled in" : "" },
+    { kind: "Part", name: e.part, detail: `${e.mfr}, short ${fmt(e.have)} of ${fmt(e.need)} needed` },
+    { kind: "Board", name: e.board, detail: "cannot be built in full" },
+    { kind: "Order", name: e.order, detail: `due ${e.due}, ${money(e.value)}` },
+    { kind: "Customer", name: e.customer, detail: e.tier + " account" },
+  ].filter(Boolean);
+  const dropped = e.dropped_sources.length
+    ? `The plan dropped <span class="dropped">${esc(e.dropped_sources.join(" and "))}</span> as ${e.dropped_sources.length > 1 ? "sources" : "a source"} for ${esc(e.part)}, leaving ${esc(e.live_sources.join(" and ") || "no distributor")}.`
+    : `${esc(e.part)} still had ${esc(e.live_sources.join(" and ") || "no distributor")}; the disruption alone was enough.`;
+  $("#inspector").innerHTML = `
+    <h2>World ${res.id}: ${res.missed_orders} ${res.missed_orders === 1 ? "order" : "orders"} missed, ${money(res.missed_value)} at risk</h2>
+    <div class="path">${nodes.map((n) => `
+      <div class="node ${n.cls || ""}"><div class="pad"></div>
+        <div class="kind">${esc(n.kind)}</div><div class="name">${esc(n.name)}</div>
+        ${n.detail ? `<div class="detail">${esc(n.detail)}</div>` : ""}</div>`).join("")}</div>
+    <div class="why">${dropped}</div>
+    <div class="meta">Path read from ${esc(res.file)} by a Cypher query before the file was deleted. Events in this world: ${esc(res.events.join("; "))}.</div>`;
+}
+
+function viewRound(round) {
+  state.viewing = round;
+  const r = state.rounds[round];
+  document.querySelectorAll(".rounds button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.round === round)));
+  $("#rail-left").textContent = `Plan ${round}: ${r.plan.title}`;
+  $("#rail-right").textContent = `${state.n} forks of ${state.world.store}`;
+  buildGrid(round);
+  renderCounter(round);
+  const sel = state.selected && state.selected.round === round ? r.results[state.selected.id] : null;
+  if (sel) showPath(sel);
+  else if (r.done) autoSelect(round);
+  else $("#inspector").innerHTML = "";
+}
+
+function renderCounter(round) {
+  const r = state.rounds[round];
+  const done = r.done ? r.red : r.redSoFar;
+  const cls = r.done ? (r.red ? "bad" : "good") : (r.redSoFar ? "bad" : "");
+  const label = r.done
+    ? (r.red ? `of ${state.n} worlds miss a customer order<small>${fmt(r.missed)} orders missed across them. Rehearsed in ${r.seconds.toFixed(2)} s.</small>`
+             : `of ${state.n} worlds miss an order<small>Every world survived. Rehearsed in ${r.seconds.toFixed(2)} s.</small>`)
+    : `worlds failing so far<small>${r.count} of ${state.n} rehearsed</small>`;
+  $("#counter").innerHTML = `<div class="big ${cls}">${done}</div><div class="label">${label}</div>`;
+}
+
+function autoSelect(round) {
+  const r = state.rounds[round];
+  const reds = Object.values(r.results).filter((x) => !x.ok);
+  if (!reds.length) {
+    $("#inspector").innerHTML = `<h2>All ${state.n} worlds shipped every order</h2><p class="hint">No forked future missed a customer order under this plan, so it can be written to the real store.</p>`;
+    return;
+  }
+  const pick = reds.find((x) => x.explanation.tier === "Strategic" && x.explanation.path) || reds.find((x) => x.explanation.path) || reds[0];
+  select(round, pick);
+}
+
+/* Feed rendering */
+function feed(html, cls = "") {
+  const f = $("#feed");
+  if (f.querySelector(".empty")) f.innerHTML = "";
+  const d = document.createElement("div");
+  d.className = "item " + cls;
+  d.innerHTML = html;
+  f.appendChild(d);
+  f.scrollTop = f.scrollHeight;
+  return d;
+}
+
+function who(llm) {
+  if (!llm) return "";
+  const how = llm.replayed ? `recorded answer, originally ${llm.seconds} s` : `live, ${llm.seconds} s`;
+  return `<div class="who"><strong>Claude</strong><span>${esc(how)}</span></div>`;
+}
+
+function cypherHtml(q) {
+  const kw = /\b(OPTIONAL MATCH|MATCH|WITH|WHERE|RETURN|ORDER BY|LIMIT|UNWIND|CASE|WHEN|THEN|ELSE|END|AND|OR|NOT|IN|AS|DESC|ASC|DISTINCT|COUNT|EXISTS)\b/g;
+  const pretty = q.replace(/\s+/g, " ").replace(/\s(OPTIONAL MATCH|MATCH|WITH|WHERE|RETURN|ORDER BY|LIMIT|UNWIND)\b/g, "\n$1").trim();
+  return esc(pretty).replace(kw, '<span class="k">$1</span>');
+}
+
+function rowsTable(rows) {
+  if (!rows.length) return "";
+  const cols = Object.keys(rows[0]);
+  const cell = (v) => esc(typeof v === "object" ? JSON.stringify(v) : v);
+  return `<table><tr>${cols.map((c) => `<th>${esc(c)}</th>`).join("")}</tr>${rows.slice(0, 12).map((r) =>
+    `<tr>${cols.map((c) => `<td>${cell(r[c])}</td>`).join("")}</tr>`).join("")}</table>`;
+}
+
+function onEvent(ev) {
+  switch (ev.type) {
+    case "start":
+      state.n = ev.n; state.rounds = {}; state.selected = null;
+      $("#rounds").innerHTML = ""; $("#inspector").innerHTML = ""; $("#ticker").textContent = "";
+      $("#feed").innerHTML = "";
+      $("#footer").textContent = "Rehearsing. Forks run live on this machine.";
+      break;
+    case "goal": {
+      const lines = ev.text.split("\n");
+      const rows = lines.filter((l) => /overhead \$/.test(l)).map((l) => {
+        const m = l.trim().match(/^(.+?)\s+overhead \$\s*([\d,]+)\/yr\s+parts offered\s+(\d+)/);
+        return m ? `<tr><td>${esc(m[1])}</td><td class="n">${esc(m[3])} parts</td><td class="n">$${esc(m[2])} a year</td></tr>` : "";
+      }).join("");
+      feed(`<div class="who"><strong>Goal from finance</strong><span>${state.world.distributors} distributor accounts</span></div>
+            <p class="thought">${esc(lines[0])}</p><table>${rows}</table>`, "goal");
+      break;
+    }
+    case "query": {
+      const res = ev.result;
+      const n = res.error ? null : res.rows.length;
+      const d = feed(`${who(ev.llm)}<p class="thought">${esc(ev.thought)}</p><pre class="cypher">${cypherHtml(ev.cypher)}</pre>
+        <div class="result">${res.error ? "Query error: " + esc(res.error)
+          : `Relate returned ${n} ${n === 1 ? "row" : "rows"}${res.truncated ? " (first 60)" : ""}. <button type="button">Show rows</button>`}</div>
+        <div class="rows" hidden>${res.error ? "" : rowsTable(res.rows)}</div>`, "query");
+      const b = d.querySelector(".result button");
+      if (b) b.addEventListener("click", () => { const r = d.querySelector(".rows"); r.hidden = !r.hidden; b.textContent = r.hidden ? "Show rows" : "Hide rows"; });
+      break;
+    }
+    case "plan": {
+      const p = ev.plan, e = ev.economics;
+      const changes = [];
+      if (p.drop_distributors.length) changes.push(`Close the ${p.drop_distributors.join(", ")} accounts`);
+      const adds = Object.keys(p.add_sources).length;
+      if (adds) changes.push(`List ${adds} ${adds === 1 ? "part" : "parts"} at another distributor`);
+      const bufs = Object.keys(p.buffer).length;
+      if (bufs) changes.push(`Buy safety stock for ${bufs} ${bufs === 1 ? "part" : "parts"} (${money(e.buffer_value)})`);
+      const keeps = Object.values(p.keep_offers).flat().length;
+      if (keeps) changes.push(`Keep ${keeps} offers on dropped accounts`);
+      feed(`${who(ev.llm)}<p class="thought">${esc(ev.thought)}</p>
+        <h3>Plan ${ev.round}: ${esc(p.title)}</h3>
+        <div class="money"><b>${money(e.net_annual_savings)}</b><span>net savings a year</span></div>
+        <ul class="changes">${changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`, "plan");
+      state.rounds[ev.round] = { plan: p, results: {}, count: 0, redSoFar: 0, done: false };
+      state.current = ev.round;
+      const b = document.createElement("button");
+      b.type = "button"; b.dataset.round = ev.round; b.innerHTML = `<span class="dot"></span>Plan ${ev.round}`;
+      b.addEventListener("click", () => viewRound(ev.round));
+      $("#rounds").appendChild(b);
+      state.selected = null;
+      viewRound(ev.round);
+      break;
+    }
+    case "fork": {
+      const r = state.rounds[ev.round], res = ev.result;
+      r.results[res.id] = res; r.count++;
+      if (!res.ok) r.redSoFar++;
+      if (state.viewing === ev.round) {
+        const t = document.querySelector(`.tile[data-id="${res.id}"]`);
+        if (t) paintTile(t, res);
+        renderCounter(ev.round);
+      }
+      $("#ticker").innerHTML = `<b>${esc(res.file)}</b> copied from base.rl, plan and disruptions written, scored, deleted in ${res.ms} ms`;
+      break;
+    }
+    case "rehearsal": {
+      const r = state.rounds[ev.round];
+      Object.assign(r, { done: true, red: ev.red, seconds: ev.seconds, missed: ev.missed_orders });
+      document.querySelector(`.rounds button[data-round="${ev.round}"]`).classList.add(ev.red ? "red" : "green");
+      if (state.viewing === ev.round) { renderCounter(ev.round); autoSelect(ev.round); }
+      $("#ticker").innerHTML = `${state.n} worlds rehearsed in <b>${ev.seconds.toFixed(2)} s</b> on ${ev.procs} worker processes. Every fork file has been deleted.`;
+      feed(ev.red
+        ? `<div class="verdict bad">${ev.red} of ${ev.n} worlds missed customer orders</div><p class="result">The failure paths go back to the agent. Nothing has been written.</p>`
+        : `<div class="verdict good">All ${ev.n} worlds survived</div>`, "rehearsal");
+      break;
+    }
+    case "committed":
+      feed(`<div class="committed"><div class="verdict good">Committed to ${esc(ev.store)}</div>
+        <p class="result">Plan "${esc(ev.title)}" was written to the company's real store, saving ${money(ev.net_annual_savings)} a year. It is change ${ev.changes} in that store.</p></div>`);
+      break;
+    case "gave_up":
+      feed(`<div class="verdict bad">No plan survived in ${ev.rounds} rounds, so nothing was committed.</div>`);
+      break;
+    case "error":
+      feed(`<div class="verdict bad">The run stopped: ${esc(ev.message)}</div><p class="result">See the terminal running fleet.demo for details.</p>`);
+      finish();
+      break;
+    case "end":
+      $("#footer").innerHTML = `<b>${fmt(ev.forks)} forked worlds</b> rehearsed in <b>${ev.fork_seconds.toFixed(1)} s</b> on ${ev.procs} worker processes. Each was a copy of world/base.rl that was opened, changed, scored and deleted. The base file was never touched.`;
+      finish();
+      { const v = new URLSearchParams(location.search).get("view"); if (v && state.rounds[v]) viewRound(+v); }
+      break;
+  }
+}
+
+function finish() {
+  state.running = false;
+  if (state.es) state.es.close();
+  $("#run").disabled = false;
+  $("#run").textContent = "Run again";
+}
+
+$("#run").addEventListener("click", () => {
+  if (state.running) return;
+  state.running = true;
+  $("#run").disabled = true;
+  $("#run").textContent = "Rehearsing";
+  const pace = new URLSearchParams(location.search).get("pace") ?? "1.4";
+  const es = new EventSource(`/api/run?n=200&pace=${encodeURIComponent(pace)}`);
+  state.es = es;
+  es.onmessage = (m) => onEvent(JSON.parse(m.data));
+  es.onerror = () => { if (state.running) { feed(`<div class="verdict bad">Lost the connection to fleet.demo. Is it still running?</div>`); finish(); } };
+});
+
+loadWorld()
+  .then(() => { if (new URLSearchParams(location.search).has("autorun")) $("#run").click(); })
+  .catch(() => { $("#feed").innerHTML = `<p class="empty">Could not reach fleet.demo. Start it with python -m fleet.demo.</p>`; });
+</script>
+</body>
+</html>
