@@ -10,6 +10,7 @@ from fleet.runner import BASE
 
 WRITE = re.compile(r"\b(CREATE|MERGE|SET|DELETE|DETACH|REMOVE|DROP|LOAD|CALL)\b", re.I)
 MAX_ROWS = 60
+TIMEOUT_S = 5
 
 
 def _plain(v):
@@ -24,6 +25,8 @@ def _plain(v):
 
 def run(cypher, base=BASE):
     """Return {"rows": [...], "truncated": bool} or {"error": "..."}."""
+    if not isinstance(cypher, str) or not cypher.strip():
+        return {"error": "cypher must be a non-empty string"}
     if WRITE.search(cypher):
         return {"error": "read-only: CREATE/MERGE/SET/DELETE/REMOVE/DROP/LOAD/CALL are not allowed"}
     tmp = tempfile.mkdtemp(prefix="rf-query-")
@@ -31,6 +34,7 @@ def run(cypher, base=BASE):
     shutil.copy(base, path)
     try:
         db = relate.connect(path)
+        db.statement_timeout = TIMEOUT_S
         try:
             rows = []
             for i, r in enumerate(db.execute(cypher)):

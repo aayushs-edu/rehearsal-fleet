@@ -6,6 +6,8 @@ walk from the event to the missed order through the graph.
 """
 import random
 
+from fleet.score import WINDOW_DAYS
+
 # kind -> weight
 KINDS = {
     "distributor_cut": 0.30,
@@ -69,20 +71,23 @@ def _draw_demand_spike(rng, world, eid):
 
 
 def _draw_logistics_delay(rng, world, eid):
-    cc = rng.choice(list(PORTS))
-    days = rng.choice([14, 21, 35])
-    return {"id": eid, "kind": "logistics_delay", "target": ("Country", cc), "days": days,
-            "text": f"Port congestion at {PORTS[cc]}: {COUNTRY_NAME[cc]}-origin shipments +{days // 7} weeks"}
+    by_port = {cc: [m for m, c in world["manufacturers"].items() if c["country"] == cc and c["parts"] >= 2] for cc in PORTS}
+    cc = rng.choice([cc for cc, ms in by_port.items() if ms])
+    mfrs = by_port[cc]
+    m = rng.choices(mfrs, weights=[world["manufacturers"][x]["parts"] for x in mfrs])[0]
+    days = rng.choice([21, 35, 42])
+    return {"id": eid, "kind": "logistics_delay", "target": ("Manufacturer", m), "days": days,
+            "text": f"Port congestion at {PORTS[cc]}: {m} shipments +{days // 7} weeks"}
 
 
 def _draw_quality_hold(rng, world, eid):
     mfr, cat = _pick_family(rng, _families(world), 3)
     return {"id": eid, "kind": "quality_hold", "target": ("Manufacturer", mfr), "cat": cat,
-            "text": f"Incoming QA quarantines on-hand {mfr} {cat.lower()}s (counterfeit-lot alert)"}
+            "text": f"Incoming QA quarantines the on-hand lot of {mfr} {cat.lower()}s (counterfeit-lot alert)"}
 
 
 def _draw_onboarding_slip(rng, world, eid):
-    days = rng.choice([14, 21, 35])
+    days = rng.choice([14, 35, 42])
     return {"id": eid, "kind": "onboarding_slip", "days": days, "target": None,
             "text": f"Supplier onboarding for re-sourced parts slips by {days // 7} weeks"}
 
@@ -91,29 +96,34 @@ def apply(db, events):
     for e in events:
         db.execute("CREATE (:Event {id:$id, kind:$kind, text:$text})", e)
         kind, tgt = e["kind"], e["target"]
-        p = {"id": e["id"], "f": e.get("factor"), "days": e.get("days"), "mfr": e.get("mfr"), "cat": e.get("cat")}
+        p = {"id": e["id"], "f": e.get("factor"), "days": e.get("days"), "mfr": e.get("mfr"), "cat": e.get("cat"),
+             "window": WINDOW_DAYS}
         if kind == "distributor_cut":
             db.execute("MATCH (e:Event {id:$id}) MATCH (d:Distributor {name:$t}) CREATE (e)-[:HITS]->(d)", {**p, "t": tgt[1]})
             db.execute("""MATCH (d:Distributor {name:$t})-[o:OFFERS]->(p:Part)
                           WHERE p.manufacturer = $mfr
-                          SET o.alloc = toInteger(o.alloc * $f), o.hit = $id""", {**p, "t": tgt[1]})
+                          SET o.alloc = toInteger(o.alloc * $f), o.hits = coalesce(o.hits, []) + $id""", {**p, "t": tgt[1]})
         elif kind == "manufacturer_allocation":
             db.execute("MATCH (e:Event {id:$id}) MATCH (m:Manufacturer {name:$t}) CREATE (e)-[:HITS]->(m)", {**p, "t": tgt[1]})
             db.execute("""MATCH (m:Manufacturer {name:$t})-[:MAKES]->(p:Part {category:$cat})<-[o:OFFERS]-(:Distributor)
-                          SET o.alloc = toInteger(o.alloc * $f), o.hit = $id""", {**p, "t": tgt[1]})
+                          SET o.alloc = toInteger(o.alloc * $f), o.hits = coalesce(o.hits, []) + $id""", {**p, "t": tgt[1]})
         elif kind == "demand_spike":
             db.execute("MATCH (e:Event {id:$id}) MATCH (c:Customer {id:$t}) CREATE (e)-[:HITS]->(c)", {**p, "t": tgt[1]})
             db.execute("""MATCH (o:Order)-[:PLACED_BY]->(c:Customer {id:$t})
-                          SET o.qty = toInteger(ceil(o.qty * $f)), o.hit = $id""", {**p, "t": tgt[1]})
+                          SET o.qty = toInteger(ceil(o.qty * $f)), o.value = o.value * $f, o.hits = coalesce(o.hits, []) + $id""", {**p, "t": tgt[1]})
         elif kind == "logistics_delay":
-            db.execute("MATCH (e:Event {id:$id}) MATCH (m:Manufacturer {country:$t}) CREATE (e)-[:HITS]->(m)", {**p, "t": tgt[1]})
-            db.execute("""MATCH (m:Manufacturer {country:$t})-[:MAKES]->(p:Part)<-[o:OFFERS]-(:Distributor)
-                          SET o.lead_days = o.lead_days + $days, o.hit = $id""", {**p, "t": tgt[1]})
+            db.execute("MATCH (e:Event {id:$id}) MATCH (m:Manufacturer {name:$t}) CREATE (e)-[:HITS]->(m)", {**p, "t": tgt[1]})
+            # Only offers the delay pushes out of the delivery window are affected (and tagged).
+            db.execute("""MATCH (m:Manufacturer {name:$t})-[:MAKES]->(p:Part)<-[o:OFFERS]-(:Distributor)
+                          WHERE o.lead_days <= $window AND o.lead_days + $days > $window
+                          SET o.lead_days = o.lead_days + $days, o.hits = coalesce(o.hits, []) + $id""", {**p, "t": tgt[1]})
         elif kind == "quality_hold":
+            # The existing lot is quarantined; buffer stock the plan bought is a separate, fresh lot.
             db.execute("MATCH (e:Event {id:$id}) MATCH (m:Manufacturer {name:$t}) CREATE (e)-[:HITS]->(m)", {**p, "t": tgt[1]})
             db.execute("""MATCH (m:Manufacturer {name:$t})-[:MAKES]->(p:Part {category:$cat})
-                          SET p.on_hand = 0, p.hit = $id""", {**p, "t": tgt[1]})
+                          SET p.on_hand = coalesce(p.buffered, 0), p.hits = coalesce(p.hits, []) + $id""", {**p, "t": tgt[1]})
         elif kind == "onboarding_slip":
             db.execute("""MATCH (e:Event {id:$id}) MATCH (d:Distributor)-[o:OFFERS {moved:true}]->(:Part)
-                          SET o.lead_days = o.lead_days + $days, o.hit = $id
+                          WHERE o.lead_days <= $window AND o.lead_days + $days > $window
+                          SET o.lead_days = o.lead_days + $days, o.hits = coalesce(o.hits, []) + $id
                           WITH DISTINCT e, d CREATE (e)-[:HITS]->(d)""", p)

@@ -373,6 +373,7 @@ function onEvent(ev) {
       if (bufs) changes.push(`Buy safety stock for ${bufs} ${bufs === 1 ? "part" : "parts"} (${money(e.buffer_value)})`);
       const keeps = Object.values(p.keep_offers).flat().length;
       if (keeps) changes.push(`Keep ${keeps} offers on dropped accounts`);
+      if (e.new_listing_cost) changes.push(`New listings cost ${money(e.new_listing_cost)} a year (price premium and qualification)`);
       feed(`${who(ev.llm)}<p class="thought">${esc(ev.thought)}</p>
         <h3>Plan ${ev.round}: ${esc(p.title)}</h3>
         <div class="money"><b>${money(e.net_annual_savings)}</b><span>net savings a year</span></div>
@@ -412,7 +413,7 @@ function onEvent(ev) {
     }
     case "committed":
       feed(`<div class="committed"><div class="verdict good">Committed to ${esc(ev.store)}</div>
-        <p class="result">Plan "${esc(ev.title)}" was written to the company's real store, saving ${money(ev.net_annual_savings)} a year. It is change ${ev.changes} in that store.</p></div>`);
+        <p class="result">Plan "${esc(ev.title)}" was written to the company's real store, exactly as rehearsed, saving ${money(ev.net_annual_savings)} a year.</p></div>`);
       break;
     case "gave_up":
       feed(`<div class="verdict bad">No plan survived in ${ev.rounds} rounds, so nothing was committed.</div>`);

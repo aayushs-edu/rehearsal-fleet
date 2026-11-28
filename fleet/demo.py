@@ -127,13 +127,14 @@ def main():
     print("Press Ctrl+C to stop.", flush=True)
     if not args.no_browser and not os.environ.get("RF_NO_BROWSER"):
         threading.Timer(0.6, webbrowser.open, args=(url,)).start()
+    interrupted = False
     try:
         server.serve_forever()
     except KeyboardInterrupt:
-        pass
+        interrupted = True
     finally:
         server.server_close()
-        FLEET.close()
+        FLEET.close(terminate=interrupted)
 
 
 if __name__ == "__main__":

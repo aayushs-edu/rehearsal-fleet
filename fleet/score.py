@@ -28,8 +28,8 @@ ORDER BY o.due, o.id
 CAUSES = """
 MATCH (p:Part {mpn:$mpn})
 OPTIONAL MATCH (d:Distributor)-[s:OFFERS|DROPPED]->(p)
-RETURN p.on_hand AS on_hand, p.hit AS part_hit,
-       collect({dist:d.name, rel:type(s), alloc:s.alloc, lead:s.lead_days, hit:s.hit, moved:s.moved}) AS sources
+RETURN p.on_hand AS on_hand, p.hits AS part_hits,
+       collect({dist:d.name, rel:type(s), alloc:s.alloc, lead:s.lead_days, hits:s.hits, moved:s.moved}) AS sources
 """
 
 # The causal path for the explanation, read straight out of the fork's graph.
@@ -39,17 +39,20 @@ RETURN e.text AS event, labels(x)[0] AS via_label, coalesce(x.name, x.id) AS via
        b.name AS board, o.id AS order, o.due AS due, c.name AS customer, c.tier AS tier
 LIMIT 1
 """
+# Two MATCH clauses: the spiked customer's orders are often on the same board as the missed order,
+# and one pattern may not traverse the same relationship twice.
 PATH_DEMAND = """
 MATCH (e:Event {id:$eid})-[:HITS]->(c0:Customer)<-[:PLACED_BY]-(:Order)-[:FOR]->(:Board)<-[:USED_IN]-(p:Part {mpn:$mpn})
-      -[:USED_IN]->(b:Board)<-[:FOR]-(o:Order {id:$oid})-[:PLACED_BY]->(c:Customer)
+MATCH (p)-[:USED_IN]->(b:Board)<-[:FOR]-(o:Order {id:$oid})-[:PLACED_BY]->(c:Customer)
 RETURN e.text AS event, 'Customer' AS via_label, c0.name AS via, p.mpn AS part, p.manufacturer AS mfr,
        b.name AS board, o.id AS order, o.due AS due, c.name AS customer, c.tier AS tier
 LIMIT 1
 """
 EVENT_KIND = "MATCH (e:Event {id:$eid}) RETURN e.kind AS kind, e.text AS text"
 DEMAND_EVENTS_ON_PART = """
-MATCH (p:Part {mpn:$mpn})-[:USED_IN]->(:Board)<-[:FOR]-(o:Order) WHERE o.hit IS NOT NULL
-RETURN DISTINCT o.hit AS eid
+MATCH (p:Part {mpn:$mpn})-[:USED_IN]->(:Board)<-[:FOR]-(o:Order) WHERE o.hits IS NOT NULL
+UNWIND o.hits AS eid
+RETURN DISTINCT eid
 """
 
 
@@ -92,7 +95,7 @@ def explain(db, order, short):
     s = next(x for x in short if x["mpn"] == mpn)
     c = next(iter(db.execute(CAUSES, {"mpn": mpn})))
     sources = [x for x in c["sources"] if x["dist"]]
-    eids = {x["hit"] for x in sources if x["hit"]} | ({c["part_hit"]} if c["part_hit"] else set())
+    eids = {h for x in sources for h in (x["hits"] or [])} | set(c["part_hits"] or [])
     eids |= {r["eid"] for r in db.execute(DEMAND_EVENTS_ON_PART, {"mpn": mpn})}
     path = None
     for eid in sorted(eids):

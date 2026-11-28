@@ -39,7 +39,7 @@ def ask_with_meta(system, messages, backend=None):
     backend = backend or os.environ.get("RF_LLM", "replay")
     path = CACHE / f"{_key(system, messages)}.json"
     if path.exists():
-        saved = json.loads(path.read_text())
+        saved = json.loads(path.read_text(encoding="utf-8"))
         return saved["response"], {"replayed": True, "backend": saved["backend"], "seconds": saved["seconds"]}
     if backend == "replay":
         raise MissingAnswer(
@@ -51,7 +51,7 @@ def ask_with_meta(system, messages, backend=None):
     CACHE.mkdir(exist_ok=True)
     path.write_text(json.dumps({"model": MODEL, "backend": backend, "seconds": seconds,
                                 "system": system, "messages": messages, "response": text},
-                               indent=1, ensure_ascii=False))
+                               indent=1, ensure_ascii=False), encoding="utf-8")
     return text, {"replayed": False, "backend": backend, "seconds": seconds}
 
 
@@ -64,7 +64,8 @@ def _claude_cli(system, messages):
            "--no-session-persistence", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}',
            "--setting-sources", "", "--disable-slash-commands", "--system-prompt", system]
     # Run outside the repo so no project CLAUDE.md is picked up.
-    out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, cwd=tempfile.gettempdir(), timeout=600)
+    out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, encoding="utf-8",
+                         cwd=tempfile.gettempdir(), timeout=600)
     if out.returncode != 0:
         raise RuntimeError(f"claude -p failed: {out.stderr.strip() or out.stdout[:500]}")
     res = json.loads(out.stdout)

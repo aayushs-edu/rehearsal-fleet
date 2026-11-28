@@ -7,6 +7,7 @@ import multiprocessing as mp
 import os
 import pathlib
 import shutil
+import signal
 import tempfile
 import time
 
@@ -58,6 +59,8 @@ def snapshot(base=BASE):
 def _init(world):
     global _WORLD
     _WORLD = world
+    # Ctrl+C is the parent's job; a worker killed mid-task would leave the pool waiting forever.
+    signal.signal(signal.SIGINT, signal.SIG_IGN)
 
 
 def run_fork(task):
@@ -99,16 +102,19 @@ class Fleet:
         results = sorted(self.rehearse(the_plan, n, seed), key=lambda r: r["id"])
         return results, time.perf_counter() - t0
 
-    def close(self):
-        self.pool.close()
+    def close(self, terminate=False):
+        if terminate:
+            self.pool.terminate()
+        else:
+            self.pool.close()
         self.pool.join()
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def __enter__(self):
         return self
 
-    def __exit__(self, *exc):
-        self.close()
+    def __exit__(self, exc_type, *exc):
+        self.close(terminate=exc_type is not None)
 
 
 def summarize(results):

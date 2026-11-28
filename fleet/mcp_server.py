@@ -10,7 +10,11 @@ import json
 import os
 import sys
 
+from fleet.runner import DEFAULT_SEED
+
 PROTOCOL = "2025-06-18"
+SUPPORTED = {"2024-11-05", "2025-03-26", "2025-06-18"}
+COMMIT_FORKS = 200  # commit_plan always rehearses at least this many worlds on the fixed seed
 
 TOOLS = [
     {"name": "world_overview",
@@ -29,12 +33,12 @@ TOOLS = [
              'JSON plan: {"title": str, "drop_distributors": [name], "add_sources": {mpn: distributor or [distributors]}, '
              '"buffer": {mpn: units}, "keep_offers": {distributor: [mpn]}}')},
          "n": {"type": "integer", "minimum": 10, "maximum": 1000, "default": 200},
-         "seed": {"type": "integer", "default": 7}}}},
+         "seed": {"type": "integer", "default": DEFAULT_SEED}}}},
     {"name": "commit_plan",
-     "description": "Rehearse the plan again and, only if every world survives, write it to the company's live store (world/company.rl).",
+     "description": ("Rehearse the plan again (at least 200 worlds, fixed seed) and, only if every world survives, "
+                     "write it to the company's live store (world/company.rl)."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["plan"], "properties": {
-         "plan": {"type": "object"}, "n": {"type": "integer", "minimum": 10, "maximum": 1000, "default": 200},
-         "seed": {"type": "integer", "default": 7}}}},
+         "plan": {"type": "object"}, "n": {"type": "integer", "minimum": 200, "maximum": 1000, "default": 200}}}},
 ]
 
 _fleet = None
@@ -76,10 +80,13 @@ def call(name, args):
         from fleet import query
         return json.dumps(query.run(args.get("cypher", "")), default=str)
     if name == "rehearse":
-        return rehearse(args.get("plan") or {}, int(args.get("n", 200)), int(args.get("seed", 7)))[3]
+        n = max(10, min(int(args.get("n", 200)), 1000))
+        return rehearse(args.get("plan"), n, int(args.get("seed", DEFAULT_SEED)))[3]
     if name == "commit_plan":
+        # The caller cannot shrink the rehearsal or pick a lucky seed for a commit.
         from fleet import commit
-        p, econ, red, text = rehearse(args.get("plan") or {}, int(args.get("n", 200)), int(args.get("seed", 7)))
+        n = max(COMMIT_FORKS, min(int(args.get("n", COMMIT_FORKS)), 1000))
+        p, econ, red, text = rehearse(args.get("plan"), n, DEFAULT_SEED)
         if red:
             return f"Not committed: {red} worlds failed.\n{text}"
         c = commit.commit(p, econ)
@@ -106,12 +113,18 @@ def main():
         except json.JSONDecodeError:
             send({"jsonrpc": "2.0", "id": None, "error": {"code": -32700, "message": "parse error"}})
             continue
+        if not isinstance(msg, dict):
+            send({"jsonrpc": "2.0", "id": None, "error": {"code": -32600, "message": "invalid request: expected one JSON object"}})
+            continue
         mid, method, params = msg.get("id"), msg.get("method"), msg.get("params") or {}
+        if not isinstance(params, dict):
+            params = {}
         if mid is None:
             continue  # notifications (initialized, cancelled) need no reply
         try:
             if method == "initialize":
-                result = {"protocolVersion": params.get("protocolVersion", PROTOCOL), "capabilities": {"tools": {}},
+                asked = params.get("protocolVersion")
+                result = {"protocolVersion": asked if asked in SUPPORTED else PROTOCOL, "capabilities": {"tools": {}},
                           "serverInfo": {"name": "rehearsal-fleet", "version": "0.1.0"}}
             elif method == "ping":
                 result = {}

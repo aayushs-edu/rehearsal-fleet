@@ -1,7 +1,7 @@
 # Rehearsal Fleet
 Before your agent touches the real world, it rehearses in 200 copies of it.
 
-![Rehearsal Fleet: 32 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order](docs/screenshot.png)
+![Rehearsal Fleet: 49 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order](docs/screenshot.png)
 
 ## Use case
 AI agents are starting to take consequential actions on real systems: close a supplier account, retire a service, change a schedule. Today an agent reasons about the consequences in text, and it is often wrong about the second- and third-order effects. Undoing a bad action afterwards is expensive.
@@ -10,10 +10,10 @@ Rehearsal Fleet makes the agent rehearse first. Before a plan touches the real s
 
 The demo world is a small electronics manufacturer built from **real bills of materials**: 17 open-hardware boards (Antmicro, Glasgow, LibreSolar), 729 real parts from 91 real manufacturers. Finance wants $150k a year saved by consolidating distributor accounts. In the recorded run:
 
-1. **Claude** (the agent) queries the graph three times with Cypher, notices one part would lose every source and ten would run tight, and proposes closing Arrow, Avnet and Future Electronics with targeted safety stock. Savings on paper: $215k a year.
-2. **The fleet** rehearses it: **32 of 200 worlds miss customer orders**. A typical red world: *Farnell: DC flooding, deliveries of Bourns parts cut to 50%* → Farnell → Bourns CDSOD323-T36S, short 564 of 694 → Glasgow Interface Explorer → order SO-24462 → Vantor Agritech (Strategic). The plan had dropped Arrow, the part's other source.
-3. Claude reads the failures, queries for every part the cut leaves with a single source (45 of them), and revises: same closures, but each of those parts gets a second distributor and safety stock.
-4. **0 of 200 worlds fail.** The plan is committed to `world/company.rl`. Net savings: $168k a year.
+1. **Claude** (the agent) queries the graph twice with Cypher, finds that one part (a TI USB-PD controller) would lose every source, and proposes closing Arrow, Avnet and Future Electronics, listing that part at Mouser and Digi-Key with a bridge buy of stock. Savings on paper: $219k a year.
+2. **The fleet** rehearses it: **49 of 200 worlds miss customer orders**. A typical red world: *Farnell: DC flooding, deliveries of Bourns parts cut to 50%* → Farnell → Bourns CDSOD323-T36S, short 564 of 694 → Glasgow Interface Explorer → order SO-24462 → Vantor Agritech (Strategic). The plan had dropped Arrow, the part's other source.
+3. Claude reads the failures: most are parts the cut leaves with a single distributor, plus a Murata capacitor that a port delay starves even with two. It prices safety stock for all of them against its $68k of headroom over the target, and revises: same closures, with the full remaining need bought up front for 46 parts.
+4. **0 of 200 worlds fail.** The plan is committed to `world/company.rl`. Net savings: $165k a year.
 
 The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -MAKES-> Part**, **Part -USED_IN-> Board**, **Order -FOR-> Board**, **Order -PLACED_BY-> Customer**. Every failure is a path through them, from the disruption to the customer whose order is missed.
 
@@ -82,7 +82,7 @@ Then ask, for example: "Use rehearsal-fleet to find a distributor consolidation 
 ```
 
 - `agent/loop.py`: each round the agent may run up to three read-only Cypher queries, then submits a plan: accounts to close, parts to list at another distributor, safety stock, exceptions. The fleet rehearses it; the agent gets a digest of failing parts and five real failure paths.
-- `fleet/perturb.py`: six hand-written, seeded disruption types: a distributor cuts one manufacturer's line, a manufacturer puts a product family on allocation, a customer pulls in demand, a port backs up, incoming QA quarantines stock, supplier onboarding slips. Each fork draws one or two, from its own RNG, so a given seed always produces the same 200 worlds.
+- `fleet/perturb.py`: six hand-written, seeded disruption types: a distributor cuts one manufacturer's line, a manufacturer puts a product family on allocation, a customer pulls in demand, a port backs up, incoming QA quarantines the existing lot of a product family (safety stock the plan bought is a separate lot), supplier onboarding slips. Each fork draws one or two, from its own RNG, so a given seed always produces the same 200 worlds.
 - `fleet/score.py`: a part is short when on-hand stock plus deliverable allocation is below what open orders need. Shortages propagate along `USED_IN` to boards and along `FOR` to orders, served earliest due date first. A world is red if any order is missed.
 - `fleet/query.py`: the agent's window onto the graph. Writes are rejected and queries run against a throwaway copy.
 
@@ -92,13 +92,15 @@ Calibration over 200 forks per seed (`python -m fleet.tune 200 7 8 9`):
 
 | Plan | Red worlds, seed 7 / 8 / 9 | Net savings a year |
 |---|---|---|
-| Status quo | 0 / 1 / 0 | n/a |
-| Naive: close Arrow, Avnet, Future | 54 / 41 / 43 | $220k |
-| Reference revision: same closures, second-source the 45 parts left single-sourced | 0 / 1 / 0 | $219k |
-| Claude, round 1 (recorded) | 32 (seed 7) | $215k |
-| Claude, round 2 (recorded) | 0 (seed 7) | $168k |
+| Status quo | 2 / 2 / 1 | n/a |
+| Naive: close Arrow, Avnet, Future | 59 / 45 / 50 | $220k |
+| Reference revision: same closures, second-source the 45 parts left single-sourced | 5 / 2 / 2 | $193k |
+| Claude, round 1 (recorded) | 49 / 38 / 41 | $219k |
+| Claude, round 2 (recorded, committed) | 0 / 1 / 1 | $165k |
 
-The status quo survives because almost every part has two or more sources. A plan that looks fine on paper (every part still has a supplier) quietly removes that redundancy, and the fleet finds it. Claude's second plan is safe but buys more safety stock than the reference revision needs; a third round could recover about $50k a year, which is the kind of trade-off the fleet makes visible.
+The status quo almost always survives because almost every part has two or more sources; its rare failures are real (a Murata 0.1 µF capacitor whose every source ships in three weeks cannot ride out a six-week port delay). A plan that looks fine on paper (every part still has a supplier) quietly removes that redundancy, and the fleet finds it.
+
+Two things the table shows. The reference revision saves more than Claude's plan but would not be committed: 5 of the 200 gate worlds fail. And Claude's plan was committed on seed 7 only; on seeds it never saw (8 to 11, 800 worlds) it fails in 4, about 0.5%, against about 1% for doing nothing. The gate is as strong as the number of worlds it rehearses, and more worlds cost linear time.
 
 ## Benchmarks
 
@@ -152,7 +154,8 @@ docs/         screenshot.png, VIDEO.md (shot list for the demo video)
 
 - The disruption library is hand-written and deliberately small (six kinds). The rehearsal can only find failures that some disruption can cause.
 - Shortage propagation is a capacity model over a 12-week horizon, not a week-by-week MRP schedule.
-- Calibration was tuned so the naive plan fails in 10-30% of worlds: enough to matter, few enough that the plan is plausible. The status-quo and reference-revision rates are checked by the tests.
+- Calibration was tuned so the naive plan fails in roughly a quarter of worlds (22-30% across three seeds): enough to matter, few enough that the plan is plausible. The status-quo and reference-revision rates are checked by the tests.
+- A plan is committed when the 200 worlds of one fixed seed all survive. That bounds, rather than eliminates, the risk: see [Results](#results) for the committed plan on unseen seeds.
 - The recorded agent answers come from one session. Recording again may produce different plans; the fleet's verdict on any plan is deterministic for a given seed.
 
 ## AI use disclosure
