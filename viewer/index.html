@@ -51,6 +51,9 @@ main { flex: 1; display: grid; grid-template-columns: minmax(360px, 31rem) minma
 .empty { color: var(--silk-dim); }
 .item { padding: .9rem 0 1rem; border-bottom: 1px solid var(--line); }
 .item:last-child { border-bottom: 0; }
+.item.pending .thought { color: var(--silk-dim); }
+@media (prefers-reduced-motion: no-preference) { .item.pending .thought { animation: breathe 1.4s ease-in-out infinite; } }
+@keyframes breathe { 50% { opacity: .45; } }
 .who { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; color: var(--silk-dim); margin-bottom: .35rem; }
 .who strong { color: var(--silk); font-weight: 600; }
 .thought { margin: 0 0 .6rem; font-size: 1.02rem; }
@@ -298,6 +301,7 @@ function autoSelect(round) {
 function feed(html, cls = "") {
   const f = $("#feed");
   if (f.querySelector(".empty")) f.innerHTML = "";
+  f.querySelectorAll(".pending").forEach((x) => x.remove());
   const d = document.createElement("div");
   d.className = "item " + cls;
   d.innerHTML = html;
@@ -342,6 +346,10 @@ function onEvent(ev) {
       }).join("");
       feed(`<div class="who"><strong>Goal from finance</strong><span>${state.world.distributors} distributor accounts</span></div>
             <p class="thought">${esc(lines[0])}</p><table>${rows}</table>`, "goal");
+      break;
+    }
+    case "thinking": {
+      feed(`<div class="who"><strong>Claude</strong><span>plan ${ev.round}</span></div><p class="thought">${ev.round === 1 ? "Reading the goal and the graph…" : "Reading the rehearsal report…"}</p>`, "pending");
       break;
     }
     case "query": {

@@ -47,6 +47,14 @@ Other entry points:
 
 A recorded answer is keyed by a hash of the full conversation, so a fresh recording only calls the model where the conversation differs.
 
+**Use the fleet from any MCP agent.** `fleet/mcp_server.py` is a standard-library MCP server (stdio) with four tools: `world_overview`, `query_world` (read-only Cypher), `rehearse` (a plan through N forks, returns the failure report) and `commit_plan` (rehearses again and writes to `world/company.rl` only if every world survives). With Claude Code:
+
+```bash
+claude mcp add rehearsal-fleet -- "$PWD/.venv/bin/python" -m fleet.mcp_server
+```
+
+Then ask, for example: "Use rehearsal-fleet to find a distributor consolidation that saves $150k a year without missing an order, and commit it."
+
 ## Where the data lives
 `world/base.rl`: the persistent single-file Relate store, committed. Every fork is a copy of it and it is never modified at runtime (opening a `.rl` file rewrites it, so even reads go through a copy; a test checks the hash). `world/company.rl` is the "real" store that surviving plans are committed to; it is created from `base.rl` on the first commit and is not committed to git. The world is built by `fleet/build_world.py` from `data/derived/bom_lines.csv`, which `data/extract_boms.py` derives from the upstream repositories pinned in `data/sources.json`.
 
@@ -127,7 +135,7 @@ Rehearsal Fleet takes the embedded route: a branch is a file. With Relate's sing
 agent/        loop.py (propose, rehearse, revise, commit), llm.py (recorded answers), cache/ (recorded Claude answers)
 data/         sources.json (pinned upstream BOMs), fetch_sources.py, extract_boms.py, derived/ (bom_lines.csv, NOTICE.md)
 fleet/        build_world.py, runner.py (spawn-pool forks), plan.py, perturb.py, score.py, query.py, commit.py,
-              demo.py (server), tune.py (calibration), bench.py
+              demo.py (server), mcp_server.py (MCP tools), tune.py (calibration), bench.py
 viewer/       index.html (the grid), fonts/ (IBM Plex Sans Condensed, SIL OFL)
 world/        base.rl (committed store)
 tests/        test_fleet.py
