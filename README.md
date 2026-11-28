@@ -1,40 +1,154 @@
 # Rehearsal Fleet
 Before your agent touches the real world, it rehearses in 200 copies of it.
 
+![Rehearsal Fleet: 32 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order](docs/screenshot.png)
+
 ## Use case
-An AI procurement agent proposes closing three distributor accounts (Arrow, Avnet, Future Electronics) at a small electronics manufacturer to save about $220k a year. On paper every part is still covered. Before anything is written to the real system, Rehearsal Fleet copies the company's world graph 200 times, applies the plan in every copy under a different seeded disruption (a distributor cuts a manufacturer's line, a manufacturer goes on allocation, a customer pulls in demand, a port backs up, a QA hold, an onboarding slip), and propagates the effects through the graph.
+AI agents are starting to take consequential actions on real systems: close a supplier account, retire a service, change a schedule. Today an agent reasons about the consequences in text, and it is often wrong about the second- and third-order effects. Undoing a bad action afterwards is expensive.
 
-About a fifth of the worlds end with missed customer orders. Every failure traces the same way: the cut silently left a part with a single source, and a disruption hit that source. The agent reads the failures, revises the plan (same closures, but every part the cut leaves single-sourced gets a second source first), the fleet reruns, and only a plan that survives is committed.
+Rehearsal Fleet makes the agent rehearse first. Before a plan touches the real store, the world graph (one Relate `.rl` file) is copied 200 times, the plan is applied in every copy under a different seeded disruption, the effects propagate through the graph's dependency edges, and every copy is scored as survived or failed. The failures, each with its causal path, go back to the agent, which revises. Only a plan that survives every world is written to the real store.
 
-The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -MAKES-> Part**, **Part -USED_IN-> Board**, **Order -FOR-> Board**, **Order -PLACED_BY-> Customer**. A failure is a path through them: disruption → distributor or manufacturer → part → board → order → customer.
+The demo world is a small electronics manufacturer built from **real bills of materials**: 17 open-hardware boards (Antmicro, Glasgow, LibreSolar), 729 real parts from 91 real manufacturers. Finance wants $150k a year saved by consolidating distributor accounts. In the recorded run:
+
+1. **Claude** (the agent) queries the graph three times with Cypher, notices one part would lose every source and ten would run tight, and proposes closing Arrow, Avnet and Future Electronics with targeted safety stock. Savings on paper: $215k a year.
+2. **The fleet** rehearses it: **32 of 200 worlds miss customer orders**. A typical red world: *Farnell: DC flooding, deliveries of Bourns parts cut to 50%* → Farnell → Bourns CDSOD323-T36S, short 564 of 694 → Glasgow Interface Explorer → order SO-24462 → Vantor Agritech (Strategic). The plan had dropped Arrow, the part's other source.
+3. Claude reads the failures, queries for every part the cut leaves with a single source (45 of them), and revises: same closures, but each of those parts gets a second distributor and safety stock.
+4. **0 of 200 worlds fail.** The plan is committed to `world/company.rl`. Net savings: $168k a year.
+
+The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -MAKES-> Part**, **Part -USED_IN-> Board**, **Order -FOR-> Board**, **Order -PLACED_BY-> Customer**. Every failure is a path through them, from the disruption to the customer whose order is missed.
 
 ## How it uses Relate
 - Mode: single file
-- Why this mode: a world is one `.rl` file, so forking a world is a file copy. Each fork runs isolated in its own process with no server, and disposing of it means deleting the file. Hundreds of throwaway worlds per plan is only cheap because of this.
-- What the graph models: a hardware company's supply chain. 17 real open-hardware boards and their real bills of materials (729 parts from 91 manufacturers), plus a seeded synthetic layer: 8 distributors with per-part allocations, on-hand stock, 96 fictional customers and 617 open orders over 12 weeks. Plans and disruptions are applied as Cypher writes; dropped offers become `DROPPED` edges and disruptions become `(:Event)-[:HITS]->` nodes, so each failure explanation is a real path read out of the fork.
+- Why this mode: a world is one `.rl` file, so forking a world is a file copy (0.4 ms for the 1.5 MB store), each fork is isolated in its own worker process with no server, and disposing of it is deleting the file. That is what makes hundreds of throwaway worlds per plan cheap enough to run inside an agent's decision loop: 200 forks in about 1.5 s on an 18-core Mac. A server database would need hundreds of branches or databases per decision (see [Why forking a database matters](#why-forking-a-database-matters)). The same file also serves the agent: its read-only Cypher queries run against a throwaway copy, and the committed plan is written to a separate single-file store, `world/company.rl`.
+- What the graph models: a hardware company's supply chain. Real layer: `(:Manufacturer)-[:MAKES]->(:Part)-[:USED_IN {qty, refs}]->(:Board)` from the boards' actual BOMs. Seeded synthetic layer: `(:Distributor)-[:OFFERS {alloc, price, lead_days}]->(:Part)`, on-hand stock, and `(:Customer)<-[:PLACED_BY]-(:Order)-[:FOR]->(:Board)` for 617 open orders over 12 weeks. Inside each fork, the plan's cuts become `DROPPED` edges and each disruption becomes an `(:Event)-[:HITS]->` node, so the explanation for a red world is a Cypher path query: `(:Event)-[:HITS]->()-[:OFFERS|MAKES]->(:Part)-[:USED_IN]->(:Board)<-[:FOR]-(:Order)-[:PLACED_BY]->(:Customer)`.
 
 ## Setup and run
-TODO: `pip install -r requirements.txt && python -m fleet.demo`
+Prerequisites: Python 3.11 or newer. No API key, no database server, no network access needed.
 
-Agent loop (Claude proposes a plan, the fleet rehearses it in 200 forks, Claude reads the failures and revises; only a plan with zero failed worlds is written to `world/company.rl`):
-
-```
-.venv/bin/python -m agent.loop                      # replays the recorded Claude answers in agent/cache/, no key needed
-RF_LLM=claude-cli .venv/bin/python -m agent.loop    # record fresh answers via Claude Code (`claude -p`)
-RF_LLM=anthropic  .venv/bin/python -m agent.loop    # or via the Anthropic API (pip install anthropic, ANTHROPIC_API_KEY)
+```bash
+git clone https://github.com/aayushs-edu/rehearsal-fleet && cd rehearsal-fleet
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && python -m fleet.demo
 ```
 
-The forks always run live; only the model's answers are replayed. The agent reads the world through read-only Cypher (`fleet/query.py`, run on a throwaway copy) and the fleet's rehearsal reports.
+`fleet.demo` starts the worker pool and opens the viewer at http://127.0.0.1:8765. Press **Run rehearsal**. The 400 forks run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. Click any red tile to see why that world failed.
 
-Calibration check (runs the status quo, the naive plan and the revised plan through 200 forks each):
+Other entry points:
 
-```
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m fleet.tune 200 7
-```
+| Command | What it does |
+|---|---|
+| `python -m fleet.demo --cli` | The same run, printed in the terminal |
+| `python -m fleet.tune 200 7 8 9` | Calibration: status quo, naive plan and reference revision over three seeds |
+| `python -m fleet.bench` | Per-stage fork timings and fleet throughput |
+| `python -m unittest -v` | Smoke tests: determinism, calibration, the recorded agent run, read-only queries, base store untouched |
+| `RF_LLM=claude-cli python -m agent.loop` | Record fresh agent answers with Claude Code (`claude -p`, uses a Claude subscription) |
+| `RF_LLM=anthropic python -m agent.loop` | Record fresh answers with the Anthropic API (`pip install anthropic`, `ANTHROPIC_API_KEY`) |
+| `python data/fetch_sources.py && python data/extract_boms.py && python -m fleet.build_world` | Rebuild the BOM table and `world/base.rl` from the pinned upstream sources |
+
+A recorded answer is keyed by a hash of the full conversation, so a fresh recording only calls the model where the conversation differs.
 
 ## Where the data lives
-`world/base.rl` (single-file Relate store, committed). It is built by `python -m fleet.build_world` from `data/derived/bom_lines.csv`, which is derived from the pinned open-hardware sources in `data/sources.json` (see `data/derived/NOTICE.md` for sources, licences and what is synthetic).
+`world/base.rl`: the persistent single-file Relate store, committed. Every fork is a copy of it and it is never modified at runtime (opening a `.rl` file rewrites it, so even reads go through a copy; a test checks the hash). `world/company.rl` is the "real" store that surviving plans are committed to; it is created from `base.rl` on the first commit and is not committed to git. The world is built by `fleet/build_world.py` from `data/derived/bom_lines.csv`, which `data/extract_boms.py` derives from the upstream repositories pinned in `data/sources.json`.
+
+---
+
+## How it works
+
+```
+           propose plan (JSON)                   read-only Cypher
+  Claude ─────────────────────────┐      ┌──────────────────────── world/base.rl
+    ▲                             ▼      ▼                               │
+    │                     ┌──────────────────────┐   copy ×200           │
+    │  failure report     │  fleet (12 workers)  │◄──────────────────────┘
+    └─────────────────────│  per fork:           │
+                          │  1 copy base.rl      │
+                          │  2 apply plan        │  Cypher writes, cuts become DROPPED edges
+                          │  3 apply 1-2 events  │  seeded, become (:Event)-[:HITS]-> nodes
+                          │  4 propagate, score  │  Part -> Board -> Order, earliest due first
+                          │  5 explain worst miss│  Cypher path query
+                          │  6 close, delete     │
+                          └──────────┬───────────┘
+                                     │ 0 red and savings >= target
+                                     ▼
+                              world/company.rl  (commit, :Change node)
+```
+
+- `agent/loop.py`: each round the agent may run up to three read-only Cypher queries, then submits a plan: accounts to close, parts to list at another distributor, safety stock, exceptions. The fleet rehearses it; the agent gets a digest of failing parts and five real failure paths.
+- `fleet/perturb.py`: six hand-written, seeded disruption types: a distributor cuts one manufacturer's line, a manufacturer puts a product family on allocation, a customer pulls in demand, a port backs up, incoming QA quarantines stock, supplier onboarding slips. Each fork draws one or two, from its own RNG, so a given seed always produces the same 200 worlds.
+- `fleet/score.py`: a part is short when on-hand stock plus deliverable allocation is below what open orders need. Shortages propagate along `USED_IN` to boards and along `FOR` to orders, served earliest due date first. A world is red if any order is missed.
+- `fleet/query.py`: the agent's window onto the graph. Writes are rejected and queries run against a throwaway copy.
+
+## Results
+
+Calibration over 200 forks per seed (`python -m fleet.tune 200 7 8 9`):
+
+| Plan | Red worlds, seed 7 / 8 / 9 | Net savings a year |
+|---|---|---|
+| Status quo | 0 / 1 / 0 | n/a |
+| Naive: close Arrow, Avnet, Future | 54 / 41 / 43 | $220k |
+| Reference revision: same closures, second-source the 45 parts left single-sourced | 0 / 1 / 0 | $219k |
+| Claude, round 1 (recorded) | 32 (seed 7) | $215k |
+| Claude, round 2 (recorded) | 0 (seed 7) | $168k |
+
+The status quo survives because almost every part has two or more sources. A plan that looks fine on paper (every part still has a supplier) quietly removes that redundancy, and the fleet finds it. Claude's second plan is safe but buys more safety stock than the reference revision needs; a third round could recover about $50k a year, which is the kind of trade-off the fleet makes visible.
+
+## Benchmarks
+
+`python -m fleet.bench` on an Apple silicon Mac (18 cores, Python 3.12, relate-db 1.4.0), world of 1,558 nodes and 5,469 relationships:
+
+| Stage of one fork | ms |
+|---|---|
+| copy `base.rl` | 0.4 |
+| open | 7.2 |
+| apply plan (Cypher writes) | 5.4 |
+| apply disruptions | 2.7 |
+| propagate and score | 14.3 |
+| close and delete | 15.3 |
+| **total** | **45.4** |
+
+| Worker processes | 200 forks | 1,000 forks | Forks per second |
+|---|---|---|---|
+| 1 | 9.62 s | | 21 |
+| 4 | 4.12 s | 20.48 s | 49 |
+| 8 | 3.11 s | 9.54 s | 105 |
+| 12 | 1.50 s | 7.58 s | 132 |
+
+Copying the world is the cheapest step. The fleet uses the `spawn` start method: relate-db hangs under Python's default `fork`.
+
+## Why forking a database matters
+
+Columbia's DAPLab argues that agents will "need databases that can support thousands of cheap alternate realities without giving up normal query performance", and its BranchBench benchmark found that today's branchable server databases trade one for the other: Neon hit a 20-active-branch limit in a 1,000-step tree-search workload, and Dolt's cheap branches paid heavily on reads and joins ([Ang, Kaffes and Wu, "Branchable Databases Aren't Ready for Agentic Workloads", May 2026](https://daplab.cs.columbia.edu/general/2026/05/26/branchable-databases-arent-ready-for-agentic-workloads.html); [paper](https://arxiv.org/pdf/2604.17180)).
+
+Rehearsal Fleet takes the embedded route: a branch is a file. With Relate's single-file mode a branch costs a 0.4 ms copy, has full Cypher inside it, runs in its own process, and is discarded by deleting it, so a single decision can afford hundreds of them.
+
+## Project layout
+
+```
+agent/        loop.py (propose, rehearse, revise, commit), llm.py (recorded answers), cache/ (recorded Claude answers)
+data/         sources.json (pinned upstream BOMs), fetch_sources.py, extract_boms.py, derived/ (bom_lines.csv, NOTICE.md)
+fleet/        build_world.py, runner.py (spawn-pool forks), plan.py, perturb.py, score.py, query.py, commit.py,
+              demo.py (server), tune.py (calibration), bench.py
+viewer/       index.html (the grid), fonts/ (IBM Plex Sans Condensed, SIL OFL)
+world/        base.rl (committed store)
+tests/        test_fleet.py
+docs/         screenshot.png, VIDEO.md (shot list for the demo video)
+```
+
+## Data, licences and what is synthetic
+
+**Real:** the 17 boards, their bills of materials (parts, quantities, reference designators) and the manufacturers, derived from Antmicro's open-hardware repositories (Apache-2.0), Glasgow Interface Explorer revC2 (0BSD) and LibreSolar BMS C1, MPPT 1210 HUS and MPPT 2420 HC (CERN-OHL-W-2.0), each pinned to a commit. MNT Reform was evaluated and left out because of its share-alike licence and trademark terms.
+
+**Synthetic (seeded, `fleet/build_world.py`):** the company, its distributor offers (allocation, price, lead time), on-hand stock, customers, orders and due dates. Distributor and manufacturer names are real companies used only as labels; their behaviour in the simulation is invented and says nothing about them. Customer names are invented. Full attribution: [`data/derived/NOTICE.md`](data/derived/NOTICE.md).
+
+## Limitations
+
+- The disruption library is hand-written and deliberately small (six kinds). The rehearsal can only find failures that some disruption can cause.
+- Shortage propagation is a capacity model over a 12-week horizon, not a week-by-week MRP schedule.
+- Calibration was tuned so the naive plan fails in 10-30% of worlds: enough to matter, few enough that the plan is plausible. The status-quo and reference-revision rates are checked by the tests.
+- The recorded agent answers come from one session. Recording again may produce different plans; the fleet's verdict on any plan is deterministic for a given seed.
 
 ## AI use disclosure
-This project was built with the help of Claude Code (Anthropic). TODO: detail which parts.
+
+- **Built with Claude Code** (Anthropic, Claude Opus 5.5). The author wrote the concept and the brief and made the product decisions. Claude Code did most of the implementation: dataset research and evaluation, the BOM pipeline, world model, fork runner, disruption and scoring logic and their calibration, agent loop, viewer, tests, benchmark and this README, iterating with the author.
+- **Claude at runtime:** the agent in the demo is Claude (`claude-opus-5-5`), called through Claude Code's headless mode. Its answers are recorded verbatim in `agent/cache/` (each file holds the full conversation it answered) and replayed by default.
+- **Not AI-generated:** the bills of materials (upstream open-hardware projects) and the forks' verdicts (deterministic simulation code).
