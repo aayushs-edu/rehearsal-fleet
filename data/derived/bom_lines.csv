@@ -1,0 +1,1077 @@
+product,manufacturer,mpn,category,value,qty,refs,description,source_repo,source_sha,license
+BMS C1,KYOCERA AVX,AEK1010470M100R,Capacitor,47uF,1,C39,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL10A105KA8NNNC,Capacitor,1µF,2,C30 C47,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL10A225KP8NNNC,Capacitor,2.2µF,1,C20,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL10B104KC8NNNC,Capacitor,100nF,14,C19 C21 C24 C28 C31 C34 C36 C37 C40 C48 C49 C50 C51 C52,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL10B224KA8NNNC,Capacitor,220nF,17,C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C26,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL10C101JC8NNNC,Capacitor,100pF,6,C27 C29 C32 C33 C35 C38,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL21A106KPFNNNE,Capacitor,10µF,1,C46,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL31A476MPHNNNE,Capacitor,47µF,2,C17 C18,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL31B105KCHNNNE,Capacitor,1µF,1,C25,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Samsung Electro-Mechanics,CL31B225KCHSNNE,Capacitor,2.2µF,2,C22 C23,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Erni,225852-E,Connector,CONN_01X01,4,P1 P2 P3 P4,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Würth Elektronik,662024231722,Connector,MicroFit 2x12,1,J1,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,JST,B2B-PH-SM4-TB(LF)(SN),Connector,B2B-PH-SM4,1,J5,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,JST,B3B-PH-SM4-TB(LF)(SN),Connector,B3B-PH-SM4,1,J4,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,JST,B4B-PH-SM4-TB(LF)(SN),Connector,B4B-PH-SM4,2,J2 J6,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,GCT,USB4105-GF-A,Connector,USB_C_Receptacle_USB2.0,1,J3,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,BAT46W-7-F,Diode,BAT46W,6,D2 D5 D10 D15 D16 D20,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,BZT52C5V1S-7-F,Diode,5.1V,1,D19,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,onsemi,ESD5B5.0ST1G,Diode,ESD5B5.0ST1G,2,D3 D4,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,onsemi,MMSZ4685T1G,Diode,3.6V,1,D11,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,MMSZ5246B-7-F,Diode,16V,4,D14 D17 D21 D24,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,MMSZ5267BT1G,Diode,75V,1,D23,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,MURS360,Diode,MURS360,1,D22,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Nexperia,PESD2CANFD24V-TR,Diode,PESD2CANFD,1,D8,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Nexperia,PMEG10010ELRX,Diode,PMEG10010ELRX,2,D1 D13,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Bourns,SMCJ70A,Diode,SMCJ70A,1,D12,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Vishay,VSS8D3M10-M3/H,Diode,VSS8D3M10-M3/I,1,D9,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Texas Instruments,BQ76952PFBR,IC,BQ76952,1,U4,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Espressif Systems,ESP32-C3-MINI-1-N4,IC,ESP32-C3-MINI-1,1,U5,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Texas Instruments,LMR38010SDDAR,IC,LMR38010,1,U3,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Texas Instruments,SN65HVD230DR,IC,SN65HVD230,1,U1,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Texas Instruments,SN65HVD75DR,IC,SN65HVD75,1,U2,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Bourns,SRN8040-220M,Inductor,22µH,1,L2,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Lite-On,LTST-C190KGKT,LED,LED green,1,LED2,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Lite-On,LTST-C190KRKT,LED,LED red,1,LED1,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,TDK,"NTCG163JF103FT1S,RC0603FR-0710KL",Resistor,10k,6,R29 R30 R60 R68 RT1 RT2,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Bourns,PWR163S-25-40R0FE,Resistor,40,1,R63,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-070RL,Resistor,0R,2,R21 R37,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-07100RL,Resistor,100,4,R19 R20 R38 R44,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0710ML,Resistor,10M,3,R39 R52 R59,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-071KL,Resistor,1k,3,R22 R23 R46,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-071ML,Resistor,1M,3,R24 R26 R62,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-072K2L,Resistor,2.2k,2,R32 R33,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0735K7L,Resistor,35.7k,1,R31,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-07470RL,Resistor,470,1,R58,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0747RL,Resistor,47,9,R40 R41 R42 R43 R47 R48 R49 R50 R57,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0752K3L,Resistor,52.3k,1,R34,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-075K1L,Resistor,5.1k,4,R27 R35 R53 R54,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0762RL,Resistor,62R,2,R56 R64,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0768KL,Resistor,68k,2,R51 R61,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC0603FR-0782KL,Resistor,82k,2,R28 R65,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC1206FR-07100RL,Resistor,100,1,R18,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC1206FR-0710RL,Resistor,10,1,R25,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Yageo,RC2010JK-0720RL,Resistor,20,17,R1 R2 R3 R4 R5 R6 R7 R8 R9 R10 R11 R12 R13 R14 R15 R16 R17,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Vishay,WSLP5931L3000FEA,Resistor,300µ,1,R45,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,E-Switch,TL3305AF160QG,Switch,SW_PUSH,2,S1 S2,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Infineon Technologies,BSS123N H6327,Transistor,BSS123N,1,Q11,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Nexperia,"BSS84AK,215",Transistor,BSS84,1,Q10,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,DMN10H220LE,Transistor,DMN10H220LE,1,Q1,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Infineon Technologies,IPT012N08N5,Transistor,IPT012N08N5,8,Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+BMS C1,Diodes Incorporated,ZXMP10A17GTA,Transistor,ZXMP10A17GTA,1,Q12,,LibreSolar/bms-c1,7c2dcc1c4f26,CERN-OHL-W-2.0
+CM4 Baseboard,Seiko Instruments,MS621FE-FL11E,Battery holder,Battery_Holder_MS621FE-FL11E,1,BT801,"Rechargeable Battery, Coin Cell, Single Cell, 3 V, Lithium Manganese Dioxide, 5.5 mAh, Button Cell",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,KYOCERA AVX,04023A360JAT2A,Capacitor,C_36p_0402,2,C821 C822,"Multilayer Ceramic Capacitors MLCC, 36 pF, 25V, 0402, C0G, 5%",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,KYOCERA AVX,04025A390JAT2A,Capacitor,C_39p_0402,2,C824 C825,"SMD Multilayer Ceramic Capacitor, 39 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, AVX 0402 MLCC",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TDK,C1005X5R1A225K050BC,Capacitor,C_2u2_0402,4,C805 C806 C807 C808,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,8,C311 C502 C504 C506 C507 C603 C604 C802,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TDK,C5750X7S2A226M280KB,Capacitor,C_22u_100V_2220,4,C404 C405 C406 C407,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,8,C209 C501 C503 C505 C701 C702 C703 C908,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TDK,CGA2B2C0G1H120J050BA,Capacitor,C_12p_0402,2,C811 C814,"SMD Multilayer Ceramic Capacitor, 12 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, CGA",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Samsung Electro-Mechanics,CL05C180JB51PNC,Capacitor,C_18p_0402,2,C926 C927,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Samsung Electro-Mechanics,CL21A226MAYNNNE,Capacitor,C_22u_25V_0805,18,C303 C304 C305 C306 C312 C313 C314 C315 C316 C317 C318 C408 C409 C410 C905 C907 C911 C932,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Samsung Electro-Mechanics,CL21B104KCFNNNE,Capacitor,C_100n_100V_0805,1,C401,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GCM1555C1H100GA16D,Capacitor,C_10p_0402,2,C810 C815,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM1555C1H102JA01D,Capacitor,C_1n_0402,2,C812 C813,"SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, GRM Series",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM1555C2A471JE01D,Capacitor,C_470p_100V_0402,2,C818 C819,"MLCC, SMD/SMT, 100V, 470pF, C0G/NP0, 0402 5%",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,4,C801 C803 C924 C925,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM155R61E105KE11J,Capacitor,C_1u_25V_0402,2,C301 C931,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,43,C201 C202 C203 C204 C206 C207 C210 C302 C307 C308 C309 C310 C403 C411 C601 C602 C804 C809 C901 C902 C903 C904 C906 C909 C910 C912 C913 C914 C915 C916 C917 C918 C919 C920 C921 C922 C923 C928 C930 C933 C934 C935 C936,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,1,C402,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,KEMET,T520B337M006ATE040,Capacitor,C_Pol_330u_6.3V_KEMET-T520-B,1,C929,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TE Connectivity,1-2199230-6,Connector,Bus_M.2_1-2199230-6,1,J501,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Molex,105430-1202,Connector,Molex_Nano-Fit_1x2_SMD_1054301202,1,J301,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Amphenol,1140084168,Connector,MicroSD_1140084168,1,J502,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TE Connectivity,5-2337992-8,Connector,Bus_RJ45_5-2337992-8,1,J401,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Molex,543630489,Connector,Socket_Molex_SlimStack_2x20_543630489,1,J701,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Würth Elektronik,685119134923,Connector,HDMI-A_WE_685119134923,1,J702,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522,1,J601,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Hirose,DF40HC(3.0)-100DS-0.4V(51),Connector,Socket_Hirose_DF40_2x50_DF40HC-3.0-100DS-0.4V,2,J201 J202,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Samtec,ERF5-020-05.0-L-DV-K-TR,Connector,Socket_Samtec_ERF5_2x20_ERF5-020-05.0-L-DV-K-TR,1,J801,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,JST,SM02B-SRSS-TB(LF)(SN),Connector,JST_SH_1x2_SM02B-SRSS-TB-LF-SN,1,J804,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,JST,SM04B-SRSS-TB(LF)(SN),Connector,JST_SH_1x4_SM04B-SRSS-TB-LF-SN,2,J802 J803,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,GCT,USB4105-GF-A,Connector,USB-C_GCT_USB4105-GF-A,2,J901 J902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Abracon,ABM8G-12.000MHZ-18-D2Y-T,Crystal,Resonator_12MHz_ABM8G,1,Y901,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,XRCGB27M120F3M13R0,Crystal,Resonator_27.12MHz_XRCGB,1,Y801,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CD-MMBL110S,Diode,CD-MMBL110S,2,D401 D402,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Kingbright,KP-1608CGCK,Diode,LED_G_0603_KP-1608CGCK,16,D201 D202 D205 D206 D302 D304 D305 D306 D404 D503 D601 D602 D905 D906 D907 D912,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Nexperia,PESD5Z5.0F,Diode,PESD5Z5_0F,5,D603 D604 D709 D712 D903,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Nexperia,"PTVS58VS1UR,115",Diode,"PTVS58VS1UR,115",1,D403,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Nexperia,PUSB3F96X,Diode,PUSB3F96X_PASS,22,D501 D502 D701 D702 D703 D704 D705 D706 D707 D708 D801 D802 D803 D804 D805 D806 D807 D808 D809 D810 D901 D902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,onsemi,RB521S30T1G,Diode,RB521S30T1G,4,D710 D811 D908 D910,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Littelfuse,SMF4L15A,Diode,SMF4L15A,3,D301 D303 D904,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Texas Instruments,TPD1E0B04DPYR,Diode,TPD1E0B04_XDFN-2,4,D203 D204 D504 D711,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Vishay,VLMY1500-GS08,Diode,LED_Y_0402_VLMY1500-GS08,1,D911,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,BLM15PD121SN1D,Ferrite bead,FB_120Z_1.3A_Murata-BLM15PD_0402,3,FB901 FB902 FB903,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TDK,MPZ1608S221ATA00,Ferrite bead,FB_220Z_2.2A_TDK-MPZ_0603,4,FB401 FB402 FB701 FB702,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Microchip Technology,93AA66C-I/SN,IC,93AA66C_SOIC,1,U902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Broadcom,ACPL-217-500E,IC,ACPL-217-500E,1,U402,"Broadcom ACPL-217-500E DC Input Transistor Output Optocoupler, Surface Mount, 4-Pin SO",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Diodes Incorporated,AP22615AWU-7,IC,AP22615A_TSOT26,3,U601 U602 U901,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Diodes Incorporated,AP62301WU-7,IC,AP62301_TSOT,3,U301 U302 U903,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Diodes Incorporated,AP62600SJ-7,IC,AP62600SJ-7,1,U303,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,FTDI,FT4233HPQ-REEL,IC,FT4233HPQ,1,U905,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Microchip Technology,MCP23017T-E/ML,IC,MCP23017T-E_QFN,1,U204,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,NXP Semiconductors,NTS0104BQ,IC,NTS0104_DHVQFN,1,U904,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,NXP Semiconductors,PN7160A1HN/C100E,IC,PN7160A1_VFQFN,1,U801,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Texas Instruments,TPS2372-3RGWR,IC,TPS2372-3RGWR,1,U401,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Texas Instruments,TUSB321RWBR,IC,TUSB321RWBR,1,U906,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Texas Instruments,TXB0104RUTR,IC,TXB0104_UQFN,3,U201 U203 U907,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,ULS-12/5-D48N-C,IC,ULS-12_5-D48N-C,1,U403,"Isolated Through Hole DC/DC Converter, ITE, 2:1, 60 W, 1 Output, 12 V, 5 A",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,TE Connectivity,36501JR16JTDG,Inductor,L_160n_0.28A_0603,2,L801 L802,"RF Inductor - 160 nH, 5%, 280 mA, 0603",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,SRP3212A-1R0M,Inductor,L_1u_5.5A_Bourns-SRP3212A,3,L301 L302 L901,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Coilcraft,XAL6030-182MEC,Inductor,L_1u8_14A_Coilcraft-XAL6030,1,L303,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Micro Crystal,CM7V-T1A-32.768kHz-12.5pF-20PPM-TC-QA,Resistor,Resonator_32.768kHz_CM7V-T1A,2,R809 Y802,"Crystal, 32.768 kHz, SMD, 3.2mm x 1.5mm, 12.5 pF, 20 ppm, CC7V-T1A",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,7,R207 R224 R229 R325 R606 R901 R902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,34,R231 R233 R234 R235 R237 R238 R310 R311 R312 R314 R408 R501 R502 R503 R504 R506 R507 R508 R509 R511 R513 R602 R603 R804 R806 R906 R909 R910 R924 R928 R929 R930 R933 R934,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,17,R1 R203 R204 R212 R213 R214 R260 R261 R262 R263 R315 R416 R601 R904 R914 R916 R925,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1201GLF,Resistor,R_1k2_0402,1,R405,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1202GLF,Resistor,R_12k_0402,1,R922,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1301GLF,Resistor,R_1k3_0402,1,R401,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-1502GLF,Resistor,R_15k_0402,2,R316 R917,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-2000GLF,Resistor,R_200R_0402,4,R411 R412 R413 R926,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,1,R317,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,11,R215 R241 R243 R319 R321 R807 R808 R811 R907 R913 R923,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-2492GLF,Resistor,R_24k9_0402,2,R406 R414,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-3302GLF,Resistor,R_33k_0402,4,R301 R302 R303 R313,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,13,R210 R211 R326 R327 R418 R421 R505 R510 R512 R607 R918 R920 R921,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,6,R307 R309 R604 R605 R905 R927,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-4703GLF,Resistor,R_470k_0402,5,R304 R305 R306 R415 R915,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-4992GLF,Resistor,R_49k9_0402,1,R402,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-6801GLF,Resistor,R_6k8_0402,3,R318 R320 R912,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0402-FX-9103GLF,Resistor,R_910k_0402,1,R903,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Bourns,CR0603-FX-63R4ELF,Resistor,R_63R4_0603,1,R404,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Maxim Integrated Products,DS1338Z-18+,Resistor,DS1338_SOIC,2,R810 U802,"Real-time clock/calendar, 1.71V-5.5V supply, I2C, SOIC-8",antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,22,R2 R201 R216 R217 R218 R219 R220 R221 R222 R223 R225 R226 R227 R228 R239 R240 R258 R259 R403 R802 R919 R931,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Panasonic,EXB-28V101JX,Resistor,R_4x100R_0402_array,3,R701 R705 R706,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,ROHM Semiconductor,PMR03EZPJ000,Resistor,R_0R_22.4A_0603,3,R322 R323 R324,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Nidec,CAS-120TA,Switch,CAS-120TA,1,S203,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,C&K,KMR211NGLFS,Switch,SW_KMR211NGLFS_SMD,2,S201 S202,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Murata,DLW21SN900SQ2L,Transformer,Choke_DLW21SN900SQ2L,2,T901 T902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Diodes Incorporated,DZDH0401DW,Transistor,DZDH0401DW,3,Q301 Q302 Q303,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Panjit,PJE138K_R1_00001,Transistor,PJE138K,13,Q201 Q207 Q208 Q209 Q210 Q211 Q213 Q214 Q401 Q901 Q904 Q905 Q906,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Vishay,SQS401EN-T1_BE3,Transistor,SQS401EN-T1_BE3,5,Q304 Q305 Q306 Q307 Q902,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+CM4 Baseboard,Toshiba,"SSM3J332R,LF",Transistor,SSM3J332R,7,Q202 Q203 Q204 Q205 Q206 Q212 Q903,,antmicro/cm4-baseboard,d248c2921e8e,Apache-2.0
+GMSL Serializer,KYOCERA AVX,04025A330FAT2A,Capacitor,C_33p_0402,2,C16 C17,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,KEMET,C0402C105M4PACTU,Capacitor,C_1u_16V_0402,2,C14 C15,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,TDK,C1608X5R1E106M080AC,Capacitor,C_10u_25V_0603,3,C1 C2 C19,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Yageo,CC0402KRX5R6BB224,Capacitor,C_220n_0402,2,C3 C21,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,4,C18 C25 C26 C33,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,7,C4 C10 C20 C22 C24 C30 C31,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,6,C11 C23 C27 C28 C29 C32,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Murata,GRM158R60J226ME01D,Capacitor,C_22u_0402,6,C5 C6 C7 C8 C34 C35,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Rosenberger,59S2AQ-40MT5-Z_1,Connector,Conn_FAKRA_59S2AQ-40MT5-Z_1,1,J2,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Würth Elektronik,68715014022,Connector,Conn_FFC_WE_68715014022,1,J1,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Abracon,ABM8G-25.000MHZ-18-D2Y-T3,Crystal,Resonator_25MHz_ABM8G,1,Y1,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Littelfuse,AXGD10402KR,Diode,AXGD10402KR,1,D2,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Lite-On,LTST-C190GKT,Diode,LED_G_0603_LTST-C190GKT,5,D5 D6 D8 D9 D11,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Nexperia,PESD4USB5U-TTS,Diode,PESD4USB5U-TTS,3,D1 D3 D4,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Diodes Incorporated,AP62301WU-7,IC,AP62301_TSOT,3,U1 U2 U3,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Analog Devices,MAX96717GTJ/VY+,IC,MAX96717GTJ_VY+,1,U6,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Texas Instruments,TLV73312PDBVT,IC,TLV73312PDBVT,1,U5,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Coilcraft,1210POC-682,Inductor,L_6u8_1A_Coilcraft-1210POC,1,L4,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Coilcraft,MSS6132T-223,Inductor,L_22u_1.12A_Coilcraft-MSS6132T,1,L3,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Coilcraft,PFL1609-471,Inductor,L_470n_1A_Coilcraft-PFL1609,2,L5 L6,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,SRP2010-1R0M,Inductor,L_1u_2.6A_0806,1,L2,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,SRP3212-3R3M,Inductor,L_3u3_3.1A_Bourns-SRP3212A,2,L1 L7,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,4,R3 R4 R24 R25,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,13,R1 R7 R8 R10 R12 R19 R21 R26 R27 R28 R41 R42 R44,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,2,R34 R38,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-1202GLF,Resistor,R_12k_0402,1,R2,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-1242GLF,Resistor,R_12k4_0402,1,R11,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-2000GLF,Resistor,R_200R_0402,1,R46,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-3162GLF,Resistor,R_31k6_0402,1,R37,SMD Chip Resistor,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-4020GLF,Resistor,R_402R_0402,1,R23,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,3,R15 R35 R39,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,2,R5 R6,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-5101GLF,Resistor,R_5k1_0402,2,R16 R17,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-51R0GLF,Resistor,R_51R_0402,1,R29,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Bourns,CR0402-FX-5232GLF,Resistor,R_52k3_0402,1,R9,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,3,R20 R32 R33,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,ROHM Semiconductor,PMR03EZPJ000,Resistor,R_0R_22.4A_0603,3,R13 R14 R45,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+GMSL Serializer,Yageo,RC0402FR-071K65L,Resistor,R_1k65_0402,1,R40,,antmicro/gmsl-serializer,58641df7b331,Apache-2.0
+Glasgow Interface Explorer,KEMET,A765EB157M1ALAE022,Capacitor,150u,1,C87,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,AC0402CRNPO9BN9R0,Capacitor,9p,2,C11 C12,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Taiyo Yuden,LMK107BJ475KAHT,Capacitor,4u7,13,C1 C14 C19 C26 C27 C28 C31 C53 C76 C80 C82 C83 C86,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Taiyo Yuden,TMK105BJ104KV-F,Capacitor,u1,73,C2 C3 C4 C5 C6 C7 C8 C9 C10 C13 C15 C16 C17 C18 C20 C21 C22 C23 C24 C25 C29 C30 C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C54 C55 C56 C57 C58 C59 C60 C61 C62 C63 C64 C65 C66 C67 C68 C69 C70 C71 C72 C73 C74 C75 C77 C78 C79 C81 C84 C85 C88 C89,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Molex,22-05-3021,Connector,Conn_01x02,1,J4,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Molex,87834-2019,Connector,IDC-Header_2x10_P2.54mm,2,J2 J3,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Samtec,FTS-122-01-L-DV,Connector,PinHeader_2x22_P1.27mm,1,J5,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Korean Hroparts Elec,TYPE-C-31-M-12,Connector,USB_C_USB2.0,1,J1,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,JWT,JF4024M00009T8188070,Crystal,24M,1,Y1,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Würth Elektronik,150060BS75000,Diode,BLU,2,D6 D10,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Würth Elektronik,150060GS75000,Diode,GRN,5,D1 D2 D3 D14 D15,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Würth Elektronik,150060RS75000,Diode,RED,1,D5,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Würth Elektronik,150060YS75000,Diode,YEL,1,D4,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Diodes Incorporated,BAT54AW-7-F,Diode,BAT54AW,1,D24,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Diodes Incorporated,BAT54CW-7-F,Diode,BAT54CW,2,D18 D19,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Bourns,CDSOD323-T36S,Diode,CDSOD323-T36S,2,D16 D17,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,onsemi,ESD5Z5.0T1G,Diode,ESD5Z5.0T1G,3,D11 D12 D13,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Optosupply,OSK40603C1E,Diode,PNK,2,D7 D9,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,ROHM Semiconductor,SMLEN3WBC8W1,Diode,WHT,1,D8,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Littelfuse,SP3012-06UTG,Diode,SP3012-06UTG,4,D20 D21 D22 D23,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Murata,BLM15PX601SZ1D,Ferrite bead,"600R, 0.5A",1,FB1,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Diodes Incorporated,APX811-40UG-7,IC,APX811-40UG-7,1,U7,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,BL(Shanghai Belling),BL24C256A-SFRC,IC,BL24C256A-SFRC,1,U3,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,onsemi,CAT24M01XI-T2,IC,CAT24M01X,1,U2,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Cypress,CY7C68013A-56LTXC,IC,CY7C68013A-56LTX,1,U1,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,DAC081C081CIMK/NOPB,IC,DAC081C081CIMK,2,U13 U20,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Lattice Semiconductor,ICE40HX8K-BG121,IC,ICE40HX8K-BG121,1,U30,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,INA233AIDGSR,IC,INA233,2,U12 U21,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,NXP Semiconductors,PCA6408APW,IC,PCA6408APW,2,U5 U19,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,SN74LVC1T45DCKR,IC,SN74LVC1T45DCKR,17,U4 U6 U9 U10 U11 U16 U17 U18 U22 U23 U24 U25 U26 U27 U28 U29 U32,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,TLV73312PQDRVRQ1,IC,TLV73312PQDRVR,1,U36,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,TLV75533PDRVR,IC,TLV75533PDRVR,1,U8,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,TPD3S014DBVR,IC,TPD3S014,1,U15,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Texas Instruments,TPS73101DBVR,IC,TPS73101DBV,2,U14 U31,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Ohmite,KDV06FR150ET,Resistor,0R15,2,R48 R49,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Ohmite,KDV06FR330ET,Resistor,0R33,2,R7 R56,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-074R7L,Resistor,4R7,6,R24 R25 R30 R54 R59 R60,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-075K1L,Resistor,5k1,2,R52 R53,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-13100KL,Resistor,100k,5,R3 R4 R5 R9 R17,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-13100RL,Resistor,100R,2,R31 R32,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1310KL,Resistor,10k,10,R16 R18 R19 R20 R22 R26 R36 R37 R44 R55,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1320KL,Resistor,20k,5,R12 R13 R14 R46 R47,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1324K3L,Resistor,24k3,2,R29 R35,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-132K2L,Resistor,2k2,8,R1 R2 R10 R15 R41 R42 R57 R58,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1347RL,Resistor,47R,4,R38 R39 R43 R45,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1349K9L,Resistor,49k9,2,R27 R33,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-134K7L,Resistor,4k7,2,R11 R23,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-1359KL,Resistor,59k,2,R28 R34,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,RC0402FR-136K8L,Resistor,6k8,1,R21,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,YC124-JR-0710KL,Resistor,10k,4,RN5 RN6 RN11 RN12,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,Yageo,YC124-JR-1333RL,Resistor,33R,8,RN1 RN2 RN3 RN4 RN7 RN8 RN9 RN10,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+Glasgow Interface Explorer,XKB,TC-1109DE-X-X,Switch,RST,1,SW1,,GlasgowEmbedded/glasgow,e1e5ebe3e9fb,0BSD
+HDMI-MIPI Bridge,Walsin,0402B471K250CT,Capacitor,C_470p_0402,8,C4 C5 C6 C7 C47 C48 C49 C50,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,KEMET,C0402C470J5GACTU,Capacitor,C_47p_0402,8,C13 C16 C21 C23 C36 C39 C44 C46,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,TDK,C1608X5R1V475M080AC,Capacitor,C_4u7_0603,8,C8 C9 C10 C11 C51 C52 C53 C54,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,22,C1 C2 C3 C12 C14 C15 C22 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C37 C38 C45,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,8,C17 C18 C19 C20 C40 C41 C42 C43,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Molex,471511001,Connector,HDMI-A_Molex_471511001,2,J2 J4,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Würth Elektronik,68715014022,Connector,Conn_FFC_WE_68715014022,1,J6,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,TXC,7C-27.000MBB-T,Crystal,Oscillator_27MHz_TXC_7C,2,Y1 Y2,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Würth Elektronik,742792096,Ferrite bead,FB_1kZ_0.8A_WE-CBF_0805,8,FB2 FB3 FB4 FB5 FB8 FB9 FB10 FB11,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Murata,BLM18AG601SN1D,Ferrite bead,FB_600Z_0.5A_Murata-BLM18AG_0603,2,FB6 FB12,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Murata,BLM18SG121TN1D,Ferrite bead,FB_120Z_3A_Murata-BLM18SG_0603,2,FB1 FB7,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,NXP Semiconductors,PCA9517ATP,IC,PCA9517ATP,2,U3 U6,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Toshiba,TC358743XBG,IC,TC358743XBG,2,U1 U4,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Texas Instruments,TLV73312PDBVT,IC,TLV73312PDBVT,2,IC2 IC4,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Texas Instruments,TLV73325PDBVT,IC,TLV73325PDBVT,2,IC1 IC3,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Texas Instruments,TPD8S009DSMR,IC,TPD8S009DSMR,2,U2 U5,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Würth Elektronik,9774060151R,Other,Spacer_Drill3.7mm_H6mm_9774060151R,4,SP1 SP2 SP3 SP4,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,10,R3 R9 R10 R11 R12 R16 R22 R23 R24 R25,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,2,R4 R17,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Bourns,CR0402-FX-22R0GLF,Resistor,R_22R_0402,2,R13 R26,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+HDMI-MIPI Bridge,Bourns,CR0603-J/-000ELF,Resistor,R_0R_0603,12,R1 R2 R5 R6 R7 R8 R14 R15 R18 R19 R20 R21,,antmicro/hdmi-mipi-bridge,6c683289a319,Apache-2.0
+Jetson Nano Baseboard,Johanson Technology,160R15X106KV4E,Capacitor,C_10u_0805,1,C25,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,KEMET,C0402C470J5GACTU,Capacitor,C_47p_0402,2,C15 C29,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,KEMET,C0805C476M9PACTU,Capacitor,C_47u_0805,4,C20 C34 C59 C64,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TDK,C1005X5R1A225K050BC,Capacitor,C_2u2_0402,4,C16 C18 C60 C67,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,4,C65 C66 C84 C87,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TDK,C1608X5R1V475M080AC,Capacitor,C_4u7_0603,1,C85,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TDK,C3216X7R1H106K160AE,Capacitor,C_10u_1206_50V,4,C17 C19 C21 C22,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,1,C32,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GCM1555C1H101JA16D,Capacitor,C_100p_0402,1,C14,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GCM155R71E333KA55D,Capacitor,C_33n_0402,1,C58,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,5,C1 C2 C3 C4 C62,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,47,C5 C6 C7 C8 C9 C12 C13 C26 C27 C30 C33 C36 C37 C38 C39 C40 C42 C43 C44 C45 C46 C48 C49 C50 C51 C52 C53 C54 C57 C68 C69 C70 C71 C72 C73 C74 C75 C76 C77 C78 C79 C80 C83 C86 C88 C89 C90,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM155R61H474KE11D,Capacitor,C_47n_0402,1,C41,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM155R71H104KE14D,Capacitor,C_100n_50V_0402,1,C56,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,6,C23 C35 C47 C55 C63 C81,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,GRM31CR60J107MEA8K,Capacitor,C_100u_1206,1,C31,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,KEMET,T520B337M006ATE040,Capacitor,C_Pol_330u_6.3V_KEMET-T520-B,2,C10 C11,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Molex,0533980471,Connector,Molex_PicoBlade_1x4_0533980471,1,J12,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TE Connectivity,2129320-3,Connector,DisplayPort-Mini_TE_2129320-3,1,J2,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,TE Connectivity,2309413-1,Connector,Bus_DDR4_SODIMM_CUSTOM_Jetson-Nano-H9.2mm-socket,1,J15,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Molex,467651001,Connector,HDMI-Micro-D_Molex_467561001,1,J1,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Molex,473460001,Connector,USB-Micro-B_Molex_473460001,2,J5 J9,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Molex,5051101097,Connector,Conn_FFC_Molex_5051101097,1,J10,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,632723300011,Connector,USB-C_WE_632723300011,1,J11,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,68715014022,Connector,Conn_FFC_WE_68715014022,1,J7,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522,1,J6,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Amphenol,MDT580M01001,Connector,Bus_M.2_MDT580M01001,1,J8,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Multicomp Pro,MJ-179PH,Connector,BarrelJack_Pin2mm_MJ-179PH,1,J4,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bel Fuse,SI-51005-F,Connector,RJ45_Bel_SI-51005-F,1,J3,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,JST,SM04B-SRSS-TB(LF)(SN),Connector,JST_SH_1x4_SM04B-SRSS-TB-LF-SN,2,J13 J14,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,onsemi,1N4148WS,Diode,1N4148WS,5,D2 D4 D13 D15 D17,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,onsemi,ESD5B5.0ST1G,Diode,ESD5B5_0ST1G,2,D1 D9,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Nexperia,PESD2USB5UV-TR,Diode,PESD2USB5UV-TR,5,D3 D5 D10 D11 D12,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Littelfuse,SMBJ33A,Diode,SMBJ33A,1,D14,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,TPD4E05U06QDQARQ1,Diode,TPD4E05U06QDQARQ1,3,D6 D7 D8,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,74279220181,Ferrite bead,FB_180Z_3.1A_WE-MPSB_0805,1,FB3,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,74279221100,Ferrite bead,FB_10Z_10A_WE-MPSB_1206,2,FB1 FB2,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Littelfuse,04671.25NR,Fuse,F_1.25A_0603,4,F1 F2 F4 F5,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Schurter,3413.0329.22,Fuse,F_12A_1206,1,F3,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Nexperia,"74HC00PW,118",IC,74HC00_TSSOP,1,IC12,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Nexperia,"74LVC1G07GV,125",IC,74LVC1G07_SOT-753,1,U8,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Microchip Technology,AT24CS01-ST,IC,AT24CS01_SOT23,1,IC17,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,FTDI,FT232RQ-REEL,IC,FT232R_QFN,1,IC5,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,HD3SS3220RNHT,IC,HD3SS3220RNH,1,IC7,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,LM3671MF-3.3/NOPB,IC,LM3671MF-3.3_SOT,2,U1 U5,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,LMQ62440BPPQRJRRQ1,IC,LM62440-Q1,1,U2,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Maxim Integrated Products,MAX3051EKA,IC,MAX3051EKA,1,U7,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,onsemi,NCP380LSNAJAAT1G,IC,NCP380LSNAJAAT1G,2,IC1 IC3,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,NXP Semiconductors,PCA9517ADP,IC,PCA9517ADP,1,IC6,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,NXP Semiconductors,"PCA9547BS,118",IC,PCA9547_VQFN,1,U4,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Vishay,SIC477ED-T1-GE3,IC,SIC477ED-T1-GE3,1,U6,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,SN74LV1T125DBVR,IC,SN74LV1T125DBVR,1,IC11,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,SN74LVC1G126DCKR,IC,SN74LVC1G126_SC-70,1,IC13,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,SN74LXC1T45DBVR,IC,SN74LXC1T45DBVR,1,U3,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,TPD8S009DSMR,IC,TPD8S009DSMR,2,IC2 IC18,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Texas Instruments,TPS7A0518PDBVT,IC,TPS7A0518P_SOT23-5,2,IC4 IC15,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,BLM18SG121TN1D,Inductor,FB_120Z_3A_Murata-BLM18SG_0603,7,L2 L3 L7 L8 L9 L10 L11,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Vishay,IHLP3232DZER3R3M01,Inductor,L_3u3_9.2A_Vishay-IHLP-3232DZ-01,1,L4,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Murata,LQH32PN2R2NN0L,Inductor,L_2u2_1.6A_1210,2,L5 L6,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Coilcraft,XFL4020-222MEC,Inductor,L_2u2_8A_Coilcraft-XFL4020,1,L1,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,9774040151R,Other,Spacer_Drill3.7mm_H4mm_9774040151R,1,SP7,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Würth Elektronik,9774060151R,Other,Spacer_Drill3.7mm_H6mm_9774060151R,6,SP1 SP2 SP3 SP4 SP5 SP6,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,ams OSRAM,LG L29K-G2J1-24-Z,Other,LED_G_0603_LG_L29K-G2J1-24-Z,6,BOOT1 LED1 LED2 NVME1 PWR1 USER1,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Seiko Instruments,MS621FE-FL11E,Other,Battery_Holder_MS621FE-FL11E,1,BAT1,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,E-Switch,TL3340AF160QG,Other,SW_TL3340AF160QG_SMD,3,REC1 RST1 USR1,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,1,R70,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,2,R16 R36,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,16,R39 R44 R46 R50 R52 R72 R95 R114 R115 R116 R120 R122 R131 R133 R134 R138,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,11,R26 R30 R47 R69 R91 R96 R100 R102 R112 R113 R139,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1004GLF,Resistor,R_1M_0402,2,R31 R32,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-1200GLF,Resistor,R_120R_0402,1,R123,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,19,R5 R6 R11 R18 R22 R24 R25 R27 R28 R29 R33 R34 R35 R55 R73 R74 R81 R83 R88,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-2003GLF,Resistor,R_200k_0402,4,R53 R67 R84 R86,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-2200GLF,Resistor,R_220R_0402,3,R38 R40 R128,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-22R0GLF,Resistor,R_22R_0402,2,R20 R41,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-2672GLF,Resistor,R_26k7_0402,1,R90,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-3R30GLF,Resistor,R_3R3_0402,1,R89,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,5,R14 R43 R97 R111 R135,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-4703GLF,Resistor,R_470k_0402,1,R85,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-5232GLF,Resistor,R_52k3_0402,1,R117,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-5R60GLF,Resistor,R_5R6_0402,8,R1 R2 R3 R4 R7 R8 R9 R10,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Bourns,CR0402-FX-9093GLF,Resistor,R_909k_0402,1,R51,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,36,R13 R15 R17 R19 R21 R48 R49 R56 R57 R58 R59 R60 R61 R62 R63 R65 R71 R76 R78 R80 R82 R92 R93 R98 R99 R101 R103 R104 R105 R106 R107 R108 R109 R110 R121 R132,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Nano Baseboard,Nexperia,BSS138PW,Transformer,BSS138PW,8,T1 T2 T3 T4 T5 T6 T8 T9,,antmicro/jetson-nano-baseboard,d8d0b2d71ab4,Apache-2.0
+Jetson Orin Baseboard,Seiko Instruments,MS621FE-FL11E,Battery holder,Battery_Holder_MS621FE-FL11E,1,BT1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,KYOCERA AVX,06031C103JAT2A,Capacitor,C_10n_0603,1,C77,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,KEMET,C0402C102J4RACTU,Capacitor,C_1n_16V_X7R_0402,1,C161,"SMD Multilayer Ceramic Capacitor, 1nF, 16V, 0402, ±5%, X7R",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,KEMET,C0402C470J5GACTU,Capacitor,C_47p_0402,2,C145 C146,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,13,C47 C93 C94 C95 C98 C99 C105 C106 C107 C114 C115 C123 C142,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TDK,C1608X5R1E106M080AC,Capacitor,C_10u_25V_0603,2,C32 C134,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TDK,C3216X5R1C476M160AB,Capacitor,C_47u_16V_1206,2,C84 C85,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TDK,C5750X7S2A226M280KB,Capacitor,C_22u_100V_2220,4,C79 C80 C81 C82,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Yageo,CC0402KRX5R6BB224,Capacitor,C_220n_0402,7,C9 C10 C16 C108 C109 C110 C112,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,12,C28 C30 C34 C35 C49 C56 C59 C83 C116 C117 C137 R262,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Samsung Electro-Mechanics,CL10A226MO7JZNC,Capacitor,C_22u_16V_0603,8,C103 C120 C126 C127 C128 C129 C153 C154,SMD Multilayer Ceramic Capacitor,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Samsung Electro-Mechanics,CL21A226MAYNNNE,Capacitor,C_22u_25V_0805,4,C5 C122 C151 C152,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Samsung Electro-Mechanics,CL21B104KCFNNNE,Capacitor,C_100n_100V_0805,1,C76,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,GRM1555C1H102JA01D,Capacitor,C_1n_0402,1,C160,"SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, GRM Series",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,GRM155C61E475ME15J,Capacitor,C_4u7_25V_0402,3,C148 C155 C156,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,GRM155R61E105KE11J,Capacitor,C_1u_25V_0402,4,C147 C149 C150 U1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,65,C6 C7 C8 C29 C36 C37 C40 C41 C42 C43 C44 C48 C50 C52 C54 C55 C57 C58 C60 C61 C62 C63 C65 C69 C70 C71 C72 C73 C75 C78 C86 C87 C88 C89 C90 C91 C92 C96 C97 C100 C101 C102 C104 C111 C113 C118 C119 C121 C124 C125 C130 C131 C132 C133 C135 C138 C139 C140 C141 C143 C144 C157 C163 C164 R119,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,6,C11 C12 C14 C51 C74 R203,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,KEMET,T521D107M025ATE040,Capacitor,C_Pol_100u_25V_KEMET-T521-D-107,2,C1 C2,"Surface Mount Tantalum Capacitor, 100 µF, 25 V, 2917 [7343 Metric], ± 20%, 0.04 ohm",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Molex,0533980471,Connector,Molex_PicoBlade_1x4_0533980471,1,J10,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TE Connectivity,1-2199230-6,Connector,Bus_M.2_1-2199230-6,2,J2 R14,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Molex,105430-1202,Connector,Molex_Nano-Fit_1x2_SMD_1054301202,1,J12,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TE Connectivity,2199230-6,Connector,Bus_M.2_2199230-6,1,J1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TE Connectivity,2309413-1,Connector,Bus_DDR4_SODIMM_CUSTOM_Jetson-Orin-H9.2mm-socket,2,J15 R3,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,TE Connectivity,5-2337992-8,Connector,Bus_RJ45_5-2337992-8,1,J6,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Würth Elektronik,632723300011,Connector,USB-C_WE_632723300011,3,J4 J5 R78,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Würth Elektronik,685119136923,Connector,HDMI-Mini-C_WE_685119136923,1,J13,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522,2,J7 J8,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0603-J/-000ELF,Connector,R_0R_0603,4,J9 R247 R273 R276,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Samtec,ERF8-040-05.0-L-DV-K-TR,Connector,Socket_Samtec_ERF8_2x40_ERF8-040-05.0-L-DV-K-TR,1,J11,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,JST,SM04B-SRSS-TB(LF)(SN),Connector,JST_SH_1x4_SM04B-SRSS-TB-LF-SN,1,J14,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,GCT,USB4105-GF-A,Connector,USB-C_GCT_USB4105-GF-A,1,J3,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,ECS Inc. International,ECS-327MVATX-2-CN-TR3,Crystal,Oscillator_32.768kHz_ECS_2520MV,1,Y1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CD-MMBL110S,Diode,CD-MMBL110S,2,D12 D13,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Toshiba,DF2S30FS,Diode,DF2S30FS_SOD,3,D7 D28 D29,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,onsemi,ESD9X5.0ST5G,Diode,ESD9X5.0ST5G,5,D10 D30 D31 D32 D33,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Lite-On,LTST-C190GKT,Diode,LED_G_0603_LTST-C190GKT,15,D9 D11 D15 D18 D20 D24 D25 D26 D27 D51 D52 D53 D54 D62 R38,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Nexperia,"PTVS58VS1UR,115",Diode,"PTVS58VS1UR,115",1,D14,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,onsemi,RB521S30T1G,Diode,RB521S30T1G,6,D34 D35 D36 D37 D38 D63,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPD1E0B04DPYR,Diode,TPD1E0B04_XDFN-2,25,D16 D17 D19 D21 D22 D23 D39 D40 D41 D42 D43 D44 D45 D46 D47 D48 D49 D50 D55 D56 D57 D58 D59 D60 D61,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,BLM21PG221SN1D,Ferrite bead,FB_220Z_2A_Murata-BLM21PG_0805,3,FB2 FB3 FB4,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Nexperia,"74LVC1G175GV,125",IC,74LVC1G175_SOT457,1,U38,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Nexperia,"74LVC2G14GV,125",IC,74LVC2G14_SOT457,1,U37,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Broadcom,ACPL-217-500E,IC,ACPL-217-500E,1,U39,"Broadcom ACPL-217-500E DC Input Transistor Output Optocoupler, Surface Mount, 4-Pin SO",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Diodes Incorporated,AP22615AWU-7,IC,AP22615A_TSOT26,7,D6 U12 U18 U24 U25 U27 U28,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Diodes Incorporated,AP22653FDZ-7,IC,AP22653_DFN,1,U35,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,HD3SS3220RNHT,IC,HD3SS3220RNH,1,U17,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,onsemi,NCP730BMT330TBG,IC,NCP730BMT330_WSON,2,U8 U41,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,NXP Semiconductors,NTS0102GT,IC,NTS0102_XSON,6,U4 U31 U32 U33 U43 U47,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,NXP Semiconductors,PCAL6408ABSHP,IC,PCAL6408A_VQFN,1,U34,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Diodes Incorporated,PI4MSD5V9548AZDEX,IC,PI4MSD5V9548AZDEX,1,U26,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Vishay,SIC431AED-T1-GE3,IC,SIC431AED-T1-GE3,1,U40,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPD4E05U06QDQARQ1,IC,TPD4E05U06QDQARQ1,13,D3 R58 U13 U14 U15 U16 U19 U20 U21 U30 U44 U45 U46,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPS2372-3RGWR,IC,TPS2372-3RGWR,1,U22,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPS259474ARPWR,IC,TPS259474,2,U29 U48,"Reverse Current Blocking eFuse with Input Reverse Polarity Protection, 5.5A, 23V, -40 to 125 Deg C, VQFN-HR-10",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPS65988DHRSHR,IC,TPS65988DHRSHR,1,U6,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TPS7A0518PDBVT,IC,TPS7A0518P_SOT23-5,1,U42,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TS3DV642RUARQ1,IC,TS3DV642RUARQ1,1,U36,Special purpose interface switch,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Texas Instruments,TUSB1046-DCIRNQT,IC,TUSB1046-DCIRNQ,1,U10,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Murata,ULS-12/5-D48N-C,IC,ULS-12_5-D48N-C,1,U23,"Isolated Through Hole DC/DC Converter, ITE, 2:1, 60 W, 1 Output, 12 V, 5 A",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,SRP5030CA-R56M,Inductor,L_560n_17.7A_Bourns-SRP5030CA,1,L1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,SRP6050CA-1R0M,Inductor,L_1u_20A_Bourns-SRP6050CA,1,L4,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Würth Elektronik,9774025151R,Other,Spacer_Drill3.7mm_H2.5mm_9774025151R,1,SP7,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,12,C26 C33 R86 R90 R94 R98 R111 R155 R156 R184 R256 R267,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,31,R24 R47 R49 R66 R67 R83 R99 R131 R135 R136 R137 R138 R148 R160 R163 R181 R188 R189 R202 R211 R219 R232 R238 R242 R250 R251 R254 R255 R259 R269 R275,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,11,R6 R180 R185 R205 R207 R222 R230 R249 R270 R274 R285,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1201GLF,Resistor,R_1k2_0402,1,R145,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1301GLF,Resistor,R_1k3_0402,1,R123,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-1502GLF,Resistor,R_15k_0402,1,R190,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2000GLF,Resistor,R_200R_0402,14,R16 R72 R73 R132 R133 R147 R151 R152 R186 R187 R191 R223 R231 R236,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2002GLF,Resistor,R_20k_0402,1,R263,"SMD Chip Resistor, 20 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2003GLF,Resistor,R_200k_0402,5,R61 R126 R257 R258 R261,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,5,R2 R104 R139 R227 R294,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2492GLF,Resistor,R_24k9_0402,2,R146 R154,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-2701GLF,Resistor,R_2k7_0402,1,R169,"SMD Chip Resistor, 2.7 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-27R0GLF,Resistor,R_27R_0402,3,C53 R117 R127,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4532GLF,Resistor,R_45k3_0402,1,R177,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,6,R140 R197 R206 R286 R335 R336,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,8,R7 R8 R9 R10 R80 R106 R164 R165,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4703GLF,Resistor,R_470k_0402,2,R198 R272,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4990GLF,Resistor,R_499R_0402,8,R209 R210 R212 R213 R214 R220 R221 R224,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4992GLF,Resistor,R_49k9_0402,1,R142,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-4993GLF,Resistor,R_499k_0402,4,R173 R176 R237 R239,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-5600GLF,Resistor,R_560R_0402,2,R283 R284,"SMD Chip Resistor, 560 ohm, ± 1%, 100 mW, 0402 [1005 Metric], Thick Film, Precision",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0402-FX-7322GLF,Resistor,R_73k2_0402,1,R170,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Bourns,CR0603-FX-63R4ELF,Resistor,R_63R4_0603,1,R196,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panasonic,ERJ-2RKF8873X,Resistor,R_887k_0402,1,R128,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,30,C25 C158 R11 R12 R20 R29 R40 R52 R55 R62 R71 R75 R84 R129 R161 R162 R166 R168 R174 R215 R216 R217 R218 R225 R226 R260 R264 R268 R277 R278,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panasonic,EXB-18V222JX,Resistor,R_4x2k2_0201_array,2,R36 R48,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panasonic,EXB-18VR000X,Resistor,R_4x0R_0201_array,14,D1 R21 R22 R25 R33 R34 R35 R42 R50 R51 R107 R108 R195 R204,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panasonic,EXB-28V331JX,Resistor,R_4x330R_0402_array,8,R26 R53 R54 R63 R64 R100 R101 R102,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,FTDI,FT230XQ-R,Resistor,FT230X_QFN,2,R69 U5,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,ROHM Semiconductor,PMR03EZPJ000,Resistor,R_0R_22.4A_0603,9,R143 R172 R178 R233 R235 R248 R252 R253 R287,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Yageo,RC0402FR-072ML,Resistor,R_2M_0402,3,R65 R109 R110,"SMD Chip Resistor, 2 Mohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Winbond,W25Q80DVUXIE TR,Resistor,W25Q80DV_USON,2,R77 U7,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,C&K,KMR211NGLFS,Switch,SW_KMR211NGLFS_SMD,5,S1 S2 S3 S4 S5,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,C&K,PCM12SMTR,Switch,SW_SPDT_PCM12SMTR,1,SW1,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Diodes Incorporated,BCM857BS-7-F,Transistor,BCM857BS-7-F,2,Q13 Q14,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Panjit,PJE138K_R1_00001,Transistor,PJE138K,14,Q1 Q2 Q4 Q5 Q7 Q8 Q9 Q10 Q11 Q17 Q19 Q20 Q21 Q22,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Jetson Orin Baseboard,Toshiba,"SSM3J332R,LF",Transistor,SSM3J332R,4,Q6 Q15 Q16 Q18,,antmicro/jetson-orin-baseboard,34f0e7f5fbca,Apache-2.0
+Kria K26 Devboard,KEMET,C0805C476M9PACTU,Capacitor,C_47u_0805,4,C115 C116 C119 C120,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,C1005X5R1E474M050BB,Capacitor,C_470n_0402,2,C17 C18,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,16,C36 C94 C95 C96 C97 C98 C109 C110 C111 C112 C117 C121 C159 C187 C188 C243,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,C1608X5R1E106M080AC,Capacitor,C_10u_25V_0603,11,C183 C184 C185 C186 C201 C202 C203 C204 C205 C219 C220,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,C3216X5R1C476M160AB,Capacitor,C_47u_16V_1206,2,C180 C181,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,C5750X7S2A226M280KB,Capacitor,C_22u_100V_2220,4,C172 C173 C174 C175,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Yageo,CC0402JRNPO9BN220,Capacitor,C_22p_0402,2,C193 C194,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,9,C70 C71 C72 C73 C81 C82 C84 C85 C249,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Samsung Electro-Mechanics,CL10A105KA8NNNC,Capacitor,C_1u_25V_0603,2,C155 C158,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Samsung Electro-Mechanics,CL10A226MO7JZNC,Capacitor,C_22u_16V_0603,6,C195 C196 C197 C198 C199 C200,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Samsung Electro-Mechanics,CL21B104KCFNNNE,Capacitor,C_100n_0805_100V,1,C171,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GCM1555C1H101JA16D,Capacitor,C_100p_0402,1,C33,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,7,C40 C42 C86 C123 C127 C150 C242,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,148,C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C19 C21 C22 C23 C24 C25 C26 C27 C28 C29 C32 C34 C35 C37 C38 C39 C41 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57 C58 C59 C60 C61 C62 C63 C64 C65 C66 C67 C68 C69 C74 C75 C76 C77 C78 C79 C80 C83 C87 C88 C89 C99 C100 C101 C102 C103 C104 C105 C106 C107 C108 C118 C122 C124 C125 C126 C128 C129 C132 C133 C134 C135 C136 C137 C138 C139 C140 C141 C142 C143 C144 C145 C146 C147 C148 C149 C151 C152 C157 C160 C161 C162 C163 C164 C165 C166 C167 C168 C169 C170 C182 C191 C192 C206 C207 C208 C209 C210 C221 C222 C227 C228 C229 C230 C233 C234 C235 C236 C239 C240 C241 C244 C246 C248 C250 C251 C252 C253,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,3,C92 C93 C113,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM155R71H104KE14D,Capacitor,C_100n_50V_0402,3,C153 C231 C232,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM155R71H392KA01D,Capacitor,C_3n9_0402,2,C189 C190,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM188R60J226MEA0D,Capacitor,C_22u_0603,12,C211 C212 C213 C214 C215 C216 C217 C218 C223 C224 C225 C226,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,8,C20 C90 C91 C114 C237 C238 C245 C247,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Multicomp Pro,MC0402N180J500CT,Capacitor,C_18p_0402,2,C154 C156,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Multicomp Pro,MC0402X473K160CT,Capacitor,C_47n_0402,2,C130 C131,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Molex,0878311420,Connector,PinHeader_2x7_P2mm_Drill1mm_Shrouded,1,J9,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Amphenol,1140084168,Connector,MicroSD_1140084168,1,J2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TE Connectivity,2199119-6,Connector,Bus_M.2_2199119-6,1,J12,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Molex,472720001,Connector,DisplayPort_Molex_472720001,1,J1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TE Connectivity,5-2337992-8,Connector,Bus_RJ45_5-2337992-8,1,J5,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522_CUSTOM_TWO-SIDES,1,J3,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Samtec,ADM6-60-01.5-L-4-2-A-TR,Connector,ADM6-60-01.5-L-4-2-A-TR,1,J_SOM240_1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,JST,BM08B-SRSS-TB(LF)(SN),Connector,JST_SH_1x8_BM08B-SRSS-TB-LF-SN,1,J7,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Harwin,M20-9990246,Connector,PinHeader_1x2_P2.54mm_Drill1.02mm,1,J6,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Multicomp Pro,MJ-179PH,Connector,BarrelJack_Pin2mm_MJ-179PH,1,J11,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Samtec,SSW-106-02-G-D-RA,Connector,PinSocket_2x6_P2.54mm_Drill1.04mm_Horizontal,1,J4,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,GCT,USB4105-GF-A,Connector,USB-C_GCT_USB4105-GF-A,1,J10,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Abracon,ABM8G-12.000MHZ-18-D2Y-T,Crystal,Resonator_12MHz_ABM8G,1,Y7,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Abracon,AX3DAF1-125.0000,Crystal,Oscillator_125MHz_AX3DA,1,Y3,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ECS Inc. International,ECS-2016MV-240-CN-TR,Crystal,Oscillator_24MHz_ESC_2016MV,1,Y5,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ECS Inc. International,ECS-2016MV-250-CN-TR,Crystal,Oscillator_25MHz_ESC_2016MV,2,Y4 Y6,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ECS Inc. International,ECS-2520MVLC-260-CM-TR,Crystal,Oscillator_26MHz_ESC_2520MV,1,Y2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Diodes Incorporated,NX3241E0100.000000,Crystal,Oscillator_100MHz_NX324,1,Y1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,1N4148WS,Diode,1N4148WS,7,D3 D4 D5 D6 D7 D21 D22,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ams OSRAM,LG L29K-G2J1-24-Z,Diode,LED_G_0603_LG_L29K-G2J1-24-Z,10,D11 D12 D13 D14 D15 D16 D17 D18 D19 D20,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Multicomp Pro,MB10S,Diode,MB10S,2,D8 D9,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Nexperia,PMEG3010CEJ,Diode,PMEG3010CE_SOD323,1,D1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Nexperia,PTVS5V0Z1USKPYL,Diode,PTVS5V0Z1USKP,1,D2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Diodes Incorporated,SMAJ58A-13-F,Diode,SMAJ58A-13-F,1,D10,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Infineon Technologies,SMF4L15CA,Diode,SMF4L15CA,2,D26 D27,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Murata,BLM15PD121SN1D,Ferrite bead,FB_120Z_1.3A_0402,5,FB1 FB2 FB3 FB4 FB5,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,74AVC4T245RSVRG4,IC,74AVC4T245_UQFN,4,U1 U33 U42 U43,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,74LCX07BQX,IC,74LCX07_QFN,1,U36,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Würth Elektronik,82400152,IC,82400152,7,U20 U21 U26 U27 U37 U59 U60,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Würth Elektronik,824012823,IC,824012823,1,U4,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Microchip Technology,93LC66BT-I/MC,IC,93LC66BT_DFN,1,U39,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Diodes Incorporated,AP62301WU-7,IC,AP62301_TSOT,7,U49 U50 U51 U52 U53 U54 U55,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,DP83867CRRGZR,IC,DP83867CR_VQFN,1,U30,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,FIN1019MTCX,IC,FIN1019MTC,1,U2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,FTDI,FT4232HPQ-TRAY,IC,FT4232HP_QFN,1,U40,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Amphenol,GSB3112311HR,IC,USB-A_Amphenol_GSB3112311HR,2,U24 U29,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Analog Devices,LTC4358CDE#PBF,IC,LTC4358CDE,3,U56 U57 U58,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,STMicroelectronics,M24C64-FMC6TG,IC,M24C64-F_DFN8,1,U13,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,NB3L202KMNTXG,IC,NB3L202KMN,1,U7,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,NC7WZ07P6X,IC,NC7WZ07_SC,1,U46,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,NCP730BMT330TBG,IC,NCP730BMT330_WSON,2,U38 U61,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,NXP Semiconductors,NVT4858HKZ,IC,NVT4858_XQFN,1,U5,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,NXP Semiconductors,"PCA9306D,118",IC,PCA9306D_SOIC,1,U12,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Diodes Incorporated,PI4MSD5V9540BUEX,IC,PI4MSD5V9540B_MSOP,1,U10,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Richtek,RT6236AHGQUF,IC,RT6236AHGQUF,2,U47 U48,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,SN65LVDS1DR,IC,SN65LVDS1_SOIC,1,U8,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,SN74AVC2T245RSWR,IC,SN74AVC2T245_UQFN,3,U34 U44 U45,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,SN74LVC1G125DBVR,IC,SN74LVC1G125_SOT,1,U35,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,TPD4E05U06QDQARQ1,IC,TPD4E05U06QDQARQ1,8,U3 U14 U15 U19 U22 U25 U28 U41,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,TPS2066TDGNRQ1,IC,TPS2066TDGNRQ1,2,U16 U18,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,TPS2116DRLR,IC,TPS2116DRLR,1,U6,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,TPS2378DDA,IC,TPS2378DDA,1,IC1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Texas Instruments,TPS3840PH30DBVR,IC,TPS3840PH30DBVR,2,U31 U32,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Microchip Technology,USB3310C-CP,IC,USB3310C-CP,1,U23,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Microchip Technology,USB7016/KDX,IC,USB7016_KDX,1,U17,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Renesas,XLL736027.000000X,IC,Oscillator_27MHz_JU6,1,U9,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,SRP2010-1R0M,Inductor,L_1u_2.6A_0806,4,L5 L6 L8 L9,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,TDK,TFM201208ALD-1R0MTCA,Inductor,L_1u_2.5A_0805,2,L4 L7,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Coilcraft,XEL4030-222MEC,Inductor,L_2u2_6.1A_XEL4030,1,L3,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Coilcraft,XEL4030-332MEC,Inductor,L_3u3_5.9A_XEL4030,2,L1 L2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Xilinx,SM-K26-XCL2GC,Module,XILINX-KRIA-K26,1,M1,System-On-Modules - SOM K26C SOM,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Würth Elektronik,9774015243R,Other,Spacer_H1.5mm_9774015243R,1,SP5,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Würth Elektronik,9774050960R,Other,Spacer_Drill4.45mm_H5mm_9774050960R,4,SP1 SP2 SP3 SP4,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,CUI Devices,PDQE30-Q48-S12-D,Other,PDQE30-Q48-S12-D,1,PS1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,1,R148,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,8,R17 R36 R85 R126 R129 R130 R142 R143,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,37,R16 R18 R19 R46 R47 R48 R66 R67 R84 R92 R93 R94 R95 R96 R103 R106 R108 R109 R110 R111 R112 R113 R114 R132 R134 R136 R138 R140 R145 R147 R151 R152 R153 R155 R168 R169 R177,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,13,R7 R8 R11 R83 R87 R88 R89 R90 R91 R104 R118 R119 R149,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1004GLF,Resistor,R_1M_0402,2,R9 R12,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1102GLF,Resistor,R_11k_0402,1,R72,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1202GLF,Resistor,R_12k_0402,3,R38 R52 R102,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1242GLF,Resistor,R_12k4_0402,1,R135,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1473GLF,Resistor,R_147k_0402,2,R122 R124,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-1501GLF,Resistor,R_1k5_0402,1,R6,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2003GLF,Resistor,R_200k_0402,21,R33 R40 R41 R42 R43 R44 R45 R49 R50 R51 R53 R54 R55 R56 R57 R58 R59 R60 R61 R172 R173,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2152GLF,Resistor,R_21k5_0402,1,R133,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,13,R23 R24 R29 R30 R31 R32 R34 R35 R71 R76 R107 R120 R121,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2402GLF,Resistor,R_24k_0402,2,R123 R125,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2491GLF,Resistor,R_2k49_0402,4,R5 R68 R70 R139,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-2492GLF,Resistor,R_24k9_0402,1,R115,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-3162GLF,Resistor,R_31k6_0402,2,R131 R144,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-3300GLF,Resistor,R_330R_0402,4,R1 R2 R77 R78,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-33R0GLF,Resistor,R_33R_0402,2,R13 R14,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4302GLF,Resistor,R_43k_0402,1,R174,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,3,R79 R80 R82,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,3,R73 R74 R75,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4750GLF,Resistor,R_475R_0402,1,R22,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4991GLF,Resistor,R_4k99_0402,2,R137 R146,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-4992GLF,Resistor,R_49k9_0402,2,R39 R175,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-49R9GLF,Resistor,R_49R9_0402,4,R3 R4 R20 R21,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-5100GLF,Resistor,R_510R_0402,2,R128 R141,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-5111GLF,Resistor,R_5k11_0402,3,R62 R99 R167,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-5761GLF,Resistor,R_5k76_0402,1,R69,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0402-FX-8061GLF,Resistor,R_8k06_0402,1,R65,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0603-FX-1502ELF,Resistor,R_15k_0603,1,R105,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0603-FX-63R4ELF,Resistor,R_63R4_0603,1,R116,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR0805-FX-3242ELF,Resistor,R_32k4_0805,1,R117,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Bourns,CR2010-FX-1502ELF,Resistor,R_15k_2010,1,R154,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,7,R10 R97 R98 R127 R150 R165 R170,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Panasonic,EXB-18V330JX,Resistor,R_4x33R_0201_array,1,R15,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ROHM Semiconductor,PMR03EZPJ000,Resistor,R_0R_22.4A_0603,9,R156 R157 R158 R159 R160 R161 R162 R163 R164,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,C&K,KMR211NGLFS,Switch,SW_SPST_KMR211NGLFS,2,S1 S2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Alpha & Omega Semiconductor,AO3401A,Transistor,AO3401A,1,Q2,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,onsemi,BSS123,Transistor,BSS123,1,Q1,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,ROHM Semiconductor,DTC014TEBTL,Transistor,DTC014T_SOT-416,15,Q3 Q4 Q5 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q17 Q18 Q19,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+Kria K26 Devboard,Panjit,PJA3441_R1_00001,Transistor,PJA3441,2,Q6 Q16,,antmicro/kria-k26-devboard,9ead4dfc5b29,Apache-2.0
+M.2 Smart IoT Module,KYOCERA AVX,04025G103ZAT2A,Capacitor,C_10n_0402,13,C2 C4 C5 C9 C11 C14 C15 C16 C19 C20 C21 C22 C23,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Walsin,0402N101J500CT,Capacitor,C_100p_0402,1,C37,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,KYOCERA AVX,0805ZD226MAT2A,Capacitor,C_22u_0805_10V,6,C60 C62 C65 C66 C73 C75,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Johanson Technology,160R15X106KV4E,Capacitor,C_10u_0805,4,C8 C30 C78 C85,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,KEMET,C0402C222J5RACTU,Capacitor,C_2n2_0402,1,C63,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,5,C35 C42 C53 C54 C56,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TDK,CGA2B2C0G1H080D050BA,Capacitor,C_8p_0402,4,C12 C24 C45 C49,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TDK,CGA2B2C0G1H120J050BA,Capacitor,C_12p_0402,2,C46 C48,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TDK,CGA2B2C0G1H821J050BA,Capacitor,C_820p_0402,1,C38,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,EEF-SX0G331ER,Capacitor,C_330u_EEF-SX,3,C58 C61 C64,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GJM1555C1H1R2WB01D,Capacitor,C_1p2_0402,1,C52,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GJM1555C1HR50WB01D,Capacitor,C_0p5_0402,1,C50,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GJM1555C1HR80WB01D,Capacitor,C_0p8_0402,1,C47,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,3,C31 C32 C40,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,33,C1 C3 C6 C7 C10 C13 C17 C18 C25 C26 C27 C28 C29 C33 C36 C39 C41 C44 C59 C67 C68 C69 C70 C71 C72 C74 C76 C77 C79 C80 C81 C82 C86,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GRM188R60J226MEA0D,Capacitor,C_22u_0603,1,C57,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,1,C87,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MC0402N180J500CT,Capacitor,C_18p_0402,2,C83 C84,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MC0402X473K160CT,Capacitor,C_47n_0402,1,C43,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,MM8130-2600RA2,Connector,MM8130-2600RA2,1,J1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Abracon,ABM11W-101-32.0000MHZ-T3,Crystal,ABM11W-101-32.0000MHZ-T3,1,Y2,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Abracon,ABM8G-12.000MHZ-18-D2Y-T,Crystal,ABM8G-12M-18-D2Y-T,1,Y4,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Abracon,ABS06-32.768KHZ-9-1-T,Crystal,ABS06-32.768KHZ-9-1-T,1,Y3,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,NDK,NX3225SA-24.000M-STD-CSR-3,Crystal,NX3225SA-24M,1,Y1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Kingbright,APHF1608LSEEQBDZGKC,Diode,APHF1608LSEEQBDZGKC,1,D2,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Kingbright,KP-1608CGCK,Diode,KP-1608CGCK,2,D1 D3,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,BLM21PG600SN1,Ferrite bead,BLM21PG600SN,2,FB1 FB2,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Microchip Technology,93LC56CT-IMC,IC,93LC56CT-IMC,1,U11,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Diodes Incorporated,AP2120N-1.8TRG1,IC,AP2120N-1.8TRG1,1,U5,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Diodes Incorporated,AP22652W6-7,IC,AP22652W6-7,1,U6,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Bosch Sensortec,BME280,IC,BME280,1,U8,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,FTDI,FT4232H-56Q-REEL,IC,FT4232H-56Q,1,U1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Coral,G313-06329-00,IC,CoralAccelerator,1,U3,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Microchip Technology,MIC2877-5.0YFT-TR,IC,MIC2877-5.0YFT-TR,1,U10,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,onsemi,NCP1599MNTWG,IC,NCP1599MNTWG,1,U9,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Nordic Semiconductor,NRF52840-QIAA-R,IC,NRF52840,1,U4,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Microchip Technology,SST25VF512A-33-4I-SAE,IC,SST25VF512A,1,U2,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Texas Instruments,TLV803EF29DBZR,IC,TLV803EF29DBZR,1,U7,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Renesas,UPD720201K8-711-BAC-A,IC,UPD720201K8-711-BAC-A,1,IC1,UPD720201,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Murata,1285AS-H-2R2M=P2,Inductor,1285AS-H-2R2M=P2,1,L6,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Taiyo Yuden,HK100515NJ-T,Inductor,L_15n_0402,1,L3,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Taiyo Yuden,LBMF1608T100K,Inductor,L_10u_80mA_0603,1,L2,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MCFT000004,Inductor,L_4n7_0402,1,L4,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TDK,MLZ1608M100WTD25,Inductor,L_10u_250mA_0603,1,L1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Bourns,SRP2512A-1R0M,Inductor,SRP2512A-1R0M,1,L5,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Linx,ANT-2.45-CHP-T,Other,ANT-2.45-CHP-T,1,ANT1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,2,R53 R54,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,CRCW0402100KFKEDHP,Resistor,R_100k_0402,2,R14 R36,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,CRCW040210K0FKEDHP,Resistor,R_10k_0402,19,R2 R3 R5 R6 R7 R9 R10 R12 R13 R18 R27 R29 R47 R48 R55 R57 R58 R60 R62,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,CRCW040212K0FKEDHP,Resistor,R_12k_0402,2,R38 R59,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,CRCW0402470RFKED,Resistor,R_470R_0402,1,R61,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,CRCW0402910KFKED,Resistor,R_910k_0402,1,R34,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,TE Connectivity,CRG0402F1M0,Resistor,R_1M0_0402,1,R28,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,20,R15 R16 R30 R32 R49 R50 R51 R52 R63 R64 R65 R66 R67 R68 R69 R70 R71 R72 R73 R74,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,ERJ2GEJ4R7X,Resistor,R_4R7_0402,1,R17,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,ERJ2RKF1201X,Resistor,R_1k2_0402,1,R22,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,ERJ2RKF3300X,Resistor,R_330R_0402,2,R19 R44,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Panasonic,ERJ2RKF3900X,Resistor,R_390R_0402,1,R21,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Vishay,MCS04020C4701FE000,Resistor,R_4k7_0402,1,R31,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MCWR04X1601FTL,Resistor,R_1k6_0402,1,R4,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MCWR04X3741FTL,Resistor,R_3k74_0402,1,R35,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Multicomp Pro,MCWR04X6800FTL,Resistor,R_680R_0402,1,R1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Yageo,RC0402FR-0717K4L,Resistor,R_17k4_0402,1,R42,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Yageo,RC0402FR-07200KL,Resistor,R_200k_0402,2,R33 R43,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,Yageo,RC0402FR-072K2L,Resistor,R_2k2_0402,4,R20 R40 R41 R56,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+M.2 Smart IoT Module,onsemi,BSS123,Transistor,BSS123,1,Q1,,antmicro/m2-smart-iot-module,c986781e695d,Apache-2.0
+MPPT 1210 HUS,Yageo,CC0603JRNPO9BN101,Capacitor,100p,1,C35,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,CC0603KRX7R9BB104,Capacitor,100n,12,C9 C10 C19 C24 C25 C26 C30 C31 C32 C39 C42 C43,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,CC0805KKX7R9BB105,Capacitor,1u,1,C14,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Samsung Electro-Mechanics,CL31A106KAHNNNE,Capacitor,10u,1,C15,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Samsung Electro-Mechanics,CL31B226MPHNNNE,Capacitor,22u,4,C20 C21 C36 C40,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Panasonic,EEEFK1E151P,Capacitor,150u,1,C2,Polarised capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Panasonic,EEU-FR1E821,Capacitor,820u,1,C5,Polarised capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,United Chemi-Con,EKYB630ELL122MLN3S,Capacitor,1200u,1,C1,Polarised capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,GCM188R71E224KA55D,Capacitor,220n,1,C29,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,GCM188R72A103KA37D,Capacitor,10n,10,C4 C7 C8 C17 C18 C27 C28 C37 C41 C44,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,GRJ32DC72A475KE11L,Capacitor,4.7u,1,C3,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,GRM1885C2A102JA01D,Capacitor,1n,3,C6 C11 C13,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,GRM188R61E225KA12D,Capacitor,2.2u,5,C12 C23 C33 C34 C38,Unpolarized capacitor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Phoenix Contact,1714971,Connector,MKDS_5-2_952,3,J1 J2 J3,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,On Shore Technology Inc.,302-S101,Connector,UEXT,1,J4,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Würth Elektronik,615006138421,Connector,6P6C,1,J7,"RJ connector, 6P6C (6 positions 6 connected), RJ12/RJ18/RJ25",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,JST,B2B-XH-A (LF)(SN),Connector,PWR_12V,1,J6,"Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Harwin,M20-9990546,Connector,ST_Nucleo_SWD,1,J8,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,CUI Devices,UJ2-ADH-1-TH,Connector,USB_A_stacked,1,J5,USB Type A connector (stacked),LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Diodes Incorporated,1N4148W-7-F,Diode,1N4148,3,D1 D4 D7,Diode,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Bourns,SMBJ24A,Diode,SMBJ24A,1,D5,Diode zener,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Bel Fuse,0ZCJ0005FF2E,Fuse,50mA,1,F2,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Keystone,3557-2,Fuse,25A,1,F1,Fuse,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Diodes Incorporated,AP2210K-3.3TRG1,IC,AP2210-3.3,1,U5,"300mA low dropout linear regulator, shutdown pin, 1.5V fixed positive output, SOT-23-5 package",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Diodes Incorporated,D1213A-04SO,IC,D1213A-04SO,2,U3 U4,"Transient voltage suppressor designed to protect high speed data lines from ESD, EFT, and lightning",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Texas Instruments,INA2181A2IDGS,IC,INA2181,1,U6,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Texas Instruments,LM5109BMAX/NOPB,IC,LM5109BMA,1,U1,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Texas Instruments,LMR33630ADDA,IC,LMR33630,1,U9,"SIMPLE SWITCHER® 3.8V to 36V, 3A Synchronous Buck Converter With Ultra-Low EMI",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,STMicroelectronics,STM32L072CZT6,IC,STM32L072CZT6,1,U2,"ARM Cortex-M0+ MCU, 192KB flash, 20KB RAM, 32MHz, 1.65-3.6V, 37 GPIO, LQFP-48",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Taiyo Yuden,BRL3225T2R2M,Inductor,2.2uH,1,L2,Inductor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Feryster,"DTMSS-27/0,047/15-HX",Inductor,47uH,1,L1,Inductor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Taiyo Yuden,NR8040T100M,Inductor,10uH,1,L3,Inductor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Lite-On,LTST-C190KGKT,LED,green,2,LED4 LED5,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Lite-On,LTST-C191KSKT,LED,yellow,3,LED1 LED2 LED3,,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Murata,NCU18XH103E6SRB,Other,10k NTC,1,RT1,Thermistor with Negative Temperature Coefficient (NTC),LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Bourns,CRE2512-FZ-R003E-3,Resistor,3m,2,R6 R17,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-07100KL,Resistor,100k,8,R12 R22 R23 R24 R25 R28 R35 R36,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-07100RL,Resistor,100,1,R8,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-0710KL,Resistor,10k,4,R9 R16 R19 R31,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-071ML,Resistor,1M,1,R2,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-0724K9L,Resistor,24.9k,2,R29 R32,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-072K2L,Resistor,2.2k,6,R5 R7 R13 R30 R33 R34,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-07470RL,Resistor,470,6,R11 R14 R15 R18 R20 R21,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0603FR-075K6L,Resistor,5.6k,2,R26 R27,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC0805FR-074R7L,Resistor,4.7,3,R1 R3 R10,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Yageo,RC1206FR-072R2L,Resistor,2.2,1,R4,Resistor,LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Diodes Incorporated,MMBT3904-7-F,Transformer,MMBT3904,2,T1 T2,"0.8A Ic, 45V Vce, NPN Transistor, SOT-23",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Infineon Technologies,BSC084P03NS3GATMA1,Transistor,BSC084P03NS3,1,Q3,Transistor P-MOSFET (general),LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Infineon Technologies,BSS83P H6327,Transistor,BSS83P,3,Q5 Q6 Q7,"P-MOSFET transistor, gate/source/drain",LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 1210 HUS,Nexperia,PSMN5R2-60YLX,Transistor,PSMN5R2-60YLX,3,Q1 Q2 Q4,Transistor N-MOSFET (general),LibreSolar/mppt-1210-hus,a0c386ace7ce,CERN-OHL-W-2.0
+MPPT 2420 HC,Würth Elektronik,885012107018,Capacitor,4.7µF,1,C41,Unpolarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,TDK,B32529C224J,Capacitor,0.22µF,2,C42 C44,Unpolarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Yageo,CC0805KKX7R9BB105,Capacitor,1µF,1,C40,Unpolarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Panasonic,EEU-FR1V681,Capacitor,680µF,2,C5 C27,Polarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,United Chemi-Con,EKZN101ELL561MM25S,Capacitor,560µF,2,C1 C2,Polarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Murata,GRJ32DC72A475KE11L,Capacitor,4.7µF,1,C19,Unpolarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Murata,GRM21BR61E106KA73L,Capacitor,10µF,2,C21 C23,Unpolarized capacitor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Phoenix Contact,1714971,Connector,"MKDS 5/ 2-9,5",3,J1 J2 J3,,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Amphenol,54602-908LF,Connector,8P8C,2,J4 J5,"RJ connector, 8P8C (8 positions 8 connected), RJ31/RJ32/RJ33/RJ34/RJ35/RJ41/RJ45/RJ49/RJ61",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,JST,"PH B3B-PH-K 1x3, pitch 2.0mm",Connector,JST PH,1,J6,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Murata,CSTNE8M00GH5C000R0,Crystal,8MHz,1,Y1,Two pin crystal,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Diodes Incorporated,1N4148W-7-F,Diode,1N4148,2,D10 D16,Diode,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,BAS70-04LT1G,Diode,BAS70-04,1,D4,40V 0.2A Dual Small Signal Schottky Diodes,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,NRVTS260ESFT1G,Diode,NRVTS260ESFT1G,2,D2 D6,Schottky diode,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,SS14FL,Diode,SS14FL,3,D7 D14 D15,Diode Schottky,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Diodes Incorporated,SS16FP,Diode,SS16FP,1,D1,Diode Schottky,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,SZBZX84C12LT3G,Diode,12V,2,D3 D5,Diode zener,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,SZBZX84C47LT1G,Diode,47V,1,D9,Diode zener,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Littelfuse,0287025.PXCN,Fuse,25A,1,F1,Fuse (plug-in),LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Bel Fuse,0ZCJ0050AF2E,Fuse,500mA,2,F2 F3,"Resettable fuse, polymeric positive temperature coefficient, small symbol",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Texas Instruments,INA186A1IDCKR,IC,INA186,2,U3 U5,"Bidirectional, Low- and High-Side Voltage Output, Current-Sense Amplifier, SC-70",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Texas Instruments,LM5107MAX/NOPB,IC,LM5107,1,U1,,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Texas Instruments,LMR16006XDDCR,IC,LMR16006X,1,U4,"SIMPLE SWITCHER® 4V to 60V, 600mA Step-Down Regulator with Low Iq",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,STMicroelectronics,STM32G431CBT6,IC,STM32G431CBTx,1,U2,"ARM Cortex-M4 MCU, 128KB flash, 22KB RAM, 170MHz, 1.71-3.6V, 66 GPIO, LQFP-48",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Texas Instruments,TCAN334DR,IC,TCAN334,1,U7,"High-Speed CAN Transceiver, 1Mbps, 3.3V supply, low power standby mode, shutdown mode, SOT-23-8/SOIC-8",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Winbond,W25Q80DVSNIG,IC,W25Q80DVS,1,U6,"128Mb Serial Flash Memory, Standard/Dual/Quad SPI, SOIC-8",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Murata,LQM21PN4R7NGRD,Inductor,4.7µH,1,L2,"Inductor, small symbol",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Taiyo Yuden,NR6045T470M,Inductor,47µH,1,L3,"Inductor, small symbol",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Lite-On,LTST-E682KRKGWT,LED,LED_Dual_PLCC4,2,LED1 LED2,"Dual LED, cathodes on pins 1 and 3",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Keystone,3557-2,Other,Fuse_Holder,1,XF1,Fuse holder,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,TDK,NTCG163JF103FT1S,Other,10k,1,RT1,"Temperature dependent resistor, negative temperature coefficient",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Bourns,CRE2512-FZ-R002E-3,Resistor,2m,2,R6 R62,Resistor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Yageo,RC0805FR-073R3L,Resistor,3R3,4,R1 R2 R3 R5,Resistor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Yageo,RC1206FR-074R7L,Resistor,4R7,2,R4 R12,Resistor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,BC846BLT1G,Transformer,BC846B,5,T1 T2 T3 T5 T10,"0.1A Ic, 65V Vce, NPN Transistor, SOT-23",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,onsemi,BC856BLT1G,Transformer,BC856B,1,T4,"0.1A Ic, 65V Vce, PNP Transistor, SOT-23",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Nexperia,BUK98180-100A/CUX,Transistor,BUK98180-100A,1,Q4,"N-MOSFET transistor, gate/drain/source",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Infineon Technologies,IPA045N10N3G,Transistor,IPA045N10N3G,4,Q1 Q2 Q3 Q7,"N-MOSFET transistor, gate/drain/source",LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+MPPT 2420 HC,Bourns,MOV-10D820K,Varistor,82V,1,RV2,Voltage dependent resistor,LibreSolar/mppt-2420-hc,b1c11fee826d,CERN-OHL-W-2.0
+OV9281 Camera Board,Walsin,0402X104K6R3CT,Capacitor,C_100n_6V3_0402,12,C9 C14 C15 C16 C17 C20 C23 C29 C30 C31 C32 C37,"SMT Multilayer Ceramic Capacitor, 0.1 µF, 6.3 V, 0402 [1005 Metric], ± 10%, X5R, Walsin MLCC",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,KYOCERA AVX,0603YD105KAT2A,Capacitor,C_1u_0603,21,C4 C5 C6 C7 C8 C10 C12 C13 C18 C19 C21 C22 C24 C25 C27 C28 C33 C34 C35 C36 C38,"SMD Multilayer Ceramic Capacitor, 1 µF, 16 V, 0603 [1608 Metric], ± 10%, X5R, AVX 0603 MLCC",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Walsin,0805X475K250CT,Capacitor,C_4u7_0805,3,C1 C2 C3,"SMD Multilayer Ceramic Capacitor, 4.7 µF, 25 V, 0805 [2012 Metric], ± 10%, X5R",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522_TWO-SIDES,1,J3,FFC connector,antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,TXC,7C-24.000MBB-T,Crystal,7C-24.000MBB-T,2,Y1 Y2,"Oscillator, 24 MHz, 50 ppm, SMT, 5mm x 3.2mm, 3.3 V, 7C Series",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,NXP Semiconductors,NTB0104BQ,IC,NTB0104BQ,1,U4,Voltage Level Translator Bidirectional 1 Circuit 4 Channel 100Mbps 14-DHVQFN (2.5x3),antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,NXP Semiconductors,NTS0104BQ,IC,NTS0104BQ,1,U3,Voltage Level Translator Bidirectional 1 Circuit 4 Channel 50Mbps 14-DHVQFN (2.5x3),antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,OmniVision,OV9281,IC,ImageSensor_OV9281,2,U1 U2,B&W CMOS 1 Megapixel (1280x800) Image Sensor with OmniPixel®3‑GS Technology,antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Texas Instruments,TLV73312PDBVT,IC,TLV73312PDBVT,1,U6,"Fixed LDO Voltage Regulator, 1.4V to 5.5V, 122mV Dropout, 1.2Vout, 300mAout, SOT-23-5",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Texas Instruments,TLV73318PDBVT,IC,TLV73318PDBVT,1,U5,"Fixed LDO Voltage Regulator, 1.4V to 5.5V, 122mV Dropout, 1.8Vout, 300mAout, SOT-23-5",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Texas Instruments,TLV73328PDBVT,IC,TLV73328PDBVT,1,U7,"Fixed LDO Voltage Regulator, 1.4V to 5.5V, 122mV Dropout, 2.8Vout, 300mAout, SOT-23-5",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,TDK,MLP2012S3R3MT,Inductor,MLP2012S3R3MT,6,L1 L2 L3 L4 L5 L6,"Multilayer Inductor, 3.3 µH, 0.19 ohm, 900 mA, 0805 [2012 Metric], MLP",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Würth Elektronik,9774030243R,Other,Spacer_H3mm_9774030243R,4,MP1 MP2 MP3 MP4,"Spacer, SMT, Non Stop, Steel, Swage Round, 4.35 mm x 3 mm, M2 Thread, WA-SMSI Series",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,1,R18,"SMD Chip Resistor, 10 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,1,R19,"SMD Chip Resistor, 2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,3,R9 R13 R21,"SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+OV9281 Camera Board,onsemi,BSS138AKA,Transistor,BSS138AKA,1,Q1,"Power MOSFET, N Channel, 50 V, 220 mA, 6.0 ohm, SOT-23, Surface Mount",antmicro/ov9281-camera-board,ea69666fa06f,Apache-2.0
+PolarFire SoM,KEMET,C0402C332K5RAC,Capacitor,C_3n3_0402,1,C5,"SMD Multilayer Ceramic Capacitor, 3300 pF, 50 V, 0402 [1005 Metric], ± 10%, X7R, MC",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,TDK,C1005X5R1E474M050BB,Capacitor,C_470n_0402,1,C89,"SMD Multilayer Ceramic Capacitor, 0.47 µF, 25 V, 0402 [1005 Metric], ± 20%, X5R, C",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,39,C114 C115 C116 C118 C119 C120 C121 C122 C124 C126 C127 C128 C129 C135 C142 C143 C144 C145 C146 C147 C148 C150 C154 C155 C158 C159 C162 C163 C166 C168 C179 C180 C193 C194 C197 C200 C251 C253 C292,"SMD Multilayer Ceramic Capacitor, 1 µF, 10 V, 0402 [1005 Metric], ± 10%, X6S, C",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Yageo,CC0402JRNPO9BN220,Capacitor,C_22p_0402,1,C111,"SMD Multilayer Ceramic Capacitor, 22 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, CC Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,19,C10 C11 C20 C22 C23 C49 C69 C75 C76 C80 C192 C207 C219 C250 C263 C264 C265 C283 C287,"SMD Multilayer Ceramic Capacitor, 10 µF, 6.3 V, 0402 [1005 Metric], ± 20%, X5R, CC Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,TDK,CGA2B3X7S2A472K050BB,Capacitor,C_4n7_0402,7,C9 C24 C25 C27 C38 C56 C57,"SMD Multilayer Ceramic Capacitor, 4700 pF, 100 V, 0402 [1005 Metric], ± 10%, X7S, CGA",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GCM155R71H223MA55D,Capacitor,C_22n_0402,3,C28 C44 C96,"SMD Multilayer Ceramic Capacitors, 0.022 µF, 50 V, 20%, 0402 [1005 Metric], X7R",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM1555C1H102JA01D,Capacitor,C_1n_0402,5,C1 C26 C30 C51 C52,"SMD Multilayer Ceramic Capacitor, 1000 pF, 50 V, 0402 [1005 Metric], ± 5%, C0G / NP0, GRM Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM155R61A106ME11D,Capacitor,C_10u_10V_0402,13,C93 C101 C104 C112 C188 C189 C196 C201 C202 C208 C209 C248 C249,Multilayer Ceramic Capacitors MLCC - SMD/SMT 10 uF 10 VDC 20% 0402 X5R,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,2,C113 C226,"SMD Multilayer Ceramic Capacitor, 4.7 µF, 10 V, 0402 [1005 Metric], ± 20%, X5R, GRM Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM155R61C473KA01D,Capacitor,C_47n_0402,2,C48 C50,"SMD Multilayer Ceramic Capacitor, 47000 pF, 16 V, 0402 [1005 Metric], ± 10%, X5R, MC",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,92,C2 C3 C4 C6 C7 C8 C12 C14 C15 C16 C17 C18 C19 C31 C33 C35 C36 C37 C39 C41 C43 C45 C46 C53 C59 C61 C62 C63 C68 C70 C71 C72 C73 C77 C78 C79 C81 C82 C83 C84 C92 C94 C95 C117 C123 C125 C130 C131 C132 C176 C177 C178 C182 C183 C184 C185 C186 C187 C190 C191 C198 C199 C205 C206 C210 C211 C212 C213 C214 C215 C217 C218 C220 C221 C222 C223 C224 C227 C228 C229 C230 C231 C232 C234 C239 C252 C257 C259 C260 C261 C280 C281,"SMD Multilayer Ceramic Capacitor, 0.1 µF, 50 V, 0402 [1005 Metric], ± 10%, X5R, GRM Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,11,C13 C32 C34 C40 C42 C55 C58 C64 C195 C254 C255,"SMD Multilayer Ceramic Capacitor, 10000 pF, 50 V, 0402 [1005 Metric], ± 10%, X7R, GRM Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM158R60J226ME01D,Capacitor,C_22u_0402,18,C85 C86 C87 C88 C90 C91 C97 C98 C99 C100 C102 C103 C105 C106 C107 C108 C109 C110,"SMD Multilayer Ceramic Capacitor, 22 uF, 4 V, 0402 [1005 Metric], X6S",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,GRM188R60J476ME15D,Capacitor,C_47u_0603,8,C21 C29 C47 C54 C66 C67 C233 C262,"SMD Multilayer Ceramic Capacitor, 47 µF, 6.3 V, 0603 [1608 Metric], ± 20%, X5R, GRM Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,KEMET,T520B337M006ATE040,Capacitor,C_Pol_330u_6.3V_KEMET-T520-B,2,C60 C65,"Tantalum Polymer Capacitor, KO-CAP®, 330 µF, ± 20%, 6.3 V, B, 0.04 ohm, 1411 [3528 Metric]",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,KYOCERA AVX,W2A4YC104MAT2A,Capacitor,C_4x100nF_0508_1220Metric_array,2,C171 C172,4x0.1µF isolated capacitor array 16 V X7R 0508 (1220 Metric),antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Hirose,DF40C-100DP-0.4V(51),Connector,Plug_Hirose_DF40_2x50_DF40C-100DP-0.4V,2,J1 J4,"Mezzanine Connector, Header, 0.4 mm, 2 Rows, 100 Contacts, Surface Mount, Phosphor Bronze",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Hirose,U.FL-R-SMT-1(10),Connector,U_FL-R-SMT-1,1,J3,"U.FL (UMCC) Connector Receptacle, Male Pin 50Ohm Surface Mount Solder",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,DSC1103DI2-125.0000,Crystal,Oscillator_125MHz_DSC1103DI2,1,Y3,"125 MHz XO (Standard) LVDS Oscillator 3.3V Enable/Disable 6-SMD, No Lead",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,ECS Inc. International,ECS-1612MV-500-CN-TR,Crystal,Oscillator_50MHz_ECS_1612MV,1,Y5,"50 MHz XO (Standard) CMOS Oscillator 1.6V ~ 3.63V Standby 4-SMD, No Lead",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,ECS Inc. International,ECS-2016MV-240-CN-TR,Crystal,Oscillator_24MHz_ESC_2016MV,1,Y1,"Oscillator, 24 MHz XO (Standard) CMOS 1.6V ~ 3.6V Enable/Disable 4-SMD, No Lead",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,ECS Inc. International,ECS-2016MV-250-CN-TR,Crystal,Oscillator_25MHz_ESC_2016MV,1,Y2,"Oscillator, 25 MHz, HCMOS, SMD, 2mm x 1.6mm, MultiVolt ECS-2016MV Series",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,ECS Inc. International,ECS-327MVATX-2-CN-TR3,Crystal,Oscillator_32.768kHz_ECS_2520MV,1,Y4,"32.768 kHz XO (Standard) CMOS Oscillator 1.6V ~ 3.6V Enable/Disable 4-SMD, No Lead",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Littelfuse,AXGD10402KR,Diode,AXGD10402KR,4,D1 D2 D3 D4,"Bidirectional TVS, 30 kV, 0402, 24 V, 0.04 pF",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Lite-On,LTST-C190GKT,Diode,LED_G_0603_LTST-C190GKT,1,D5,"LED, Green, SMD, 0603, 20 mA, 2.1 V, 569 nm",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Lite-On,LTST-S310F2KT,Diode,LED_RGB_1204_LTST-S310F2KT_Horizontal,1,D6,"LED, RGB, SMD, 1204, R 30 mA, G 20 mA, B 20 mA, R 2 V, G 3.5 V, B 3.5 V, Common Anode, Side Look",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,BLM18PG471SN1D,Ferrite bead,FB_470Z_1A_Murata-BLM18PG_0603,1,FB1,"Ferrite Bead, 0603 [1608 Metric], 470 ohm, 1 A, BLM18P, 0.2 ohm, ± 25%, DC power line",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,TDK,MPZ1005S121CT000,Ferrite bead,FB_120Z_1.2A_TDK-MPZ_0402,10,FB2 FB3 FB4 FB5 FB6 FB7 FB8 FB9 FB10 FB11,"Ferrite Bead, 0402 [1005 Metric], 120 ohm, 1.2A, MPZ, 0.06 ohm, ± 25%, DC Power line",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Nexperia,74LVC1T45GM-Q100X,IC,74LVC1T45GM,1,U18,"Transceiver, Translating, 74LVC1T45, 74LVC Family, 1.2V to 5.5V Supply, XSON-6",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Texas Instruments,DP83867ISRGZR,IC,DP83867ISRGZR,1,U11,"Robust, High Immunity, Small Form Factor 10/100/1000 Ethernet, Physical Layer Transceiver, SGMII/RGMII",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,DSC557-0343FI1,IC,DSC557-0343FI1,1,U17,Two output PCIe Clock Generator,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Murata,LBEE5PK2AE,IC,WiFi_Bluetooth_LBEE5PK2AE,1,U26,WiFi and Bluetooth Module,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Lattice Semiconductor,LIF-MD6000-6JMG80I,IC,CrossLink_LIF-MD6000-6JMG80I,1,U16,"FPGA, CrossLink, PLL37 I/O, 400 MHz, 5936 Cells, 1.14 V to 1.26 V, CTFBGA-80",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Monolithic Power Systems,MP5424GRM-0000-Z,IC,MP5424GRM,1,U7,"5V PMIC with Four 4.5A/2.5A/4.5A/2A Buck Converters, 3 LDOs, 1 Load Switch and Flexible System Settings via I2C and MTP",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Monolithic Power Systems,MP8869SGL-P,IC,MP8869S,1,U8,"DC-DC Switching Synchronous Buck Regulator, 2.85V-18V in, 600mV to 5.5V out, 12A, 500kHz, QFN-14",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,MPFS250T-FCVG484E,IC,MPFS250T-FCVG484,1,U1,RISC-V System On Chip (SOC) IC PolarFire® FPGA - 254K Logic Modules 484-FCBGA (19x19),antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Micron Technology,MT25QL01GBBB1EW9-0SIT,IC,MT25QL01GBBB1EW9-0SIT,1,U3,NOR Flash Serial-SPI 3.3V 1G-bit 1G/512M/256M x 1/2-bit/4-bit 6ns 16-Pin SOP-II T/R,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Micron Technology,MT53D512M32D2DS-053 WT:D TR,IC,MT53D512M32D2_WFBGA,1,U12,"LPDDR4 DRAM, 1GX32",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,NXP Semiconductors,NTS0102GT,IC,NTS0102_XSON,9,U14 U19 U20 U21 U24 U25 U27 U29 U30,"Transceiver, 1.65 V to 3.6 V, XSON-8",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,PAC1934T-I/J6CX,IC,PAC1934T_WLCSP,1,U6,"DC Power/Energy Monitor With Accumulator, Quad High-side current Sensor, 2.7V to 5.5V, WLCSP-16",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Diodes Incorporated,PI3HDX511DZLE,IC,PI3HDX511DZLE,1,U15,Video ICs Active HDMI TQFN-30,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Diodes Incorporated,PI3USB102GZLEX,IC,PI3USB102GZLEX,2,U22 U23,USB Switch IC 1 Channel 10-TQFN (1.3x1.6),antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,SanDisk,SDINBDG4-8G,IC,SDINBDG4-8G,1,U2,NAND Flash Serial e-MMC 64G-bit SanDisk iNAND 7250 Industrial emmc,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Texas Instruments,TPS2117DRLR,IC,TPS2117DRLR,4,U4 U5 U9 U10,"TPS2117 1.6-V to 5.5-V, 4-A Low IQ Power Mux With Manual and Priority Switchover",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,USB2422-I/MJ,IC,USB2422-I/MJ,1,U28,"USB Interface, USB Hub Controller, USB 2.0, 3 V, 3.6 V, SQFN, 24 Pins",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Microchip Technology,USB3315-CP-TR,IC,USB3315-CP-TR,1,U13,"USB Interface, USB PHY Transceiver, USB 2.0, 3 V, 5.5 V, QFN, 24 Pins",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Abracon,AOTA-B160808S2R2MT,Inductor,L_2u2_1.2A_0603,1,L6,"Wirewound Inductor, 2.2 µH, 240 mOhm, 40 MHz, 1.2 A, 0603 [1608 Metric]",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Abracon,AOTA-B201208S1R0MT,Inductor,L_1u_3.2A_0805,2,L2 L4,"Power Inductor (SMT), 1 µH, 0.05 ohm, 3.2 A, AOTA-B201208S",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Abracon,AOTA-B201610S1R5MT,Inductor,L_1u5_2.8A_0806,2,L3 L5,"Power Inductor (SMT), 1.5 µH, 0.074 ohm, 2.8 A, AOTA-B201610S",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Coilcraft,XEL4020-152MEC,Inductor,L_1u5_7.5A_Coilcraft-XEL4020,1,L1,"Power Inductor (SMT), 1.5 µH, 7.5 A, Shielded, 7.4 A, XEL4020-152MEC",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CFN0603AFZ-R010ELF,Resistor,R_0R01_0603,4,R21 R47 R48 R49,"SMD Chip Resistor, 10 mohm, ± 1%, 0.5 W, 0603 [1608 Metric], Metal Foil, Current Sensing",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,5,R42 R44 R59 R74 R75,"SMD Chip Resistor, 1 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,28,R6 R10 R13 R14 R16 R28 R29 R30 R43 R45 R46 R51 R52 R54 R77 R83 R85 R86 R101 R102 R104 R117 R143 R144 R146 R147 R149 R151,"SMD Chip Resistor, 10 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,8,R1 R63 R69 R80 R81 R82 R100 R164,"SMD Chip Resistor, 100 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1004GLF,Resistor,R_1M_0402,1,R61,"SMD Chip Resistor, 1 Mohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1102GLF,Resistor,R_11k_0402,1,R67,"SMD Chip Resistor, 11 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1202GLF,Resistor,R_12k_0402,1,R166,"SMD Chip Resistor, 12 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-1501GLF,Resistor,R_1k5_0402,1,R137,"SMD Chip Resistor, 1.5 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-2002GLF,Resistor,R_20k_0402,1,R3,"SMD Chip Resistor, 20 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-2053GLF,Resistor,R_205k_0402,1,R19,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,5,R73 R79 R96 R103 R141,"SMD Chip Resistor, 2.2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-2400GLF,Resistor,R_240R_0402,1,R76,"SMD Chip Resistor, 240 ohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-2703GLF,Resistor,R_270k_0402,1,R66,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-27R0GLF,Resistor,R_27R_0402,1,R65,"SMD Chip Resistor, 27 ohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-3092GLF,Resistor,R_30k9_0402,1,R2,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,2,R71 R72,"SMD Chip Resistor, 470 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,6,R40 R41 R92 R95 R105 R106,"SMD Chip Resistor, 4.7 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-4992GLF,Resistor,R_49k9_0402,9,R5 R31 R32 R33 R34 R35 R36 R37 R38,"SMD Chip Resistor, 49.9 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-4R70GLF,Resistor,R_4R7_0402,1,R11,"SMD Chip Resistor, 4.7 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-50R0GLF,Resistor,R_50R_0402,2,R88 R89,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-5900GLF,Resistor,R_590R_0402,2,R68 R70,"SMD Chip Resistor, 590 ohm, ± 1%, 100 mW, 0402 [1005 Metric], Thick Film, Precision",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-8061GLF,Resistor,R_8k06_0402,1,R18,"SMD Chip Resistor, 8.06 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Bourns,CR0402-FX-9312GLF,Resistor,R_93k1_0402,1,R64,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Panasonic,ERJ-H2RD4751X,Resistor,R_4k75_0.5%_0402,1,R153,"SMD Chip Resistor, 4.75 kohm, ± 0.5%, 100 mW, 0402 [1005 Metric], Thick Film, High Temperature",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,18,R4 R7 R8 R9 R17 R50 R56 R57 R60 R78 R84 R87 R94 R97 R98 R99 R130 R152,"SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Panasonic,EXB-18VR000X,Resistor,R_4x0R_0201_array,3,R22 R23 R24,"Zero Ohm Network Resistor, Jumper, 0201 [0603 Metric], Thick Film, Isolated, Flat, 4 Resistors",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Panasonic,EXB28VR000X,Resistor,4x0R_0402_array,2,R107 R108,"Zero Ohm Network Resistor, Jumper, 0402 [1005 Metric], Thick Film, Isolated, Convex, 4 Resistors",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,ROHM Semiconductor,PMR03EZPJ000,Resistor,R_0R_22.4A_0603,2,R20 R53,SMD Chip Resistor,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Alpha & Omega Semiconductor,AO3401A,Transistor,AO3401A,1,Q9,"Power MOSFET, P Channel, 30 V, 4 A, 0.07 ohm, SOT-23, Surface Mount",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Diodes Incorporated,DMG1012T-7,Transistor,DMG1012T-7,7,Q2 Q4 Q5 Q6 Q7 Q8 Q10,"Power MOSFET, N Channel, 20 V, 630 mA, 0.3 ohm, SOT-523, Surface Mount",antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+PolarFire SoM,Diodes Incorporated,DZDH0401DW,Transistor,DZDH0401DW,1,Q3,OR Controller N+1 ORing Controller P-Channel 1:1 SOT-363,antmicro/polarfire-som,1c787f6b8bb9,Apache-2.0
+SDI-MIPI Bridge,Walsin,0402N160J500CT,Capacitor,C_16p_0402,2,C59 C60,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Walsin,0402X104K6R3CT,Capacitor,C_100n_6V3_0402,12,C39 C40 C41 C44 C46 C48 C49 C50 C51 C53 C54 C57,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,KEMET,C0603C622J5GACAUTO,Capacitor,C_6n2_0603,1,C43,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,TDK,C1005X5R1A225K050BC,Capacitor,C_2u2_0402,2,C37 C38,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,TDK,C1005X5R1E474M050BB,Capacitor,C_470n_0402,2,C61 C64,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,12,C24 C25 C26 C28 C29 C30 C35 C45 C47 C55 C56 C62,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,KYOCERA AVX,F980G336MMA,Capacitor,C_33u_0603,1,C58,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Murata,GRM155R61A475MEAAD,Capacitor,C_4u7_0402,4,C23 C31 C42 C52,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,25,C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C16 C17 C18 C19 C20 C21 C22 C32 C33 C34 C36 C65,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,2,C1 C15,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Multicomp Pro,MC0402B562K160CT,Capacitor,C_5n6_0402,1,C27,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Multicomp Pro,MC0402X473K160CT,Capacitor,C_47n_0402,1,C63,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Amphenol,031-70526-21,Connector,Conn_BNC_031-70526-21,2,J1 J2,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Multicomp Pro,2199SB-10G-301523,Connector,PinHeader_2x5_P1.27mm_Vertical,2,J4 J6,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Würth Elektronik,68715014522,Connector,Conn_FFC_68715014522_ONE-SIDE,1,J3,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Multicomp Pro,MC-HVT1-S04-G,Connector,PinHeader_1x4_P1.27mm_Drill.7mm,1,J5,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Abracon,ABM7-27.000MHZ-D2Y-T,Crystal,Oscillator_SMD_27MHz_ABM7,1,Y1,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,ams OSRAM,LG L29K-G2J1-24-Z,Diode,LED_G_0603_LG_L29K-G2J1-24-Z,4,D1 D2 D4 D5,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Murata,BLM18PG121SN1D,Ferrite bead,BLM18PG121SH1D,3,FB1 FB2 FB3,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Semtech,GS2971A,IC,GS2971A,1,U2,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Semtech,GS2988-INE3,IC,GS2988,1,U3,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Lattice Semiconductor,LIF-MD6000-6JMG80I,IC,CrossLink_LIF-MD6000-6JMG80I,1,U4,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Maxim Integrated Products,MAX8902B,IC,MAX8902B,1,U1,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,NXP Semiconductors,SC18IS602BIPW,IC,SC18IS602BIPW,1,U5,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,4,R33 R64 R88 R93,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,13,R65 R68 R76 R78 R81 R83 R98 R100 R102 R104 R107 R109 R111,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-1050GLF,Resistor,R_105R_0402,1,R30,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-1203GLF,Resistor,R_120k_0402,2,R5 R6,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-22R0GLF,Resistor,R_22R_0402,3,R1 R2 R3,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-30R0GLF,Resistor,R_30R_0402,1,R96,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-37R4GLF,Resistor,R_37R4_0402,1,R29,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,3,R35 R36 R95,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0402-FX-7500GLF,Resistor,R_750R_0402,1,R4,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Bourns,CR0603-FX-75R0ELF,Resistor,R_75R_0603,6,R17 R18 R19 R20 R27 R28,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,24,R21 R22 R23 R24 R25 R26 R31 R37 R38 R39 R40 R43 R67 R69 R70 R71 R72 R73 R74 R82 R90 R91 R92 R105,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+SDI-MIPI Bridge,C&K,KMR211NGLFS,Switch,SW_SPST_KMR211NGLFS,1,SW1,,antmicro/sdi-mipi-bridge-hw,0d08a865eba7,Apache-2.0
+Scalenode CM4 Baseboard,KYOCERA AVX,06031C102JAT2A,Capacitor,C_1n_0603,3,C10 C11 C12,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,KYOCERA AVX,0603YC104KAZ2A,Capacitor,C_100n_0603,3,C7 C8 C9,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Walsin,0603YD105KAT2A,Capacitor,C_1u_0603,3,C4 C5 C6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,KYOCERA AVX,0805ZD226MAT2A,Capacitor,C_22u_0805_10V,3,C16 C18 C19,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,4,C14 C15 C52 C53,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,KEMET,C1210C102KGRACTU,Capacitor,C_1n_1210_2kV,3,C25 C31 C50,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,TDK,C5750X7S2A226M280KB,Capacitor,C_22u_100V_2220,4,C26 C28 C29 C32,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Samsung Electro-Mechanics,CL21B104KCFNNNE,Capacitor,C_100n_100V_0805,1,C20,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,7,C13 C17 C37 C51 C54 C55 C56,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,4,C27 C30 C33 C34,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Murata,GRM188R60J476ME15D,Capacitor,C_47u_0603,2,C35 C36,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Murata,GRM188R61A106KE69D,Capacitor,C_10u_0603,3,C1 C2 C3,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Amphenol,1140084168,Connector,MicroSD_1140084168,1,J4,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Molex,473460001,Connector,USB-Micro-B_Molex_473460001,1,J5,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,JST,B2B-XH-A(LF)(SN),Connector,JST_XH_1x2_B2B-XH-A-LF-SN,1,J1,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Hirose,DF40HC(3.0)-100DS-0.4V(51),Connector,Socket_Hirose_DF40_2x50_DF40HC-3.0-100DS-0.4V,2,J7 J8,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Samtec,LSHM-130-01-L-RH-A-S-K-TR,Connector,Hermaphroditic_Samtec_LSHM_2x30_LSHM-130-01-L-RH-A-S-K-TR,1,J10,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Amphenol,MDT580M01001,Connector,Bus_M.2_MDT580M01001,1,J3,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bel Fuse,SS-74800-144,Connector,SS-74800-144,1,J6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Dialight,598-8D80-107F,Diode,LED_G_0603_598-8D80-107F,2,D1 D11,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Kingbright,KP-1608CGCK,Diode,LED_G_0603_KP-1608CGCK,1,D7,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Multicomp Pro,MB10S,Diode,MB10S,2,D4 D5,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Diodes Incorporated,SMAJ58A-13-F,Diode,SMAJ58A-13-F,1,D6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Yageo,SMAJ6.5A,Diode,SMAJ6.5A,1,D8,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Littelfuse,SP3011-06UTG,Diode,SP3011-06UTG,1,D2,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Texas Instruments,TPD4S012DRYR,Diode,TPD4S012DRYR,1,D3,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Murata,BLM21PG221SN1D,Ferrite bead,FB_220Z_2A_Murata-BLM21PG_0805,2,FB1 FB2,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Littelfuse,1206L450SLWR,Fuse,PTC_4.5A_1206,1,F1,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Diodes Incorporated,AP62301WU-7,IC,AP62301_TSOT,1,U2,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,FTDI,FT234XD-R,IC,FT234XD-R,1,U6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,CUI Devices,PDQE30-Q48-S5-D,IC,PDQE30-Q48-S5-D,1,U7,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Texas Instruments,TPS2378DDA,IC,TPS2378DDA,1,U8,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Texas Instruments,TS3USB30EDGSR,IC,TS3USB30EDGSR,2,U1 U5,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Pulse Electronics,H6096NL,Inductor,H6096NL,1,L3,Common Mode Chokes / Filters 1000Base-T SMD PoE+ 350uH .3Ohms 1-Port,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,SRP3212A-1R0M,Inductor,L_1u_5.5A_Bourns-SRP3212A,1,L1,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Raspberry Pi,SC0294,Module,Compute-Module-4_H1.5mm,1,M1,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Würth Elektronik,97730406332R,Other,Spacer_Drill1mm_H4mm_97730406332R,1,SP6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Würth Elektronik,9774030151R,Other,Spacer_Drill3.7mm_H3mm_9774030151R,4,SP2 SP3 SP4 SP5,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,10,R5 R9 R10 R11 R12 R13 R14 R19 R55 R65,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-1101GLF,Resistor,R_1k1_0402,1,R16,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-2200GLF,Resistor,R_220R_0402,4,R21 R22 R56 R60,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,1,R15,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-22R0GLF,Resistor,R_22R_0402,4,R7 R8 R58 R59,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-2492GLF,Resistor,R_24k9_0402,1,R24,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-3300GLF,Resistor,R_330R_0402,1,R6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-3322GLF,Resistor,R_33k2_0402,1,R18,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,1,R64,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-63R4GLF,Resistor,R_63R4_0402,1,R23,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0402-FX-75R0GLF,Resistor,R_75R_0402,8,R25 R26 R27 R28 R29 R30 R31 R32,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0603-FX-1001ELF,Resistor,R_1k_0603,1,R42,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0603-FX-1002ELF,Resistor,R_10k_0603,3,R1 R3 R4,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0603-FX-1502ELF,Resistor,R_15k_0603,1,R34,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0603-FX-2700ELF,Resistor,R_270R_0603,1,R2,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Bourns,CR0805-FX-3242ELF,Resistor,R_32k4_0805,1,R33,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Multicomp Pro,MCMR12X000_PTL,Resistor,R_0R_1206,1,R62,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Nidec,CAS-120TA,Switch,CAS-120TA,1,S1,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Scalenode CM4 Baseboard,Diodes Incorporated,BSS138-7-F,Transistor,BSS138-7-F,1,Q6,,antmicro/scalenode-cm4-baseboard,77f5bf281d13,Apache-2.0
+Snapdragon 845 Baseboard,Walsin,0603YD105KAT2A,Capacitor,C_1u_0603,2,C75 C153,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,KEMET,C0805C476M9PACTU,Capacitor,C_47u_0805,1,C149,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,TDK,C1005X6S1A105K050BC,Capacitor,C_1u_0402,12,C25 C26 C34 C66 C111 C112 C113 C114 C150 C154 C156 C157,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,TDK,C1608X5R1E106M080AC,Capacitor,C_10u_25V_0603,5,C121 C122 C126 C127 C131,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,TDK,C1608X5R1V225K080AC,Capacitor,C_2u2_0603,2,C77 C119,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,TDK,C1608X5R1V475M080AC,Capacitor,C_4u7_0603,1,C152,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Yageo,CC0402MRX5R5BB106,Capacitor,C_10u_0402,1,C71,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Samsung Electro-Mechanics,CL21B104KCFNNNE,Capacitor,C_100n_0805_100V,1,C144,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Panasonic,EEEHA2A470UP,Capacitor,C_47u_ELEC_100V,2,C145 C146,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GCM1555C1H100GA16D,Capacitor,C_10p_0402,4,C1 C2 C104 C118,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM1555C1E470JA01D,Capacitor,C_47p_0402,2,C68 C70,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM155R61H104KE14D,Capacitor,C_100n_0402,83,C3 C4 C5 C6 C7 C11 C12 C13 C14 C15 C18 C20 C27 C28 C29 C30 C31 C32 C33 C35 C37 C39 C40 C41 C42 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C60 C61 C63 C64 C65 C67 C69 C72 C73 C74 C79 C80 C81 C82 C83 C84 C85 C86 C87 C88 C90 C91 C92 C93 C94 C95 C97 C98 C102 C106 C107 C109 C110 C115 C116 C117 C120 C123 C124 C125 C132 C133 C134 C138 C151 C155,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM155R71H103KA88D,Capacitor,C_10n_0402,1,C16,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM188R60J226MEA0D,Capacitor,C_22u_0603,10,C128 C129 C130 C135 C136 C137 C139 C140 C142 C143,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM188R60J476ME15D,Capacitor,C_47u_0603,6,C58 C59 C62 C76 C78 C89,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,GRM21BR60J107ME15L,Capacitor,C_100u_0805,5,C99 C100 C101 C147 C148,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Multicomp Pro,MC0402N150J500CT,Capacitor,C_15p_0402,2,C19 C21,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Multicomp Pro,MC0402N330J500CT,Capacitor,C_33p_0402,1,C103,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Molex,1053131202,Connector,Conn_Molex_NanoFit_1053131202,1,J10,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Amphenol,12401598E4#2A,Connector,12401598E4_2A,3,J3 J5 J11,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Molex,467651001,Connector,HDMI_Micro-D_46756-1001,1,J2,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,TE Connectivity,5-2337992-8,Connector,Bus_RJ45_5-2337992-8,1,J1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Würth Elektronik,68715014522,Connector,Conn_FFC_WE_68715014522_TWO-SIDES,1,J7,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,JST,BM04B-SRSS-TB(LF)(SN),Connector,BM04B-SRSS-TB-LF-SN,1,J9,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Hirose,DM3AT-SF-PEJM5,Connector,DM3AT-SF-PEJM5,1,J8,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Amphenol,F52R-1A7H1-11020,Connector,F52R-1A7H1-11020,1,J6,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Abracon,ABM8G-24.000MHZ-18-D2Y-T,Crystal,ABM8G-24.000MHZ-18-D2Y-T,1,Y2,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Abracon,ABM8G-25.000MHZ-18-D2Y-T,Crystal,Oscillator_SMD_25MHz_KX-7,1,Y1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,onsemi,1N4148WS,Diode,1N4148WS,3,D1 D2 D6,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Broadcom,ASMB-TTF0-0A20B,Diode,ASMB-TTF0-0A20B,1,D36,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Kingbright,KP-1608ZGC,Diode,KP-1608EC,10,D14 D15 D16 D21 D24 D25 D26 D27 D28 D32,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Multicomp Pro,MB10S,Diode,MB10S,2,D29 D30,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,PESD18VF1BSFYL,Diode,PESD18VF1BSFYL,3,D33 D34 D37,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,PESD2V5Y1BSFYL,Diode,PESD2V5Y1BSFYL,4,D17 D18 D19 D20,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,"PMEG3050EP,115",Diode,"PMEG3050EP,115",1,D38,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,"PMEG6002EJ,115",Diode,"PMEG6002EJ,115",1,D35,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,PUSB3F96X,Diode,PUSB3F96X_PASS,11,D3 D4 D5 D7 D8 D9 D10 D11 D12 D22 D23,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Diodes Incorporated,SMAJ58A-13-F,Diode,SMAJ58A-13-F,1,D31,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Cooper Bussmann,STS321045B502,Diode,STS321045B502,1,D13,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,BLM18EG221SN1D,Ferrite bead,FB_220Z_1A_0603,1,FB3,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,BLM18SG121TN1D,Ferrite bead,FB_120Z_3A_0603,2,FB1 FB2,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,BLM21PG221SN1D,Ferrite bead,FB_220Z_2A_0805,1,FB5,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Diodes Incorporated,AP62301WU-7,IC,AP62301WU-7,4,U19 U20 U21 U22,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,"CBTL02043ABQ,115",IC,"CBTL02043ABQ,115",1,U9,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,FTDI,FT232RQ-REEL,IC,FT232R_QFN,1,U5,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Hirose,FX10A-168S-SV,IC,Receptacle_SA800U-WF,1,U11,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Texas Instruments,LMV431IM5,IC,LMV431_SOT-23-5,1,U18,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Lontium,LT9611,IC,LT9611,1,U3,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Amphenol,MDT580M01001,IC,Bus_M.2_MDT580M01001,1,U15,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,NXP Semiconductors,NTS0102GT,IC,NTS0102_XSON,5,U4 U10 U13 U14 U16,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,NXP Semiconductors,"NX3DV42GU,115",IC,NX3DV42GU,1,U7,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Realtek,RTL8111H,IC,RTL8111H,1,U1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,STMicroelectronics,STUSB4500QTR,IC,STUSB4500_QFN,1,U23,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Texas Instruments,TPS2378DDA,IC,TPS2378DDA,1,IC2,IEEE 802.3at PoE High-Power PD Interface with AUX Control,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Texas Instruments,TPS25820DSST,IC,TPS25820DSST,1,U6,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Texas Instruments,TPS7A0518PDBVT,IC,TPS7A0518P_SOT23-5,1,IC1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Texas Instruments,TXB0104RUTR,IC,TXB0104_UQFN,2,U2 U8,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Taiyo Yuden,BRC1608TR35M,Inductor,L_350n_1.4A_0603,6,L1 L2 L3 L4 L5 L6,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Murata,NFP0QHB242HS2D,Inductor,NFP0QHB242HS2D,7,L7 L9 L10 L12 L15 L17 L23,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Coilcraft,XEL4030-222MEC,Inductor,L_2u2_6.1A_XEL4030,4,L26 L27 L28 L29,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Quectel,SA800U-WF,Module,SA800U-WF,1,A1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Würth Elektronik,9774040151R,Other,Spacer_H4.0mm_9774040151,1,SP5,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Würth Elektronik,9774060151,Other,Spacer_H6mm_9774060151,1,SP1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Seiko Instruments,MS621FE-FL11E,Other,Battery_Holder_MS621FE-FL11E,1,BAT1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,CUI Devices,PDQE30-Q48-S5-D,Other,PDQE30-Q48-S5-D,1,PS1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,1,R166,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,9,R7 R9 R69 R73 R74 R75 R76 R126 R159,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,26,R6 R8 R17 R29 R41 R50 R77 R78 R79 R90 R91 R93 R111 R115 R116 R121 R122 R127 R128 R130 R131 R138 R139 R142 R153 R175,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,8,R57 R58 R60 R61 R63 R156 R157 R160,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1004GLF,Resistor,R_1M_0402,3,R118 R119 R120,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1101GLF,Resistor,R_1k1_0402,1,R169,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-1372GLF,Resistor,R_13k7_0402,3,R107 R110 R114,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,18,R34 R36 R44 R46 R65 R66 R67 R68 R80 R81 R82 R83 R86 R87 R88 R89 R103 R104,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2002GLF,Resistor,R_20k_0402,4,R27 R43 R136 R140,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2003GLF,Resistor,R_200k_0402,4,R64 R105 R108 R112,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2200GLF,Resistor,R_220R_0402,1,R92,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,5,R28 R32 R62 R124 R125,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2202GLF,Resistor,R_22k_0402,1,R161,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2491GLF,Resistor,R_2k49_0402,1,R11,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2492GLF,Resistor,R_24k9_0402,1,R143,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2552GLF,Resistor,R_25k5_0402,1,R129,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2553GLF,Resistor,R_255k_0402,1,R117,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2701GLF,Resistor,R_2k7_0402,1,R174,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-2702GLF,Resistor,R_27k_0402,1,R33,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-3162GLF,Resistor,R_31k6_0402,1,R137,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-33R0GLF,Resistor,R_33R_0402,6,R96 R97 R98 R100 R101 R102,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-3902GLF,Resistor,R_39k_0402,3,R106 R109 R113,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-4700GLF,Resistor,R_470R_0402,3,R13 R14 R158,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-4701GLF,Resistor,R_4k7_0402,13,R18 R19 R20 R23 R24 R25 R26 R71 R72 R167 R168 R170 R172,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-4702GLF,Resistor,R_47k_0402,1,R70,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-50R0GLF,Resistor,R_50R_0402,8,R35 R37 R38 R39 R40 R42 R45 R47,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-5100GLF,Resistor,R_510R_0402,9,R48 R49 R51 R52 R53 R54 R55 R56 R171,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-5232GLF,Resistor,R_52k3_0402,1,R141,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-63R4GLF,Resistor,R_63R4_0402,1,R144,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-7500GLF,Resistor,R_750R_0402,1,R173,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-7501GLF,Resistor,R_7k5_0402,1,R123,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-7502GLF,Resistor,R_75k_0402,1,R135,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0402-FX-7681GLF,Resistor,R_7k68_0402,1,R22,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0603-FX-1502ELF,Resistor,R_15k_0603,1,R10,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0603-FX-2002ELF,Resistor,R_20k_0603,1,R149,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Bourns,CR0603-J/-000ELF,Resistor,R_0R_0603,1,R84,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Panasonic,ERA2AED104X,Resistor,R_100k_0.5%_0402,1,R59,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,14,R12 R16 R30 R99 R145 R146 R162 R163 R164 R165 R176 R177 R178 R179,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nidec,CVS-02B,Switch,SW_CVS-02B,1,SW1,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,C&K,KMR211NGLFS,Switch,SW_SPST_KMR211NGLFS,4,S1 S2 S3 S4,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Nexperia,BSS138PW,Transistor,BSS138PW,7,Q1 Q2 Q3 Q4 Q5 Q6 Q7,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,onsemi,BSS84,Transistor,BSS84,4,Q8 Q10 Q13 Q14,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Infineon Technologies,BSS84PH6327XTSA2,Transistor,BSS84PH6327XTSA2,1,Q15,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Vishay,SI7223DN-T1-GE3,Transistor,Si7223DN,2,Q9 Q12,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+Snapdragon 845 Baseboard,Vishay,SQS401EN-T1_BE3,Transistor,SQS401EN-T1_BE3,2,Q16 Q17,,antmicro/snapdragon-845-baseboard,66b884d6ff47,Apache-2.0
+USB-C Power Adapter,TDK,C1608X5R1E106M080AC,Capacitor,C_10u_25V_0603,4,C21 C22 C25 C26,"SMD Multilayer Ceramic Capacitor, 10 µF, 25 V, 0603 [1608 Metric], ± 20%, X5R, C",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,TDK,C3216X5R1E476M160AC,Capacitor,C_47u_25V_1206,4,C20 C31 C34 C37,"SMD Multilayer Ceramic Capacitor, 47 µF, 25 V, 1206 [3216 Metric], ± 20%, X5R",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Samsung Electro-Mechanics,CL21A226MAYNNNE,Capacitor,C_22u_25V_0805,10,C17 C18 C29 C30 C32 C33 C35 C36 C38 C39,"SMT Multilayer Ceramic Capacitor, 22uF, +/-20%, 25V, X5R, 0805 [2012 Metric]",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Murata,GCM155L8EH104KE07D,Capacitor,C_100n_50V_X8L_0402,7,C6 C10 C15 C19 C23 C24 C28,"SMD Multilayer Ceramic Capacitor, 100nF, 50V, 0402, ±10%, X8L",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Murata,GCM155R71E333KA55D,Capacitor,C_33n_0402,1,C5,"SMD Multilayer Ceramic Capacitor, 33000 pF, 25 V, 0402 [1005 Metric], ± 10%, X7R, MC",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Murata,GRM155C61E475ME15J,Capacitor,C_4u7_25V_0402,2,C2 C27,SMD Multilayer Ceramic Capacitor,antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Murata,GRM155R61E105KE11J,Capacitor,C_1u_25V_0402,7,C1 C8 C9 C11 C40 C41 C42,"SMD Multilayer Ceramic Capacitor, 1 µF, 25 V, 0402 [1005 Metric], ± 10%, X5R, GRM Series",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Murata,GRM21BR6YA106KE43L,Capacitor,C_10u_0805_35V,4,C3 C4 C7 C16,"SMD Multilayer Ceramic Capacitor, 10 µF, 35 V, 0805 [2012 Metric], ± 10%, X5R, GRM Series",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Vishay,T59EE157M030C0075,Capacitor,C_Pol_150u_30V_Vishay-T59-EE,2,C43 C44,Tantalum Capacitors - Polymer 150uF 30volts 20% 75mohms maxESR,antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Molex,1053131202,Connector,Molex_Nano-Fit_1x2_1053131202,1,J4,"Rectangular connector, header, Through Hole, Right Angle 2 position",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,JST,SM04B-SRSS-TB(LF)(SN),Connector,JST_SH_1x4_SM04B-SRSS-TB-LF-SN,2,J2 J3,"Pin Header, Right Angle, Wire-to-Board, 1 mm, 1 Rows, 4 Contacts, Surface Mount Right Angle, SH",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,GCT,USB4105-GF-A,Connector,USB-C_GCT_USB4105-GF-A,1,J1,"USB-C (USB TYPE-C) USB 2.0 Receptacle Connector 24 (16+8 Dummy) Position Surface Mount, Right Angle",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Littelfuse,AXGD10402KR,Diode,AXGD10402KR,1,D2,"Bidirectional TVS, 30 kV, 0402, 24 V, 0.04 pF",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,ams OSRAM,LG L29K-G2J1-24-Z,Diode,LED_G_0603_LG_L29K-G2J1-24-Z,6,D3 D4 D6 D7 D8 D9,"LED, Green, SMD, 0603, 20 mA, 1.7 V, 570 nm",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Nexperia,"PMEG6002EJ,115",Diode,"PMEG6002EJ,115",1,D1,"Schottky Rectifier, Low VF, 60 V, 200 mA, Single, SOD-323F, 2 Pins, 600 mV",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Littelfuse,SZSMF4L12AT3G,Diode,SZSMF4L12AT3G,1,D5,"ESD, TVS Diode, 14V, UNI, 400W, SOD-123FL",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Würth Elektronik,74279221100,Ferrite bead,FB_10Z_10A_WE-MPSB_1206,1,FB1,"Ferrite Bead, 1206 [3216 Metric], 10 ohm, 10.5 A, WE-MPSB, 0.003 ohm, ± 25%, High Current",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Schurter,3413.0326.11,Fuse,F_7A_1206,1,F1,7 A 32 V AC 63 V DC Fuse Board Mount (Cartridge Style Excluded) Surface Mount 1206 (3216 Metric),antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Diodes Incorporated,AP62301Z6-7,IC,AP62301Z6-7,2,U3 U4,"DC-DC Switching Synchronous Buck Regulator, Adjustable, 4.2V-18Vin, 0.8V-7V/3A out, SOT-563-6",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Vishay,SIC477ED-T1-GE3,IC,SIC477ED-T1-GE3,1,U2,"DC/DC Synchronous Regulator, Adjustable, 4.5V to 55VIn, 0.8V to 50.6V/6AOut, 2MHz, PowerPAK MLP55-27",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,STMicroelectronics,STUSB4500QTR,IC,STUSB4500_QFN,1,U1,USB Controller USB 2.0 I2C Interface 24-QFN (4x4),antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Texas Instruments,TPD4E02B04DQAR,IC,TPD4E02B04DQA,1,U6,"TVS diode array, 12 kV, USON-10, 3.6 V, 0.33 pF",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Texas Instruments,TVS2200DRVR,IC,TVS2200DRVR,3,U5 U7 U8,"ESD Protection Device, 1 kV, WSON-6, 22 V, 105 pF",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Abracon,ASPIAIG-Q8080-4R7M-T,Inductor,L_4u7_14.6A_Abracon-Q8080,1,L1,Power Inductors - SMD 4.7 UH 20%,antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,TDK,TFM252012ALMA3R3MTAA,Inductor,L_3u3_2.5A_1008,2,L2 L3,3.3 µH Shielded Thin Film Inductor 2 A 140mOhm Max 1008 (2520 Metric),antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1000GLF,Resistor,R_100R_0402,1,R33,"SMD Chip Resistor, 100 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1001GLF,Resistor,R_1k_0402,3,R20 R27 R41,"SMD Chip Resistor, 1 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1002GLF,Resistor,R_10k_0402,1,R4,"SMD Chip Resistor, 10 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1003GLF,Resistor,R_100k_0402,5,R8 R10 R11 R13 R21,"SMD Chip Resistor, 100 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1201GLF,Resistor,R_1k2_0402,1,R34,"SMD Chip Resistor, 1.2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1502GLF,Resistor,R_15k_0402,2,R23 R24,"SMD Chip Resistor, 15 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-1583GLF,Resistor,R_158k_0402,1,R9,"SMD Chip Resistor, 158 kohm, ± 1%, 100 mW, 0402 [1005 Metric], Thick Film, Precision",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-2001GLF,Resistor,R_2k_0402,1,R5,"SMD Chip Resistor, 2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-2200GLF,Resistor,R_220R_0402,1,R30,"SMD Chip Resistor, 220 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-2201GLF,Resistor,R_2k2_0402,1,R28,"SMD Chip Resistor, 2.2 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-2202GLF,Resistor,R_22k_0402,1,R22,"SMD Chip Resistor, 22 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-3R30GLF,Resistor,R_3R3_0402,1,R14,"SMD Chip Resistor, 3.3 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0402-FX-4700GLF,Resistor,R_470_0402,4,R19 R25 R26 R29,"SMD Chip Resistor, 470 ohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CR0603-FX-4701ELF,Resistor,R_4k7_0603,1,R3,"SMD Chip Resistor, 4.7 kohm, ± 1%, 100 mW, 0603 [1608 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Bourns,CRT0402-BY-1002GLF,Resistor,R_10k_0.1%_0402,1,R18,"SMD Chip Resistor, 10 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, Precision Resistors",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Panasonic,ERJ2GE0R00X,Resistor,R_0R_0402,2,R6 R12,"SMD Chip Resistor, Jumper, 0 ohm, 100 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Yageo,RC0402FR-073K16L,Resistor,R_3k16_0402,1,R1,"SMD Chip Resistor, 3.16 kohm, ± 1%, 62.5 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Yageo,RC0402FR-075K23L,Resistor,R_5k23_0402,1,R2,"SMD Chip Resistor, 5.23 kohm, ± 1%, 63 mW, 0402 [1005 Metric], Thick Film, General Purpose",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Yageo,RT0402BRD07140KL,Resistor,R_140k_0.1%_0402,1,R17,"SMD Chip Resistor, Ceramic, 140 kohm, ± 0.1%, 62.5 mW, 0402 [1005 Metric], Thin Film, Precision resistors",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0
+USB-C Power Adapter,Vishay,SQS401EN-T1_BE3,Transistor,SQS401EN-T1_BE3,1,Q1,"MOSFET, P Channel, 40 V, 16A, 0.047 ohm, PowerPAK 1212-8, Surface Mount",antmicro/usb-c-power-adapter,4d3e9e289a29,Apache-2.0

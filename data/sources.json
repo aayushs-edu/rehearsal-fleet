@@ -1,0 +1,24 @@
+{
+  "_comment": "Open-hardware BOM sources, pinned to exact commits. fetch_sources.py downloads them into data/raw/ (gitignored); extract_boms.py derives data/derived/bom_lines.csv (committed).",
+  "kicad_repos": [
+    {"repo": "antmicro/cm4-baseboard", "sha": "d248c2921e8e7f4c9b30c96ea5f376d9b2780f1e", "license": "Apache-2.0", "product": "CM4 Baseboard"},
+    {"repo": "antmicro/gmsl-serializer", "sha": "58641df7b331050bbb4456cb4cb73e3975ae9de9", "license": "Apache-2.0", "product": "GMSL Serializer"},
+    {"repo": "antmicro/hdmi-mipi-bridge", "sha": "6c683289a3191ee6c92cf4f9065ca9b6cb2c0784", "license": "Apache-2.0", "product": "HDMI-MIPI Bridge"},
+    {"repo": "antmicro/jetson-nano-baseboard", "sha": "d8d0b2d71ab4cc4bcdb204a09f78be40d4c8cda3", "license": "Apache-2.0", "product": "Jetson Nano Baseboard"},
+    {"repo": "antmicro/jetson-orin-baseboard", "sha": "34f0e7f5fbca441191e20ed55d93cf8614e12bed", "license": "Apache-2.0", "product": "Jetson Orin Baseboard"},
+    {"repo": "antmicro/kria-k26-devboard", "sha": "9ead4dfc5b29fa9308206ccdfe013dd8f6d93b67", "license": "Apache-2.0", "product": "Kria K26 Devboard"},
+    {"repo": "antmicro/m2-smart-iot-module", "sha": "c986781e695ddd2d98287446182a0243d5538d26", "license": "Apache-2.0", "product": "M.2 Smart IoT Module"},
+    {"repo": "antmicro/ov9281-camera-board", "sha": "ea69666fa06f66a0691e50eebff9356cc2a08e32", "license": "Apache-2.0", "product": "OV9281 Camera Board"},
+    {"repo": "antmicro/polarfire-som", "sha": "1c787f6b8bb91cfc65c87a11866b2d13cb3f11a0", "license": "Apache-2.0", "product": "PolarFire SoM"},
+    {"repo": "antmicro/scalenode-cm4-baseboard", "sha": "77f5bf281d13e43154cac9645f7cc22a82e56971", "license": "Apache-2.0", "product": "Scalenode CM4 Baseboard"},
+    {"repo": "antmicro/sdi-mipi-bridge-hw", "sha": "0d08a865eba70ac02bfe16601bbf6d719d5c9d41", "license": "Apache-2.0", "product": "SDI-MIPI Bridge"},
+    {"repo": "antmicro/snapdragon-845-baseboard", "sha": "66b884d6ff47b087dd29949ac58244aa25093583", "license": "Apache-2.0", "product": "Snapdragon 845 Baseboard"},
+    {"repo": "antmicro/usb-c-power-adapter", "sha": "4d3e9e289a294f7953bf48dde6c96af8327a0611", "license": "Apache-2.0", "product": "USB-C Power Adapter"}
+  ],
+  "csv_boms": [
+    {"repo": "GlasgowEmbedded/glasgow", "sha": "e1e5ebe3e9fb96771673b7fecd983d80587a07bb", "license": "0BSD", "product": "Glasgow Interface Explorer", "path": "hardware/boards/glasgow/revC2/output/bom.csv", "mfr_col": "Mfg", "mpn_col": "MPN", "ref_col": "Reference", "qty_col": "Quantity", "value_col": "Value"},
+    {"repo": "LibreSolar/bms-c1", "sha": "7c2dcc1c4f266ce2a977c386ddaa4319f1ed1095", "license": "CERN-OHL-W-2.0", "product": "BMS C1", "path": "build/bms-c1_bom.csv", "mfr_col": "Manufacturer", "mpn_col": "PartNumber", "ref_col": "Reference", "qty_col": "Qty", "value_col": "Value"},
+    {"repo": "LibreSolar/mppt-1210-hus", "sha": "a0c386ace7cef04c25985b522b478e124d3d936f", "license": "CERN-OHL-W-2.0", "product": "MPPT 1210 HUS", "path": "build/mppt-1210-hus_bom.csv", "mfr_col": "Manufacturer", "mpn_col": "PartNumber", "ref_col": "References", "qty_col": "Quantity Per PCB", "value_col": "Value"},
+    {"repo": "LibreSolar/mppt-2420-hc", "sha": "b1c11fee826d40b0465eae3dd58a15a336be2d7c", "license": "CERN-OHL-W-2.0", "product": "MPPT 2420 HC", "path": "build/mppt-2420-hc_bom_(hv_supply,can).csv", "mfr_col": "Manufacturer", "mpn_col": "PartNumber", "ref_col": "References", "qty_col": "Quantity Per PCB", "value_col": "Value"}
+  ]
+}
