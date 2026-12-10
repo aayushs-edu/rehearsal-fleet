@@ -166,7 +166,7 @@ footer b { color: var(--silk); font-weight: 600; }
   </aside>
   <section id="stage">
     <div class="rounds" id="rounds"></div>
-    <div class="counter" id="counter"><div class="label">Each tile below is one copy of the world. It turns red if any customer order is missed in that future.</div></div>
+    <div class="counter" id="counter"><div class="label">Each tile below is one forked world. It turns red if any customer order is missed in that future.</div></div>
     <div class="panel">
       <span class="hole tl"></span><span class="hole tr"></span><span class="hole bl"></span><span class="hole br"></span>
       <div class="rail top"><span id="rail-left">Waiting for a plan</span><span id="rail-right"></span></div>
@@ -188,7 +188,18 @@ const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 const state = { n: 200, rounds: {}, current: null, viewing: null, selected: null, running: false };
 
 async function loadWorld() {
-  const w = await (await fetch("/api/world")).json();
+  let w;
+  try {
+    const r = await fetch("/api/world");
+    if (!r.ok) throw new Error(String(r.status));
+    w = await r.json();
+  } catch (err) {
+    // No fleet behind this page (the hosted copy): replay a recorded run instead.
+    state.replay = await (await fetch("replay.json")).json();
+    w = state.replay.world;
+    $("#feed").innerHTML = `<p class="empty">Press Run rehearsal to replay a recorded run: Claude's recorded answers and the recorded result and failure path of every world. To rehearse live on your own machine, clone the repository and run <code>python -m fleet.demo</code>.</p>`;
+    $("#footer").textContent = `Recorded run (${state.replay.recorded}). Run python -m fleet.demo to rehearse live on your machine.`;
+  }
   state.world = w;
   $("#store").innerHTML = [
     [w.store, (w.bytes / 1e6).toFixed(1) + " MB single-file Relate store"],
@@ -263,7 +274,8 @@ function showPath(res) {
         ${n.detail ? `<div class="detail">${esc(n.detail)}</div>` : ""}</div>`).join("")}</div>
     <div class="why">${dropped}</div>
     <div class="meta">Path read by a Cypher query inside world ${res.id}'s transaction on ${esc(res.store)}, before it was rolled back. Events in this world: ${esc(res.events.join("; "))}.</div>
-    <button class="save" data-round="${state.viewing}" data-id="${res.id}">Save world ${res.id} as a .rl file</button><span class="saved" aria-live="polite"></span>`;
+    ${state.replay ? `<p class="hint">Running locally (python -m fleet.demo), this world can be saved as its own .rl file.</p>`
+      : `<button class="save" data-round="${state.viewing}" data-id="${res.id}">Save world ${res.id} as a .rl file</button><span class="saved" aria-live="polite"></span>`}`;
 }
 
 document.addEventListener("click", async (e) => {
@@ -357,7 +369,7 @@ function onEvent(ev) {
       state.n = ev.n; state.rounds = {}; state.selected = null;
       $("#rounds").innerHTML = ""; $("#inspector").innerHTML = ""; $("#ticker").textContent = "";
       $("#feed").innerHTML = "";
-      $("#footer").textContent = "Rehearsing. Forks run live on this machine.";
+      $("#footer").textContent = state.replay ? "Replaying a recorded run." : "Rehearsing. Worlds run live on this machine.";
       break;
     case "goal": {
       const lines = ev.text.split("\n");
@@ -444,7 +456,7 @@ function onEvent(ev) {
       finish();
       break;
     case "end":
-      $("#footer").innerHTML = `<b>${fmt(ev.forks)} forked worlds</b> rehearsed in <b>${ev.fork_seconds.toFixed(1)} s</b> on ${ev.procs} worker processes. Each worker forked world/base.rl once into its own file and ran its worlds as transactions, rolled back after scoring. The base file was never touched.`;
+      $("#footer").innerHTML = `${state.replay ? `Recorded run (${esc(state.replay.recorded)}): ` : ""}<b>${fmt(ev.forks)} forked worlds</b> rehearsed in <b>${ev.fork_seconds.toFixed(1)} s</b> on ${ev.procs} worker processes. Each worker forked world/base.rl once into its own file and ran its worlds as transactions, rolled back after scoring. The base file was never touched.`;
       finish();
       { const v = new URLSearchParams(location.search).get("view"); if (v && state.rounds[v]) viewRound(+v); }
       break;
@@ -464,11 +476,30 @@ $("#run").addEventListener("click", () => {
   $("#run").disabled = true;
   $("#run").textContent = "Rehearsing";
   const pace = new URLSearchParams(location.search).get("pace") ?? "1.4";
+  if (state.replay) return playReplay(+pace);
   const es = new EventSource(`/api/run?n=200&pace=${encodeURIComponent(pace)}`);
   state.es = es;
   es.onmessage = (m) => onEvent(JSON.parse(m.data));
   es.onerror = () => { if (state.running) { feed(`<div class="verdict bad">Lost the connection to fleet.demo. Is it still running?</div>`); finish(); } };
 });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function playReplay(pace) {
+  // Same pacing as fleet.demo: hold each replayed answer for `pace` seconds; worlds arrive at their recorded times.
+  let clock = null;
+  for (const ev of state.replay.events) {
+    if (ev.type === "query" || ev.type === "plan") await sleep(pace * 1000);
+    if (ev.type === "fork") {
+      if (!clock) clock = { t: ev.t, wall: performance.now() };
+      const wait = clock.wall + (ev.t - clock.t) * 1000 - performance.now();
+      if (wait > 8) await sleep(wait);
+    } else if (ev.type === "rehearsal") {
+      clock = null;
+    }
+    onEvent(ev);
+  }
+}
 
 loadWorld()
   .then(() => { if (new URLSearchParams(location.search).has("autorun")) $("#run").click(); })

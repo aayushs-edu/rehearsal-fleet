@@ -3,6 +3,8 @@
 
 An AI agent's plan is tested in 200 forked worlds of its database, each hit by a different disruption, before it is allowed to touch the real one.
 
+**Try it without installing anything:** [aayushs-edu.github.io/rehearsal-fleet](https://aayushs-edu.github.io/rehearsal-fleet/) replays a recorded run in the browser. Every world's result and failure path there was produced by the fleet; to rehearse live, run it locally (below).
+
 ![Rehearsal Fleet: 49 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order, with a button to save that world as its own .rl file](docs/screenshot.png)
 
 ## Use case
@@ -49,6 +51,7 @@ Other entry points:
 | `python -m fleet.demo --cli` | The same run, printed in the terminal |
 | `python -m fleet.tune 200 7 8 9` | Calibration: status quo, naive plan and reference revision over three seeds |
 | `python -m fleet.bench` | Per-stage timings and fleet throughput |
+| `python -m fleet.record_replay` | Re-record `viewer/replay.json`, the run the hosted page replays |
 | `python -m fleet.bench_branching` | Two ways to branch in Relate on the same 200 worlds: a file per world, or a transaction per world |
 | `python -m unittest -v` | Smoke tests: determinism, calibration, today's-graph baseline, the recorded agent run, read-only queries, base store untouched |
 | `RF_LLM=claude-cli python -m agent.loop` | Record fresh agent answers with Claude Code (`claude -p`, uses a Claude subscription) |
@@ -156,8 +159,9 @@ Scoring dominates; branching itself (the copy once per worker, the rollback per 
 agent/        loop.py (propose, rehearse, revise, commit), llm.py (recorded answers), cache/ (recorded Claude answers)
 data/         sources.json (pinned upstream BOMs), fetch_sources.py, extract_boms.py, derived/ (bom_lines.csv, NOTICE.md)
 fleet/        build_world.py, runner.py (spawn pool: a branch per worker, a transaction per world), plan.py, perturb.py, score.py, query.py, commit.py,
-              demo.py (server), mcp_server.py (MCP tools), tune.py (calibration), bench.py, bench_branching.py
-viewer/       index.html (the grid), fonts/ (IBM Plex Sans Condensed, SIL OFL)
+              demo.py (server), mcp_server.py (MCP tools), record_replay.py (the hosted page's run), tune.py (calibration),
+              bench.py, bench_branching.py
+viewer/       index.html (the grid; replays replay.json when no fleet is behind it), fonts/ (IBM Plex Sans Condensed, SIL OFL)
 world/        base.rl (committed store)
 tests/        test_fleet.py
 docs/         screenshot.png, VIDEO.md (shot list for the demo video)

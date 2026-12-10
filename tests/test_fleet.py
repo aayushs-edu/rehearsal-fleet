@@ -1,5 +1,6 @@
 """Smoke tests. Run with: python -m unittest -v"""
 import hashlib
+import json
 import os
 import pathlib
 import tempfile
@@ -83,6 +84,9 @@ class FleetTest(unittest.TestCase):
         reds = [e["red"] for e in events if e["type"] == "rehearsal"]
         self.assertEqual(reds[0], 49)
         self.assertEqual(reds[-1], 0)
+        # The hosted page replays viewer/replay.json; it must show the same run (python -m fleet.record_replay).
+        recorded = json.loads((pathlib.Path(BASE).parent.parent / "viewer" / "replay.json").read_text(encoding="utf-8"))
+        self.assertEqual([e["red"] for e in recorded["events"] if e["type"] == "rehearsal"], reds)
         self.assertIn("committed", [e["type"] for e in events])
         self.assertTrue(committed)
 
