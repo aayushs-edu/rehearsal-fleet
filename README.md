@@ -1,12 +1,14 @@
 # Rehearsal Fleet
-An AI agent's plan is tested in 200 forked copies of the database, each hit by a different disruption, before it is allowed to touch the real one.
+[![tests](https://github.com/aayushs-edu/rehearsal-fleet/actions/workflows/tests.yml/badge.svg)](https://github.com/aayushs-edu/rehearsal-fleet/actions/workflows/tests.yml)
 
-![Rehearsal Fleet: 49 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order](docs/screenshot.png)
+An AI agent's plan is tested in 200 forked worlds of its database, each hit by a different disruption, before it is allowed to touch the real one.
+
+![Rehearsal Fleet: 49 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order, with a button to save that world as its own .rl file](docs/screenshot.png)
 
 ## Use case
 An agent proposes closing three distributor accounts to save $219k a year. Checked against today's graph, the plan is fine: every part still has a supplier and every open order ships. Rehearsed in 200 forked futures, **49 of them miss a customer order**. The agent reads why, revises, and commits a $165k plan that survives all 200.
 
-AI agents are starting to take consequential actions on real systems: close a supplier account, retire a service, change a schedule. The risk is rarely visible in today's data; it is in what happens when the world moves. Rehearsal Fleet makes the agent rehearse first. Before a plan touches the real store, the world graph (one Relate `.rl` file) is copied 200 times, the plan is applied in every copy under a different seeded disruption, the effects propagate through the graph's dependency edges, and every copy is scored as survived or failed. The failures, each with its causal path, go back to the agent, which revises. Only a plan that survives every world is written to the real store.
+AI agents are starting to take consequential actions on real systems: close a supplier account, retire a service, change a schedule. The risk is rarely visible in today's data; it is in what happens when the world moves. Rehearsal Fleet makes the agent rehearse first. Before a plan touches the real store, the world graph (one Relate `.rl` file) is forked into 200 worlds, the plan is applied in every world under a different seeded disruption, the effects propagate through the graph's dependency edges, and every copy is scored as survived or failed. The failures, each with its causal path, go back to the agent, which revises. Only a plan that survives every world is written to the real store.
 
 The demo world is a small electronics manufacturer built from **real bills of materials**: 17 open-hardware boards (Antmicro, Glasgow, LibreSolar), 729 real parts from 91 real manufacturers. Finance wants $150k a year saved by consolidating distributor accounts. In the recorded run:
 
@@ -23,8 +25,8 @@ The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -M
 
 ## How it uses Relate
 - Mode: single file
-- Why this mode: a world is one `.rl` file, so forking a world is a file copy (0.4 ms for the 1.5 MB store), each fork is isolated in its own worker process with no server, and disposing of it is deleting the file. That is what makes hundreds of throwaway worlds per plan cheap enough to run inside an agent's decision loop: 200 forks in about 1.5 s on an 18-core Mac. A server database would need hundreds of branches or databases per decision (see [Why forking a database matters](#why-forking-a-database-matters)). The same file also serves the agent: its read-only Cypher queries run against a throwaway copy, and the committed plan is written to a separate single-file store, `world/company.rl`.
-- Relate features used: the embedded Python API (`relate.connect` on a `.rl` file, one isolated connection per worker process), single-file stores as the unit of forking and committing, Cypher writes inside each fork (`CREATE`, `DELETE`, `SET` on list properties, `UNWIND` batches, `EXISTS {}` subqueries), variable relationship types and path patterns for the explanations (`[:OFFERS|DROPPED]`, `[:OFFERS|MAKES]`), aggregation (`sum`, `collect`, `OPTIONAL MATCH`), and `statement_timeout` to bound the agent's read-only queries.
+- Why this mode: a world is one `.rl` file, so a branch of the world is a file. The fleet forks at two levels. Each worker process copies `base.rl` once into a store of its own (0.3 ms for the 1.5 MB file), so workers run fully isolated with no server and never share a writer. Inside a worker, each world is a transaction on that store: apply the plan and the world's disruptions, score, roll back. That makes 200 worlds per plan cheap enough to sit inside an agent's decision loop: about 0.5 s on an 18-core Mac. Any world can still be written out as its own `.rl` file (the viewer's "Save world" button), because a world is a pure function of the plan, its number and the seed. A server database would need hundreds of branches or databases per decision (see [Why forking a database matters](#why-forking-a-database-matters)). The agent's read-only Cypher queries also run against a throwaway copy, and a committed plan is written to a separate single-file store, `world/company.rl`.
+- Relate features used: the embedded Python API (`relate.connect` on a `.rl` file, one isolated connection per worker process), single-file stores as the unit of forking, exporting and committing, explicit transactions (`autocommit = False`, `rollback()`) as the per-world branch, Cypher writes inside each world (`CREATE`, `DELETE`, `SET` on list properties, `UNWIND` batches, `EXISTS {}` subqueries), variable relationship types and path patterns for the explanations (`[:OFFERS|DROPPED]`, `[:OFFERS|MAKES]`), aggregation (`sum`, `collect`, `OPTIONAL MATCH`), and `statement_timeout` to bound the agent's read-only queries.
 - What the graph models: a hardware company's supply chain. Real layer: `(:Manufacturer)-[:MAKES]->(:Part)-[:USED_IN {qty, refs}]->(:Board)` from the boards' actual BOMs. Seeded synthetic layer: `(:Distributor)-[:OFFERS {alloc, price, lead_days}]->(:Part)`, on-hand stock, and `(:Customer)<-[:PLACED_BY]-(:Order)-[:FOR]->(:Board)` for 617 open orders over 12 weeks. Inside each fork, the plan's cuts become `DROPPED` edges and each disruption becomes an `(:Event)-[:HITS]->` node, so the explanation for a red world is a Cypher path query: `(:Event)-[:HITS]->()-[:OFFERS|MAKES]->(:Part)-[:USED_IN]->(:Board)<-[:FOR]-(:Order)-[:PLACED_BY]->(:Customer)`.
 
 ## Setup and run
@@ -38,7 +40,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && python -m fleet.demo
 ```
 
-`fleet.demo` starts the worker pool and opens the viewer at http://127.0.0.1:8765. Press **Run rehearsal**. The 400 forks run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. Click any red tile to see why that world failed.
+`fleet.demo` starts the worker pool and opens the viewer at http://127.0.0.1:8765. Press **Run rehearsal**. The 400 worlds run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. Click any red tile to see why that world failed, and save it as its own `.rl` file to open with `relate.connect`.
 
 Other entry points:
 
@@ -46,7 +48,8 @@ Other entry points:
 |---|---|
 | `python -m fleet.demo --cli` | The same run, printed in the terminal |
 | `python -m fleet.tune 200 7 8 9` | Calibration: status quo, naive plan and reference revision over three seeds |
-| `python -m fleet.bench` | Per-stage fork timings and fleet throughput |
+| `python -m fleet.bench` | Per-stage timings and fleet throughput |
+| `python -m fleet.bench_branching` | Two ways to branch in Relate on the same 200 worlds: a file per world, or a transaction per world |
 | `python -m unittest -v` | Smoke tests: determinism, calibration, today's-graph baseline, the recorded agent run, read-only queries, base store untouched |
 | `RF_LLM=claude-cli python -m agent.loop` | Record fresh agent answers with Claude Code (`claude -p`, uses a Claude subscription) |
 | `RF_LLM=anthropic python -m agent.loop` | Record fresh answers with the Anthropic API (`pip install anthropic`, `ANTHROPIC_API_KEY`) |
@@ -54,7 +57,7 @@ Other entry points:
 
 A recorded answer is keyed by a hash of the full conversation, so a fresh recording only calls the model where the conversation differs.
 
-**Use the fleet from any MCP agent.** `fleet/mcp_server.py` is a standard-library MCP server (stdio) with four tools: `world_overview`, `query_world` (read-only Cypher), `rehearse` (a plan through N forks, returns the failure report) and `commit_plan` (rehearses again and writes to `world/company.rl` only if every world survives). With Claude Code:
+**Use the fleet from any MCP agent.** `fleet/mcp_server.py` is a standard-library MCP server (stdio) with four tools: `world_overview`, `query_world` (read-only Cypher), `rehearse` (a plan through N worlds, returns the failure report) and `commit_plan` (rehearses again and writes to `world/company.rl` only if every world survives). With Claude Code:
 
 ```bash
 claude mcp add rehearsal-fleet -- "$PWD/.venv/bin/python" -m fleet.mcp_server
@@ -71,7 +74,14 @@ Then ask, for example: "Use rehearsal-fleet to find a distributor consolidation 
 
 Columbia's DAPLab argues that agents will "need databases that can support thousands of cheap alternate realities without giving up normal query performance", and its BranchBench benchmark found that today's branchable server databases trade one for the other: Neon hit a 20-active-branch limit in a 1,000-step tree-search workload, and Dolt's cheap branches paid heavily on reads and joins ([Ang, Kaffes and Wu, "Branchable Databases Aren't Ready for Agentic Workloads", May 2026](https://daplab.cs.columbia.edu/general/2026/05/26/branchable-databases-arent-ready-for-agentic-workloads.html); [paper](https://arxiv.org/pdf/2604.17180)).
 
-Rehearsal Fleet takes the embedded route: a branch is a file. With Relate's single-file mode a branch costs a 0.4 ms copy, has full Cypher inside it, runs in its own process, and is discarded by deleting it, so a single decision can afford hundreds of them.
+Rehearsal Fleet takes the embedded route: a branch is a file, and inside it a branch is a transaction. With Relate's single-file mode a process gets its own full copy of the world for a 0.3 ms file copy, with full Cypher and no server, and each world inside it costs a write, a score and a rollback: 19 ms, so a single decision can afford hundreds of worlds. Measured both ways on the same 200 worlds (`python -m fleet.bench_branching`), a transaction per world is about 3 times faster than a file per world, with identical verdicts:
+
+| Branching | 1 process | 12 processes | Worlds per second |
+|---|---|---|---|
+| a file per world (copy, open, close, delete) | 9.12 s | 1.59 s | 126 |
+| a transaction per world, one file per process (the fleet) | 4.14 s | 0.53 s | 377 |
+
+Opening and closing a store costs more than copying its file, so the fleet pays that once per process and lets each world end in a rollback.
 
 ## How it works
 
@@ -79,15 +89,15 @@ Rehearsal Fleet takes the embedded route: a branch is a file. With Relate's sing
            propose plan (JSON)                   read-only Cypher
   Claude ─────────────────────────┐      ┌──────────────────────── world/base.rl
     ▲                             ▼      ▼                               │
-    │                     ┌──────────────────────┐   copy ×200           │
+    │                     ┌──────────────────────┐   copy once per worker │
     │  failure report     │  fleet (12 workers)  │◄──────────────────────┘
-    └─────────────────────│  per fork:           │
-                          │  1 copy base.rl      │
+    └─────────────────────│  per world (200):    │
+                          │  1 begin transaction │  on the worker's own copy
                           │  2 apply plan        │  Cypher writes, cuts become DROPPED edges
                           │  3 apply 1-2 events  │  seeded, become (:Event)-[:HITS]-> nodes
                           │  4 propagate, score  │  Part -> Board -> Order, earliest due first
                           │  5 explain worst miss│  Cypher path query
-                          │  6 close, delete     │
+                          │  6 roll back         │  any world can be re-made as its own .rl
                           └──────────┬───────────┘
                                      │ 0 red and savings >= target
                                      ▼
@@ -101,7 +111,7 @@ Rehearsal Fleet takes the embedded route: a branch is a file. With Relate's sing
 
 ## Results
 
-Calibration over 200 forks per seed (`python -m fleet.tune 200 7 8 9`):
+Calibration over 200 worlds per seed (`python -m fleet.tune 200 7 8 9`):
 
 | Plan | Check against today's graph | Red worlds, seed 7 / 8 / 9 | Net savings a year |
 |---|---|---|---|
@@ -121,32 +131,32 @@ Two things the table shows. The reference revision saves more than Claude's plan
 
 `python -m fleet.bench` on an Apple silicon Mac (18 cores, Python 3.12, relate-db 1.4.0), world of 1,558 nodes and 5,469 relationships:
 
-| Stage of one fork | ms |
+| Stage | ms |
 |---|---|
-| copy `base.rl` | 0.4 |
-| open | 7.2 |
-| apply plan (Cypher writes) | 5.4 |
-| apply disruptions | 2.7 |
-| propagate and score | 14.3 |
-| close and delete | 15.3 |
-| **total** | **45.4** |
+| copy `base.rl` (once per worker) | 0.3 |
+| open (once per worker) | 7.0 |
+| apply plan (Cypher writes, each world) | 2.6 |
+| apply disruptions (each world) | 0.3 |
+| propagate and score (each world) | 15.9 |
+| roll back (each world) | 0.1 |
+| **each world, total** | **19.0** |
 
-| Worker processes | 200 forks | 1,000 forks | Forks per second |
+| Worker processes | 200 worlds | 1,000 worlds | Worlds per second |
 |---|---|---|---|
-| 1 | 9.62 s | | 21 |
-| 4 | 4.12 s | 20.48 s | 49 |
-| 8 | 3.11 s | 9.54 s | 105 |
-| 12 | 1.50 s | 7.58 s | 132 |
+| 1 | 3.95 s | | 51 |
+| 4 | 1.10 s | 5.74 s | 174 |
+| 8 | 0.82 s | 3.55 s | 282 |
+| 12 | 0.52 s | 2.69 s | 371 |
 
-Copying the world is the cheapest step. The fleet uses the `spawn` start method: relate-db hangs under Python's default `fork`.
+Scoring dominates; branching itself (the copy once per worker, the rollback per world) is under 1% of the time. The fleet uses the `spawn` start method: relate-db hangs under Python's default `fork`.
 
 ## Project layout
 
 ```
 agent/        loop.py (propose, rehearse, revise, commit), llm.py (recorded answers), cache/ (recorded Claude answers)
 data/         sources.json (pinned upstream BOMs), fetch_sources.py, extract_boms.py, derived/ (bom_lines.csv, NOTICE.md)
-fleet/        build_world.py, runner.py (spawn-pool forks), plan.py, perturb.py, score.py, query.py, commit.py,
-              demo.py (server), mcp_server.py (MCP tools), tune.py (calibration), bench.py
+fleet/        build_world.py, runner.py (spawn pool: a branch per worker, a transaction per world), plan.py, perturb.py, score.py, query.py, commit.py,
+              demo.py (server), mcp_server.py (MCP tools), tune.py (calibration), bench.py, bench_branching.py
 viewer/       index.html (the grid), fonts/ (IBM Plex Sans Condensed, SIL OFL)
 world/        base.rl (committed store)
 tests/        test_fleet.py
@@ -173,4 +183,4 @@ docs/         screenshot.png, VIDEO.md (shot list for the demo video)
 
 - **Built with Claude Code** (Anthropic, Claude Opus 5.5). The author wrote the concept and the brief and made the product decisions. Claude Code did most of the implementation: dataset research and evaluation, the BOM pipeline, world model, fork runner, disruption and scoring logic and their calibration, agent loop, viewer, tests, benchmark and this README, iterating with the author.
 - **Claude at runtime:** the agent in the demo is Claude (`claude-opus-5-5`), called through Claude Code's headless mode. Its answers are recorded verbatim in `agent/cache/` (each file holds the full conversation it answered) and replayed by default.
-- **Not AI-generated:** the bills of materials (upstream open-hardware projects) and the forks' verdicts (deterministic simulation code).
+- **Not AI-generated:** the bills of materials (upstream open-hardware projects) and the worlds' verdicts (deterministic simulation code).

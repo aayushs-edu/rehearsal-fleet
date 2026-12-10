@@ -2,11 +2,14 @@
 import hashlib
 import os
 import pathlib
+import tempfile
 import unittest
+
+import relate
 
 from agent import loop
 from fleet import plan as plans, query
-from fleet.runner import BASE, Fleet, check_today
+from fleet.runner import BASE, Fleet, check_today, export_world
 from fleet.tune import naive_plan, revised_plan
 
 
@@ -44,6 +47,21 @@ class FleetTest(unittest.TestCase):
         for p in (plans.empty_plan(), naive_plan(w), revised_plan(w)):
             self.assertTrue(check_today(p)["ok"], p["title"])
         self.assertGreater(sum(not r["ok"] for r in self.fleet.run(naive_plan(w), n=200, seed=7)[0]), 20)
+
+    def test_any_world_can_be_written_out_as_a_file(self):
+        # Worlds run as rolled-back transactions; export_world rebuilds one as its own .rl file.
+        p = naive_plan(self.fleet.world)
+        res, _ = self.fleet.run(p, n=40, seed=7)
+        red = next(r for r in res if not r["ok"])
+        with tempfile.TemporaryDirectory() as tmp:
+            out = os.path.join(tmp, "world.rl")
+            again = export_world(p, red["id"], out, seed=7, world=self.fleet.world)
+            self.assertFalse(again["ok"])
+            self.assertEqual(again["explanation"]["path"], red["explanation"]["path"])
+            db = relate.connect(out)
+            events = next(iter(db.execute("MATCH (e:Event) RETURN count(e) AS n")))["n"]
+            del db
+            self.assertEqual(events, len(red["events"]))
 
     def test_red_worlds_explain_themselves(self):
         res, _ = self.fleet.run(naive_plan(self.fleet.world), n=60, seed=7)

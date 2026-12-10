@@ -1,4 +1,4 @@
-"""Fork throughput benchmark: where the time in one fork goes, and how the fleet scales.
+"""Fleet throughput benchmark: where the time in one world goes, and how the fleet scales.
 
     python -m fleet.bench            # prints a markdown table for the README
 """
@@ -17,22 +17,24 @@ from fleet.tune import naive_plan
 
 
 def stage_breakdown(world, the_plan, n=40):
-    """Time each stage of a fork in this process (no pool), median over n forks."""
+    """Time each stage in this process (no pool): the once-per-worker fork, then each world, median over n."""
     tmp = tempfile.mkdtemp(prefix="rf-bench-")
-    stages = {k: [] for k in ("copy", "open", "plan", "disruptions", "score", "close+delete")}
+    once = {}
+    stages = {k: [] for k in ("plan", "disruptions", "score", "rollback")}
     try:
+        path = os.path.join(tmp, "worker.rl")
+        t = time.perf_counter(); shutil.copy(BASE, path); once["copy base.rl"] = time.perf_counter() - t
+        t = time.perf_counter(); db = relate.connect(path); db.autocommit = False; once["open"] = time.perf_counter() - t
         for i in range(n):
-            path = os.path.join(tmp, f"fork_{i:04d}.rl")
-            t = time.perf_counter(); shutil.copy(BASE, path); stages["copy"].append(time.perf_counter() - t)
-            t = time.perf_counter(); db = relate.connect(path); stages["open"].append(time.perf_counter() - t)
             t = time.perf_counter(); plans.apply(db, the_plan); stages["plan"].append(time.perf_counter() - t)
             events = perturb.draw(i, DEFAULT_SEED, world)
             t = time.perf_counter(); perturb.apply(db, events); stages["disruptions"].append(time.perf_counter() - t)
             t = time.perf_counter(); score.score(db); stages["score"].append(time.perf_counter() - t)
-            t = time.perf_counter(); del db; os.remove(path); stages["close+delete"].append(time.perf_counter() - t)
+            t = time.perf_counter(); db.rollback(); stages["rollback"].append(time.perf_counter() - t)
+        del db
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
-    return {k: statistics.median(v) * 1000 for k, v in stages.items()}
+    return {k: v * 1000 for k, v in once.items()}, {k: statistics.median(v) * 1000 for k, v in stages.items()}
 
 
 def main():
@@ -43,15 +45,17 @@ def main():
     print(f"World: {BASE.name}, {os.path.getsize(BASE) / 1e6:.2f} MB, {world['counts']['nodes']:,} nodes, "
           f"{world['counts']['edges']:,} relationships\n")
 
-    st = stage_breakdown(world, p)
-    print("One fork, stage by stage (single process, median of 40):\n")
+    once, st = stage_breakdown(world, p)
+    print("Stage by stage (single process; per-world stages are the median of 40 worlds):\n")
     print("| Stage | ms |\n|---|---|")
+    for k, v in once.items():
+        print(f"| {k} (once per worker) | {v:.1f} |")
     for k, v in st.items():
-        print(f"| {k} | {v:.1f} |")
-    print(f"| **total** | **{sum(st.values()):.1f}** |\n")
+        print(f"| {k} (each world) | {v:.1f} |")
+    print(f"| **each world, total** | **{sum(st.values()):.1f}** |\n")
 
     print("Fleet throughput (warm spawn pool, naive plan, seed 7):\n")
-    print("| Worker processes | 200 forks | 1,000 forks | forks / s |\n|---|---|---|---|")
+    print("| Worker processes | 200 worlds | 1,000 worlds | worlds / s |\n|---|---|---|---|")
     for procs in sorted({1, 4, 8, min(12, os.cpu_count() or 4)}):
         with Fleet(procs=procs) as fleet:
             fleet.run(p, n=procs)  # warm

@@ -28,6 +28,7 @@ ORDER BY o.due, o.id
 CAUSES = """
 MATCH (p:Part {mpn:$mpn})
 OPTIONAL MATCH (d:Distributor)-[s:OFFERS|DROPPED]->(p)
+WITH p, d, s ORDER BY id(d) DESC  // collect() order is unspecified; fix it so explanations are deterministic
 RETURN p.on_hand AS on_hand, p.hits AS part_hits,
        collect({dist:d.name, rel:type(s), alloc:s.alloc, lead:s.lead_days, hits:s.hits, moved:s.moved}) AS sources
 """

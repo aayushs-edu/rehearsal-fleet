@@ -25,7 +25,7 @@ TOOLS = [
      "inputSchema": {"type": "object", "properties": {"cypher": {"type": "string"}}, "required": ["cypher"],
                      "additionalProperties": False}},
     {"name": "rehearse",
-     "description": ("Rehearse a plan in N forked copies of the world, each hit by different seeded disruptions. "
+     "description": ("Rehearse a plan in N forked worlds, each hit by different seeded disruptions. "
                      "Returns how many worlds missed customer orders, the plan's annual savings, the limiting parts "
                      "and example failure paths. Nothing is written."),
      "inputSchema": {"type": "object", "additionalProperties": False, "required": ["plan"], "properties": {
@@ -67,7 +67,7 @@ def rehearse(raw, n=200, seed=7):
     p, notes = loop.validate(f.world, raw)
     econ = plans.economics(f.world, p)
     results, secs = f.run(p, n=n, seed=seed)
-    text = loop.digest(results, econ, n) + f"\n({n} forks in {secs:.2f} s on {f.procs} processes.)"
+    text = loop.digest(results, econ, n) + f"\n({n} worlds in {secs:.2f} s on {f.procs} processes.)"
     if notes:
         text += "\nIgnored plan entries: " + "; ".join(notes[:20])
     return p, econ, summarize(results)["red"], text

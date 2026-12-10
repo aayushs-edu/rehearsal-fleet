@@ -21,7 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from agent import loop
 from fleet import commit
-from fleet.runner import BASE, Fleet
+from fleet.runner import BASE, DEFAULT_SEED, Fleet, export_world
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 VIEWER = ROOT / "viewer"
@@ -30,6 +30,8 @@ TYPES = {".html": "text/html; charset=utf-8", ".woff2": "font/woff2", ".js": "te
 
 FLEET = None
 RUN_LOCK = threading.Lock()
+PLANS = {}  # round -> plan of the latest run, so any of its worlds can be written out as a file
+EXPORTS = ROOT / "tmp" / "worlds"
 
 
 def world_info():
@@ -49,6 +51,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(world_info())
         if url.path == "/api/run":
             return self._run(urllib.parse.parse_qs(url.query))
+        if url.path == "/api/export":
+            return self._export(urllib.parse.parse_qs(url.query))
         rel = "index.html" if url.path in ("/", "") else url.path.lstrip("/")
         f = (VIEWER / rel).resolve()
         if VIEWER.resolve() not in f.parents or not f.is_file():
@@ -83,7 +87,10 @@ class Handler(BaseHTTPRequestHandler):
                 commit.COMPANY.unlink()  # every demo starts from the committed base world
             self._send({"type": "start", "n": n, "world": world_info()})
             t0, forks, fork_seconds = time.perf_counter(), 0, 0.0
+            PLANS.clear()
             for ev in loop.run(FLEET, n=n, pace=pace):
+                if ev["type"] == "plan":
+                    PLANS[ev["round"]] = ev["plan"]
                 if ev["type"] == "fork":
                     forks += 1
                 elif ev["type"] == "rehearsal":
@@ -101,6 +108,18 @@ class Handler(BaseHTTPRequestHandler):
                 pass
         finally:
             RUN_LOCK.release()
+
+    def _export(self, q):
+        try:
+            rnd, wid = int(q.get("round", [""])[0]), int(q.get("id", [""])[0])
+        except ValueError:
+            return self._json({"error": "round and id must be numbers"}, 400)
+        if rnd not in PLANS or not 0 <= wid < 1000:
+            return self._json({"error": "No such world in the latest run."}, 404)
+        EXPORTS.mkdir(parents=True, exist_ok=True)
+        out = EXPORTS / f"round{rnd}_world{wid:03d}.rl"
+        r = export_world(PLANS[rnd], wid, out, seed=DEFAULT_SEED, world=FLEET.world)
+        return self._json({"file": str(out.relative_to(ROOT)), "ok": r["ok"], "events": r["events"]})
 
     def _send(self, ev):
         self.wfile.write(b"data: " + json.dumps(ev, default=str).encode() + b"\n\n")

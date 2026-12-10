@@ -61,6 +61,10 @@ pre.cypher { margin: 0; background: var(--code); border: 1px solid var(--line); 
 pre.cypher .k { color: var(--gold); }
 .result { margin-top: .45rem; font-size: .9rem; color: var(--silk-dim); }
 .result button { background: none; border: 0; color: var(--silk); text-decoration: underline; padding: 0; cursor: pointer; }
+.save { margin-top: .6rem; background: transparent; color: var(--silk); border: 1px solid var(--line); border-radius: 6px; padding: .35rem .8rem; font: inherit; font-size: .9rem; cursor: pointer; }
+.save:hover { border-color: var(--gold); }
+.saved { margin-left: .6rem; color: var(--silk-dim); font-size: .9rem; }
+.saved code { color: var(--silk); }
 .rows { margin-top: .5rem; overflow-x: auto; }
 .rows table { border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
 .rows td, .rows th { padding: .2rem .5rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; max-width: 16rem; overflow: hidden; text-overflow: ellipsis; }
@@ -151,7 +155,7 @@ footer b { color: var(--silk); font-weight: 600; }
 <header>
   <div class="brand">
     <h1>Rehearsal Fleet</h1>
-    <p>Before the agent changes the real supply chain, it rehearses the change in 200 forked copies of it.</p>
+    <p>Before the agent changes the real supply chain, it rehearses the change in 200 forked worlds.</p>
   </div>
   <div class="store" id="store" aria-label="The world every fork is copied from"></div>
   <button id="run" type="button">Run rehearsal</button>
@@ -258,15 +262,32 @@ function showPath(res) {
         <div class="kind">${esc(n.kind)}</div><div class="name">${esc(n.name)}</div>
         ${n.detail ? `<div class="detail">${esc(n.detail)}</div>` : ""}</div>`).join("")}</div>
     <div class="why">${dropped}</div>
-    <div class="meta">Path read from ${esc(res.file)} by a Cypher query before the file was deleted. Events in this world: ${esc(res.events.join("; "))}.</div>`;
+    <div class="meta">Path read by a Cypher query inside world ${res.id}'s transaction on ${esc(res.store)}, before it was rolled back. Events in this world: ${esc(res.events.join("; "))}.</div>
+    <button class="save" data-round="${state.viewing}" data-id="${res.id}">Save world ${res.id} as a .rl file</button><span class="saved" aria-live="polite"></span>`;
 }
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button.save");
+  if (!b) return;
+  const out = b.nextElementSibling;
+  b.disabled = true;
+  out.textContent = "Writing the world to its own file…";
+  try {
+    const r = await fetch(`/api/export?round=${b.dataset.round}&id=${b.dataset.id}`).then((x) => x.json());
+    out.innerHTML = r.error ? esc(r.error)
+      : `Saved to <code>${esc(r.file)}</code> (${r.ok ? "survived" : "missed orders"}, as in the rehearsal). Open it with <code>relate.connect("${esc(r.file)}")</code>.`;
+  } catch (err) {
+    out.textContent = "Could not save this world: is fleet.demo still running?";
+  }
+  b.disabled = false;
+});
 
 function viewRound(round) {
   state.viewing = round;
   const r = state.rounds[round];
   document.querySelectorAll(".rounds button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.round === round)));
   $("#rail-left").textContent = `Plan ${round}: ${r.plan.title}`;
-  $("#rail-right").textContent = `${state.n} forks of ${state.world.store}`;
+  $("#rail-right").textContent = `${state.n} worlds forked from ${state.world.store}`;
   buildGrid(round);
   renderCounter(round);
   const sel = state.selected && state.selected.round === round ? r.results[state.selected.id] : null;
@@ -397,7 +418,7 @@ function onEvent(ev) {
         if (t) paintTile(t, res);
         renderCounter(ev.round);
       }
-      $("#ticker").innerHTML = `<b>${esc(res.file)}</b> copied from base.rl, plan and disruptions written, scored, deleted in ${res.ms} ms`;
+      $("#ticker").innerHTML = `<b>World ${res.id}</b>: plan and disruptions written to ${esc(res.store)}, scored and rolled back in ${res.ms} ms`;
       break;
     }
     case "rehearsal": {
@@ -405,7 +426,7 @@ function onEvent(ev) {
       Object.assign(r, { done: true, red: ev.red, seconds: ev.seconds, missed: ev.missed_orders });
       document.querySelector(`.rounds button[data-round="${ev.round}"]`).classList.add(ev.red ? "red" : "green");
       if (state.viewing === ev.round) { renderCounter(ev.round); autoSelect(ev.round); }
-      $("#ticker").innerHTML = `${state.n} worlds rehearsed in <b>${ev.seconds.toFixed(2)} s</b> on ${ev.procs} worker processes. Every fork file has been deleted.`;
+      $("#ticker").innerHTML = `${state.n} worlds rehearsed in <b>${ev.seconds.toFixed(2)} s</b> on ${ev.procs} worker processes. Every world has been rolled back.`;
       feed(ev.red
         ? `<div class="verdict bad">${ev.red} of ${ev.n} worlds missed customer orders</div><p class="result">The failure paths go back to the agent. Nothing has been written.</p>`
         : `<div class="verdict good">All ${ev.n} worlds survived</div>`, "rehearsal");
@@ -423,7 +444,7 @@ function onEvent(ev) {
       finish();
       break;
     case "end":
-      $("#footer").innerHTML = `<b>${fmt(ev.forks)} forked worlds</b> rehearsed in <b>${ev.fork_seconds.toFixed(1)} s</b> on ${ev.procs} worker processes. Each was a copy of world/base.rl that was opened, changed, scored and deleted. The base file was never touched.`;
+      $("#footer").innerHTML = `<b>${fmt(ev.forks)} forked worlds</b> rehearsed in <b>${ev.fork_seconds.toFixed(1)} s</b> on ${ev.procs} worker processes. Each worker forked world/base.rl once into its own file and ran its worlds as transactions, rolled back after scoring. The base file was never touched.`;
       finish();
       { const v = new URLSearchParams(location.search).get("view"); if (v && state.rounds[v]) viewRound(+v); }
       break;
