@@ -82,6 +82,21 @@ def run_fork(task):
     return result
 
 
+def check_today(the_plan, base=BASE):
+    """The baseline the fleet is compared with: apply the plan to one copy of today's world, no disruption, and score it."""
+    tmp = tempfile.mkdtemp(prefix="rf-today-")
+    path = os.path.join(tmp, "today.rl")
+    shutil.copy(base, path)
+    try:
+        db = relate.connect(path)
+        plans.apply(db, the_plan)
+        result = score.score(db)
+        del db
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return result
+
+
 class Fleet:
     """A warm worker pool. Reused across rehearsal rounds so only the first round pays process start-up."""
 

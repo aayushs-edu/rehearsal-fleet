@@ -6,7 +6,7 @@ import unittest
 
 from agent import loop
 from fleet import plan as plans, query
-from fleet.runner import BASE, Fleet
+from fleet.runner import BASE, Fleet, check_today
 from fleet.tune import naive_plan, revised_plan
 
 
@@ -37,6 +37,13 @@ class FleetTest(unittest.TestCase):
         self.assertLessEqual(red(plans.empty_plan()), 4, "status quo should survive almost every world")
         self.assertTrue(20 <= red(naive_plan(w)) <= 60, "naive plan should fail 10-30% of worlds")
         self.assertLessEqual(red(revised_plan(w)), 8, "reference revision should survive almost every world")
+
+    def test_todays_graph_cannot_see_the_risk(self):
+        # The baseline in the README: every plan passes a check against today's world; only the forks tell them apart.
+        w = self.fleet.world
+        for p in (plans.empty_plan(), naive_plan(w), revised_plan(w)):
+            self.assertTrue(check_today(p)["ok"], p["title"])
+        self.assertGreater(sum(not r["ok"] for r in self.fleet.run(naive_plan(w), n=200, seed=7)[0]), 20)
 
     def test_red_worlds_explain_themselves(self):
         res, _ = self.fleet.run(naive_plan(self.fleet.world), n=60, seed=7)

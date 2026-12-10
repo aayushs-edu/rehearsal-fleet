@@ -8,7 +8,7 @@ import sys
 import time
 
 from fleet import plan as plans
-from fleet.runner import Fleet, summarize
+from fleet.runner import Fleet, check_today, summarize
 
 DROP = ["Arrow", "Avnet", "Future Electronics"]
 
@@ -44,6 +44,7 @@ def main():
         fleet.run(plans.empty_plan(), n=fleet.procs)  # warm the pool
         for p in (plans.empty_plan(), naive_plan(fleet.world), revised_plan(fleet.world)):
             print(f"{p['title']}\n   economics: {plans.economics(fleet.world, p)}")
+            print(f"   check against today's graph (no disruption): {'pass' if check_today(p)['ok'] else 'FAIL'}")
             for seed in seeds:
                 res, el = fleet.run(p, n=n, seed=seed)
                 s = summarize(res)
