@@ -159,6 +159,8 @@ docs/         screenshot.png, VIDEO.md (shot list for the demo video)
 
 **Synthetic (seeded, `fleet/build_world.py`):** the company, its distributor offers (allocation, price, lead time), on-hand stock, customers, orders and due dates. Distributor and manufacturer names are real companies used only as labels; their behaviour in the simulation is invented and says nothing about them. Customer names are invented. Full attribution: [`data/derived/NOTICE.md`](data/derived/NOTICE.md).
 
+**Licence:** the code is Apache-2.0 ([`LICENSE`](LICENSE)). Data derived from the upstream boards keeps its upstream licence (see `NOTICE.md`), and the bundled IBM Plex Sans Condensed font is SIL OFL 1.1 (`viewer/fonts/LICENSE.txt`).
+
 ## Limitations
 
 - The disruption library is hand-written and deliberately small (six kinds). The rehearsal can only find failures that some disruption can cause.
