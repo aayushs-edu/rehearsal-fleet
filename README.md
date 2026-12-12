@@ -3,12 +3,18 @@
 
 An AI agent's plan is tested in 200 forked worlds of its database, each hit by a different disruption, before it is allowed to touch the real one.
 
-**Try it without installing anything:** [aayushs-edu.github.io/rehearsal-fleet](https://aayushs-edu.github.io/rehearsal-fleet/) replays a recorded run in the browser. Every world's result and failure path there was produced by the fleet; to rehearse live, run it locally (below).
+**For judges**
+- **Try it with nothing to install:** [aayushs-edu.github.io/rehearsal-fleet](https://aayushs-edu.github.io/rehearsal-fleet/) replays the recorded run in the browser. Every world's result and failure path there was produced by the fleet.
+- **Run it live in about a minute:** three commands in [Setup and run](#setup-and-run). Python 3.11+, no API key, no database server.
+- **Relate version: `relate-db==1.4.0`, pinned in [`requirements.txt`](requirements.txt).** Please judge with this version: the project, its tests and its benchmarks were built and verified on it (CI on Linux and macOS, Python 3.11 and 3.12). Later releases have not been tested.
+- **Where Relate does the work:** [`fleet/runner.py`](fleet/runner.py) (`_open_branch`, `run_fork`: one copy of the store per worker, one transaction per world, rolled back), [`fleet/score.py`](fleet/score.py) (the Cypher path queries that explain each failure), [`fleet/query.py`](fleet/query.py) (the agent's read-only Cypher, bounded by `statement_timeout`) and [`fleet/commit.py`](fleet/commit.py) (the committed store).
 
 ![Rehearsal Fleet: 49 of 200 forked worlds miss a customer order under the agent's first plan; the selected red world shows the failure path from a Farnell shortfall to a Strategic customer's order, with a button to save that world as its own .rl file](docs/screenshot.png)
 
 ## Use case
 An agent proposes closing three distributor accounts to save $219k a year. Checked against today's graph, the plan is fine: every part still has a supplier and every open order ships. Rehearsed in 200 forked futures, **49 of them miss a customer order**. The agent reads why, revises, and commits a $165k plan that survives all 200.
+
+**Who it is for.** Operations and procurement teams that want to let an AI agent make changes to a real system, and the engineers building those agents. They get a gate between "the agent proposed it" and "it happened": a plan is only applied once it has survived hundreds of plausible futures, and every failure comes with a path a person can read and check.
 
 AI agents are starting to take consequential actions on real systems: close a supplier account, retire a service, change a schedule. The risk is rarely visible in today's data; it is in what happens when the world moves. Rehearsal Fleet makes the agent rehearse first. Before a plan touches the real store, the world graph (one Relate `.rl` file) is forked into 200 worlds, the plan is applied in every world under a different seeded disruption, the effects propagate through the graph's dependency edges, and every copy is scored as survived or failed. The failures, each with its causal path, go back to the agent, which revises. Only a plan that survives every world is written to the real store.
 
@@ -19,7 +25,11 @@ The demo world is a small electronics manufacturer built from **real bills of ma
 3. Claude reads the failures: most are parts the cut leaves with a single distributor, plus a Murata capacitor that a port delay starves even with two. It prices safety stock for all of them against its $68k of headroom over the target, and revises: same closures, with the full remaining need bought up front for 46 parts.
 4. **0 of 200 worlds fail.** The plan is committed to `world/company.rl`. Net savings: $165k a year.
 
-**With and without the fleet.** A check against today's graph (apply the plan, no disruption, score it) passes every plan in this run: the naive cut, Claude's first plan and its final one. Only the forks tell them apart: the naive cut fails 59 of 200 futures and Claude's first plan 49, while the committed plan fails none. On 800 futures it was never rehearsed on (seeds 8 to 11) it fails in 4, about 0.5%, against about 1% for changing nothing.
+**With and without the fleet.** A check against today's graph (apply the plan, no disruption, score it) passes every plan in this run: the naive cut, Claude's first plan and its final one. Only the forks tell them apart: the naive cut fails 59 of 200 futures and Claude's first plan 49, while the committed plan fails none. On 800 futures it was never rehearsed on (seeds 8 to 11) it misses an order in 4 (0.5%), against 7 (0.9%) for changing nothing: it saves $165k a year without adding risk.
+
+**The model is not in the simulation loop.** In the whole recorded run Claude is called five times (three graph queries, two plans); the 400 worlds make no model calls at all. Each world is a Relate transaction running deterministic Cypher, so rehearsing 1,000 worlds instead of 200 costs CPU seconds, not tokens.
+
+**Beyond supply chains.** The same loop fits any agent that changes a connected system: retiring a cloud service (rehearsed against outages and traffic spikes), changing a shift rota (sick calls, demand surges), re-routing deliveries (road closures, weather). Each needs its own graph, disruptions and pass rule; the fleet and Relate stay the same. This repository builds and tests the supply-chain case only.
 
 **Where it sits.** Checking a change against the current graph tells you what the change does now. Rehearsal Fleet asks a different question, whether a plan still holds when suppliers, ports and customers move, so it runs the plan in many forked futures at once instead of one transaction on one store.
 
@@ -32,9 +42,7 @@ The relationships that matter: **Distributor -OFFERS-> Part**, **Manufacturer -M
 - What the graph models: a hardware company's supply chain. Real layer: `(:Manufacturer)-[:MAKES]->(:Part)-[:USED_IN {qty, refs}]->(:Board)` from the boards' actual BOMs. Seeded synthetic layer: `(:Distributor)-[:OFFERS {alloc, price, lead_days}]->(:Part)`, on-hand stock, and `(:Customer)<-[:PLACED_BY]-(:Order)-[:FOR]->(:Board)` for 617 open orders over 12 weeks. Inside each fork, the plan's cuts become `DROPPED` edges and each disruption becomes an `(:Event)-[:HITS]->` node, so the explanation for a red world is a Cypher path query: `(:Event)-[:HITS]->()-[:OFFERS|MAKES]->(:Part)-[:USED_IN]->(:Board)<-[:FOR]-(:Order)-[:PLACED_BY]->(:Customer)`.
 
 ## Setup and run
-Prerequisites: Python 3.11 or newer. No API key, no database server, no network access needed.
-
-LLM: the agent is Anthropic's Claude, model `claude-opus-5-5`. The demo replays its recorded answers from `agent/cache/`, so judges need no key. To record fresh answers, set `ANTHROPIC_API_KEY` and run `RF_LLM=anthropic python -m agent.loop` (or use `RF_LLM=claude-cli` with a Claude subscription); see the table below.
+Prerequisites: Python 3.11 or newer on macOS or Linux (both tested in CI). No API key, no database server, no network access after install. Relate version: `relate-db==1.4.0`, pinned in `requirements.txt` (the only dependency).
 
 ```bash
 git clone https://github.com/aayushs-edu/rehearsal-fleet && cd rehearsal-fleet
@@ -42,7 +50,23 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt && python -m fleet.demo
 ```
 
-`fleet.demo` starts the worker pool and opens the viewer at http://127.0.0.1:8765. Press **Run rehearsal**. The 400 worlds run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. Click any red tile to see why that world failed, and save it as its own `.rl` file to open with `relate.connect`.
+`fleet.demo` starts the worker pool and opens the viewer at http://127.0.0.1:8765 (if that port is taken: `python -m fleet.demo --port 9000`). Press **Run rehearsal**. What you should see:
+
+1. Claude queries the graph and proposes its first plan, about $219k a year.
+2. The panel of 200 worlds fills in about half a second: **49 of 200 miss a customer order**. Click any red tile to see the failure path through the graph, and save that world as its own `.rl` file to open with `relate.connect`.
+3. Claude revises; the panel refills: **0 of 200**, and the plan is committed to `world/company.rl`.
+
+The 400 worlds run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. To check everything at once: `python -m unittest -v` (8 tests, about 10 s).
+
+**LLM, and where to enter your API key.** The agent is Anthropic's Claude, model `claude-opus-5-5`. No key is needed to judge, because the recorded answers replay by default. To run the agent live with your own key, set it in your environment (it is read from there only, never stored):
+
+```bash
+pip install anthropic
+export ANTHROPIC_API_KEY=your-key-here
+RF_LLM=anthropic RF_FRESH=1 python -m fleet.demo
+```
+
+`RF_FRESH=1` makes every turn a fresh model call (about five per run). A live run may propose different plans from the recorded one; the fleet's verdict on any plan is deterministic. Fresh answers are saved to `tmp/fresh/`, never over the recorded run. With a Claude subscription instead of a key, use `RF_LLM=claude-cli`.
 
 Other entry points:
 
@@ -128,7 +152,7 @@ Calibration over 200 worlds per seed (`python -m fleet.tune 200 7 8 9`):
 
 The status quo almost always survives because almost every part has two or more sources; its rare failures are real (a Murata 0.1 µF capacitor whose every source ships in three weeks cannot ride out a six-week port delay). A plan that looks fine on paper (every part still has a supplier) quietly removes that redundancy, and the fleet finds it.
 
-Two things the table shows. The reference revision saves more than Claude's plan but would not be committed: 5 of the 200 gate worlds fail. And Claude's plan was committed on seed 7 only; on seeds it never saw (8 to 11, 800 worlds) it fails in 4, about 0.5%, against about 1% for doing nothing. The gate is as strong as the number of worlds it rehearses, and more worlds cost linear time.
+Two things the table shows. The reference revision saves more than Claude's plan but would not be committed: 5 of the 200 gate worlds fail. And Claude's plan was committed on seed 7 only; on seeds it never saw (8 to 11, 800 worlds) it fails in 4 (0.5%; per seed 1, 1, 2, 0), against 7 (0.9%; 2, 1, 3, 1) for doing nothing. The gate is as strong as the number of worlds it rehearses, and more worlds cost linear time.
 
 ## Benchmarks
 
@@ -182,6 +206,16 @@ docs/         screenshot.png, VIDEO.md (shot list for the demo video)
 - Calibration was tuned so the naive plan fails in roughly a quarter of worlds (22-30% across three seeds): enough to matter, few enough that the plan is plausible. The status-quo and reference-revision rates are checked by the tests.
 - A plan is committed when the 200 worlds of one fixed seed all survive. That bounds, rather than eliminates, the risk: see [Results](#results) for the committed plan on unseen seeds.
 - The recorded agent answers come from one session. Recording again may produce different plans; the fleet's verdict on any plan is deterministic for a given seed.
+
+## Prior work
+
+None. Rehearsal Fleet was started during the contest (first commit on November 28, 2026) and all of its code was written during the Contest Period. It reuses no earlier code of mine; its only library is relate-db, and its data comes from the open-hardware projects listed above.
+
+## Tools used
+
+- **Relate capabilities:** the embedded Python API on single-file `.rl` stores, file copies as the per-worker branch, explicit transactions with rollback as the per-world branch, Cypher reads and writes, path queries for explanations, and `statement_timeout` (details in [How it uses Relate](#how-it-uses-relate)).
+- **Third-party tools:** relate-db 1.4.0 (the only Python dependency), the upstream open-hardware BOMs listed above, IBM Plex Sans Condensed (SIL OFL 1.1), GitHub Actions and GitHub Pages. The optional `anthropic` SDK is needed only to run the agent live with your own key.
+- **AI tools:** Claude Code and Claude, as described below.
 
 ## AI use disclosure
 

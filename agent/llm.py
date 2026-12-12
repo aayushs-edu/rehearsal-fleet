@@ -7,6 +7,8 @@ Backends, chosen with RF_LLM:
 
 Live backends still read the cache first, so re-running a recorded demo costs nothing.
 The cache key is the conversation itself, independent of which backend answered it.
+Set RF_FRESH=1 with a live backend to skip the cache and ask the model every turn (a judge
+running with their own key); those answers go to tmp/fresh/, so the recorded run is never overwritten.
 """
 import hashlib
 import json
@@ -17,6 +19,7 @@ import tempfile
 import time
 
 CACHE = pathlib.Path(__file__).resolve().parent / "cache"
+FRESH = CACHE.parent.parent / "tmp" / "fresh"
 MODEL = "claude-opus-5-5"
 
 
@@ -37,8 +40,9 @@ def ask(system, messages, backend=None):
 def ask_with_meta(system, messages, backend=None):
     """Like ask(), plus {"replayed": bool, "backend", "seconds"} for the viewer."""
     backend = backend or os.environ.get("RF_LLM", "replay")
-    path = CACHE / f"{_key(system, messages)}.json"
-    if path.exists():
+    fresh = backend != "replay" and os.environ.get("RF_FRESH") == "1"
+    path = (FRESH if fresh else CACHE) / f"{_key(system, messages)}.json"
+    if path.exists() and not fresh:
         saved = json.loads(path.read_text(encoding="utf-8"))
         return saved["response"], {"replayed": True, "backend": saved["backend"], "seconds": saved["seconds"]}
     if backend == "replay":
@@ -48,7 +52,7 @@ def ask_with_meta(system, messages, backend=None):
     t0 = time.time()
     text = {"claude-cli": _claude_cli, "anthropic": _anthropic}[backend](system, messages)
     seconds = round(time.time() - t0, 1)
-    CACHE.mkdir(exist_ok=True)
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"model": MODEL, "backend": backend, "seconds": seconds,
                                 "system": system, "messages": messages, "response": text},
                                indent=1, ensure_ascii=False), encoding="utf-8")
