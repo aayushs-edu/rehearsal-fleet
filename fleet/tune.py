@@ -1,14 +1,9 @@
-"""Calibration check: red-tile rate for the status quo, the naive plan, the revised plan and Claude's
-two recorded plans, over any seeds.
-
-    python -m fleet.tune 200 7 8 9
+"""Calibration check: red-tile rate for the status quo, the naive plan and the revised plan.
 
 Target (from the brief): status quo ~0% red, naive plan 10-30% red, revised plan ~0% red.
-Seed 7 is the demo's 200 worlds; other seeds are futures the recorded plans were never shown.
 """
 import collections
 import json
-import pathlib
 import sys
 import time
 
@@ -16,7 +11,6 @@ from fleet import plan as plans
 from fleet.runner import Fleet, check_today, summarize
 
 DROP = ["Arrow", "Avnet", "Future Electronics"]
-REPLAY = pathlib.Path(__file__).resolve().parent.parent / "viewer" / "replay.json"
 
 
 def naive_plan(world):
@@ -43,19 +37,12 @@ def revised_plan(world):
             "add_sources": adds, "buffer": {m: world["parts"][m]["need"] for m in orphans}}
 
 
-def recorded_plans():
-    """Claude's plans from the recorded run (viewer/replay.json), so they can be rehearsed on any seed."""
-    events = json.loads(REPLAY.read_text(encoding="utf-8"))["events"]
-    return [{**e["plan"], "title": f"Claude, round {e['round']} (recorded): {e['plan']['title']}"}
-            for e in events if e["type"] == "plan"]
-
-
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 200
     seeds = [int(s) for s in sys.argv[2:]] or [7]
     with Fleet() as fleet:
         fleet.run(plans.empty_plan(), n=fleet.procs)  # warm the pool
-        for p in (plans.empty_plan(), naive_plan(fleet.world), revised_plan(fleet.world), *recorded_plans()):
+        for p in (plans.empty_plan(), naive_plan(fleet.world), revised_plan(fleet.world)):
             print(f"{p['title']}\n   economics: {plans.economics(fleet.world, p)}")
             print(f"   check against today's graph (no disruption): {'pass' if check_today(p)['ok'] else 'FAIL'}")
             for seed in seeds:
