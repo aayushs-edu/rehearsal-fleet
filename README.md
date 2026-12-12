@@ -58,6 +58,8 @@ pip install -r requirements.txt && python -m fleet.demo
 
 The 400 worlds run live on your machine; the agent's answers are replayed from `agent/cache/`, so the run is reproducible and needs no key. To check everything at once: `python -m unittest -v` (8 tests, about 10 s).
 
+**You will see 49 of 200 every time, by design.** The 200 futures come from a fixed seed, Claude's answers are replayed, and scoring is plain Cypher, so every run matches the video and the tests can pin it. The worlds are still computed live: to rehearse the same two recorded plans on futures they were never shown, run `python -m fleet.tune 200 8 9` (about 8 s). Claude's first plan then fails 38 and 41 of 200, and the committed plan 1 and 1. To see Claude plan differently, run it live with your own key (below).
+
 **LLM, and where to enter your API key.** The agent is Anthropic's Claude, model `claude-opus-5-5`. No key is needed to judge, because the recorded answers replay by default. To run the agent live with your own key, set it in your environment (it is read from there only, never stored):
 
 ```bash
